@@ -18,7 +18,7 @@ const META = [
   { status: 'Live', preview: AmanaPreview, href: 'https://www.amanafund.org/', external: true },
   { status: 'Building', preview: ErpPreview },
   { status: 'Building', preview: SchoolPreview },
-  { status: 'In progress', preview: HifzPreview, slug: 'hifzqalb' },
+  { status: 'Live', preview: HifzPreview, href: 'https://hifzqalb.hidayasoft.com/', external: true },
 ]
 
 export default function Products() {
