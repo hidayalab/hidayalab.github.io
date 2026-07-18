@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async'
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
 
 const HIFZQALB_LD = {
@@ -498,6 +499,13 @@ export default function HifzQalbPage() {
           </div>
         </div>
       </section>
+
+      {/* ============ LEGAL LINK ============ */}
+      <div className="bg-[#FAF6F1] dark:bg-ink-950 text-center pb-10 sm:pb-14">
+        <Link to="/hifzqalb/privacy" className="text-[12px] sm:text-[13px] text-[#5A6464] hover:text-[#0E3A3A] underline underline-offset-4 dark:text-ink-400 dark:hover:text-white transition-colors">
+          {tq.footer.privacyLink}
+        </Link>
+      </div>
 
     </div>
     </>

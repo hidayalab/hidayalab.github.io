@@ -10,6 +10,7 @@ import Impact from './components/Impact'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import HifzQalbPage from './pages/HifzQalb'
+import HifzQalbPrivacyPage from './pages/HifzQalbPrivacy'
 
 function AppContent() {
   const { language, t } = useLanguage()
@@ -52,6 +53,7 @@ function AppContent() {
             </>
           } />
           <Route path="/hifzqalb" element={<HifzQalbPage />} />
+          <Route path="/hifzqalb/privacy" element={<HifzQalbPrivacyPage />} />
         </Routes>
       </main>
       <Footer />
