@@ -80,9 +80,9 @@ export const translations = {
       status: { Live: 'Live', Building: 'Building', 'In progress': 'In progress' },
       items: [
         { title: 'Amana Fund', tagline: 'Interest-free micro-finance', description: 'Qard Hasan loans that help families build a lasting source of income. We built Amana’s website and management software.' },
+        { title: 'HifzQalb', tagline: 'A friend for your hifz', description: 'For those memorizing the Qur’an and revising again and again — a companion that reminds you of the verses you forget.' },
         { title: 'HidayaERP', tagline: 'Finance, simplified', description: 'Inventory, customers, suppliers, purchases, sales and payments — with a customized dashboard to watch every flow.' },
         { title: 'School Management', tagline: 'For schools & investors', description: 'Track teachers, students, staff and investor records — with attendance, expenses, and salary & tuition handling.' },
-        { title: 'HifzQalb', tagline: 'A friend for your hifz', description: 'For those memorizing the Qur’an and revising again and again — a companion that reminds you of the verses you forget.' },
       ],
     },
     impact: {
@@ -106,6 +106,7 @@ export const translations = {
       productsTitle: 'Products',
       connectTitle: 'Connect',
       copyright: 'HidayaSoft. Built with intention.',
+      privacyLink: 'Privacy Policy',
       items: {
         'Amana Fund': 'Amana Fund',
         HidayaERP: 'HidayaERP',
@@ -415,9 +416,9 @@ export const translations = {
       status: { Live: 'সক্রিয়', Building: 'নির্মাণাধীন', 'In progress': 'চলমান' },
       items: [
         { title: 'আমানাহ ফান্ড', tagline: 'সুদমুক্ত ঋণ সুবিধা', description: 'করজে হাসানা ঋণের মাধ্যমে পরিবারগুলোকে স্বাবলম্বী হওয়ার সুযোগ করে দেয়। আমরা তাদের ওয়েবসাইট ও সফটওয়্যার পার্টনার হিসেবে কাজ করি।' },
+        { title: 'HifzQalb', tagline: 'কুরআন হিফজের সাথী', description: 'পবিত্র কুরআন মুখস্থকারী ও রিভিশনকারীদের জন্য এক অনন্য অ্যাপ, যা আপনাকে আপনার ভুলগুলো শুধরে নিতে সাহায্য করবে।' },
         { title: 'HidayaERP', tagline: 'ব্যবসা ও হিসাব সহজ করতে', description: 'স্টক, কাস্টমার, সাপ্লায়ার ও কেনা-বেচার হিসাব রাখার এক সহজ ও আধুনিক সমাধান। এটি আপনার ব্যবসার পূর্ণ নিয়ন্ত্রণে সাহায্য করবে।' },
         { title: 'স্কুল ম্যানেজমেন্ট', tagline: 'শিক্ষাপ্রতিষ্ঠানের জন্য', description: 'শিক্ষার্থী, শিক্ষক ও কর্মীদের তথ্য এবং বেতন-খরচের হিসাব রাখার এক সম্পূর্ণ ডিজিটাল সিস্টেম।' },
-        { title: 'HifzQalb', tagline: 'কুরআন হিফজের সাথী', description: 'পবিত্র কুরআন মুখস্থকারী ও রিভিশনকারীদের জন্য এক অনন্য অ্যাপ, যা আপনাকে আপনার ভুলগুলো শুধরে নিতে সাহায্য করবে।' },
       ],
     },
     impact: {
@@ -441,6 +442,7 @@ export const translations = {
       productsTitle: 'আমাদের পণ্যসমূহ',
       connectTitle: 'যুক্ত থাকুন',
       copyright: 'হিদায়াসফট। নিষ্ঠা ও ভালোবাসার সাথে নির্মিত।',
+      privacyLink: 'গোপনীয়তা নীতি',
       items: {
         'Amana Fund': 'আমানাহ ফান্ড',
         HidayaERP: 'HidayaERP',

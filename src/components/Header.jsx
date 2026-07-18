@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import LanguageToggle from './LanguageToggle'
@@ -9,6 +10,8 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { t } = useLanguage()
+  const location = useLocation()
+  const isHome = location.pathname === '/'
 
   const navigation = [
     { name: t.nav.home, href: '#home' },
@@ -33,29 +36,54 @@ export default function Header() {
     >
       <nav className="container-custom">
         <div className="flex items-center justify-between h-16 md:h-18">
-          <a href="#home" className="flex items-center gap-2.5 group">
-            <BrandMark className="h-9 w-9 transition-transform duration-300 group-hover:rotate-[18deg]" />
-            <span className="text-xl font-display font-extrabold tracking-tight text-ink-900 dark:text-white">
-              Hidaya<span className="text-gradient">Soft</span>
-            </span>
-          </a>
+          {isHome ? (
+            <a href="#home" className="flex items-center gap-2.5 group">
+              <BrandMark className="h-9 w-9 transition-transform duration-300 group-hover:rotate-[18deg]" />
+              <span className="text-xl font-display font-extrabold tracking-tight text-ink-900 dark:text-white">
+                Hidaya<span className="text-gradient">Soft</span>
+              </span>
+            </a>
+          ) : (
+            <Link to="/#home" className="flex items-center gap-2.5 group">
+              <BrandMark className="h-9 w-9 transition-transform duration-300 group-hover:rotate-[18deg]" />
+              <span className="text-xl font-display font-extrabold tracking-tight text-ink-900 dark:text-white">
+                Hidaya<span className="text-gradient">Soft</span>
+              </span>
+            </Link>
+          )}
 
           <div className="hidden md:flex md:items-center md:gap-1">
-            {navigation.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="relative px-4 py-2 text-sm font-medium text-ink-600 dark:text-ink-300 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
-              >
-                {item.name}
-              </a>
-            ))}
+            {navigation.map((item) =>
+              isHome ? (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="relative px-4 py-2 text-sm font-medium text-ink-600 dark:text-ink-300 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <Link
+                  key={item.name}
+                  to={`/${item.href}`}
+                  className="relative px-4 py-2 text-sm font-medium text-ink-600 dark:text-ink-300 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
+                >
+                  {item.name}
+                </Link>
+              )
+            )}
             <div className="mx-2 h-6 w-px bg-ink-100 dark:bg-ink-700" />
             <LanguageToggle />
             <ThemeToggle />
-            <a href="#contact" className="btn-primary ml-2 !py-2 !px-5 text-sm">
-              {t.nav.getInTouch}
-            </a>
+            {isHome ? (
+              <a href="#contact" className="btn-primary ml-2 !py-2 !px-5 text-sm">
+                {t.nav.getInTouch}
+              </a>
+            ) : (
+              <Link to="/#contact" className="btn-primary ml-2 !py-2 !px-5 text-sm">
+                {t.nav.getInTouch}
+              </Link>
+            )}
           </div>
 
           <div className="md:hidden flex items-center gap-2">
@@ -74,23 +102,44 @@ export default function Header() {
         {isMenuOpen && (
           <div className="md:hidden animate-fade-in">
             <div className="px-2 pt-2 pb-4 space-y-1 border-t border-ink-100 dark:border-ink-800">
-              {navigation.map((item) => (
+              {navigation.map((item) =>
+                isHome ? (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    className="block px-4 py-3 rounded-xl text-base font-medium text-ink-700 dark:text-ink-200 hover:bg-primary-50 dark:hover:bg-ink-800 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.name}
+                    to={`/${item.href}`}
+                    className="block px-4 py-3 rounded-xl text-base font-medium text-ink-700 dark:text-ink-200 hover:bg-primary-50 dark:hover:bg-ink-800 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                )
+              )}
+              {isHome ? (
                 <a
-                  key={item.name}
-                  href={item.href}
-                  className="block px-4 py-3 rounded-xl text-base font-medium text-ink-700 dark:text-ink-200 hover:bg-primary-50 dark:hover:bg-ink-800 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
+                  href="#contact"
                   onClick={() => setIsMenuOpen(false)}
+                  className="btn-primary w-full mt-2"
                 >
-                  {item.name}
+                  {t.nav.getInTouch}
                 </a>
-              ))}
-              <a
-                href="#contact"
-                onClick={() => setIsMenuOpen(false)}
-                className="btn-primary w-full mt-2"
-              >
-                {t.nav.getInTouch}
-              </a>
+              ) : (
+                <Link
+                  to="/#contact"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="btn-primary w-full mt-2"
+                >
+                  {t.nav.getInTouch}
+                </Link>
+              )}
             </div>
           </div>
         )}

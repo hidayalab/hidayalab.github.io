@@ -1,5 +1,3 @@
-import { Bell } from 'lucide-react'
-
 /**
  * ProductPreviews — small UI "snippet" mockups shown on each product card.
  * Built in JSX so they stay crisp and adapt to light/dark themes.
@@ -112,21 +110,32 @@ export function SchoolPreview() {
 
 export function HifzPreview() {
   return (
-    <div className={frame}>
-      <div className={`${innerCard} p-5`}>
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-medium text-ink-500 dark:text-ink-400">Today&apos;s revision</span>
-          <Bell className="h-4 w-4 text-gold-500" />
-        </div>
-        <div className="rounded-xl bg-gradient-to-br from-primary-800 to-primary-950 p-4 shadow-soft mb-4">
-          <p className="font-arabic text-2xl text-gold-200 text-center leading-relaxed mb-2">
-            تَبَارَكَ الَّذِي
-          </p>
-          <span className="text-[11px] text-primary-200/80">Al-Mulk · v1</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-xs text-ink-500 dark:text-ink-400">3 to revisit</span>
-          <span className="chip bg-primary-700 text-primary-50 !text-[10px] !px-3 !py-1">Remind me</span>
+    <div className={`${frame} flex justify-center`}>
+      <div className="w-[212px] bg-[#FAF6F1] rounded-[26px] border-[6px] border-[#102E2E] overflow-hidden shadow-[0_20px_46px_-14px_rgba(14,58,58,0.4)] dark:bg-ink-900 dark:border-primary-700">
+        <div className="px-4 pt-4 pb-4 text-center">
+          <div className="flex gap-[2px] mb-3">
+            <span className="flex-1 h-[3px] rounded-full bg-[#C9A36A]" />
+            <span className="flex-1 h-[3px] rounded-full bg-[#C9A36A]" />
+            <span className="flex-1 h-[3px] rounded-full bg-[#0E3A3A] dark:bg-white" />
+            <span className="flex-1 h-[3px] rounded-full bg-[#D9D3CB] dark:bg-ink-600" />
+          </div>
+          <div className="text-[6px] tracking-[0.2em] uppercase text-[#9C7A47] mb-1.5 dark:text-gold-400">
+            Listen &amp; recite
+          </div>
+          <div className="mb-3">
+            <span className="font-display text-[11px] text-[#0E3A3A] dark:text-white">Al-Ikhlāṣ</span>
+            <span className="text-[8px] text-[#5A6464] dark:text-ink-400"> · Verse 1</span>
+          </div>
+          <div dir="rtl" className="font-['Amiri'] text-[20px] leading-[1.7] text-[#0E3A3A] mb-2.5 dark:text-white">
+            قُلْ هُوَ اللَّهُ أَحَدٌ
+          </div>
+          <div className="text-[9px] italic text-[#1F5C5C] mb-1 dark:text-primary-300">Qul huwa Allāhu aḥad</div>
+          <div className="text-[8px] leading-[1.4] text-[#2B3636] mb-3 dark:text-ink-300">
+            Say, He is Allah, [who is] One
+          </div>
+          <span className="mx-auto flex w-[34px] h-[34px] rounded-full bg-[#0E3A3A] text-[#FAF6F1] items-center justify-center dark:bg-primary-700 dark:text-white">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+          </span>
         </div>
       </div>
     </div>

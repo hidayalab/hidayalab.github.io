@@ -15,7 +15,7 @@ Visit us at: **[hidayasoft.com](https://hidayasoft.com)**
 - **[Amana Fund](https://www.amanafund.org/)** — Interest-free microfinance (Qard Hasan) helping families build sustainable income. We built their website and management software *(Live)*
 - **HidayaERP** — Finance & operations: inventory, customers & suppliers, purchase & sales records, payments, and customised dashboards *(In Development)*
 - **School Management** — Tracks teachers, students, staff, and investors with attendance, expense management, and salary & tuition handling *(In Development)*
-- **Hifzul Qalb** — A companion app for memorising and revising the Qur'an, with gentle reminders for the verses you tend to forget *(In Progress)*
+- **Hifz Qalb** — A companion app for memorising and revising the Qur'an, with gentle reminders for the verses you tend to forget *(In Progress)*
 
 ## 🤲 Charitable Commitment
 

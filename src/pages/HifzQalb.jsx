@@ -1,5 +1,4 @@
 import { Helmet } from 'react-helmet-async'
-import { Link } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
 
 const HIFZQALB_LD = {
@@ -83,9 +82,9 @@ export default function HifzQalbPage() {
         <meta name="twitter:image" content="https://hidayasoft.com/logo.png" />
         <meta name="twitter:image:alt" content="HifzQalb by HidayaSoft" />
         <link rel="canonical" href="https://hidayasoft.com/hifzqalb" />
-        <link rel="alternate" href="https://hidayasoft.com/hifzqalb" hreflang="en" />
-        <link rel="alternate" href="https://hidayasoft.com/hifzqalb?lang=bn" hreflang="bn" />
-        <link rel="alternate" href="https://hidayasoft.com/hifzqalb" hreflang="x-default" />
+        <link rel="alternate" href="https://hidayasoft.com/hifzqalb" hrefLang="en" />
+        <link rel="alternate" href="https://hidayasoft.com/hifzqalb?lang=bn" hrefLang="bn" />
+        <link rel="alternate" href="https://hidayasoft.com/hifzqalb" hrefLang="x-default" />
         <script type="application/ld+json">{JSON.stringify(HIFZQALB_LD)}</script>
       </Helmet>
 
@@ -123,7 +122,7 @@ export default function HifzQalbPage() {
                   <span className="text-xs sm:text-base">{tq.hero.android}</span>
                 </span>
               </a>
-              <a href="#get" className="wcta inline-flex items-center gap-2 sm:gap-2.5 bg-transparent text-[#0E3A3A] rounded-full px-4 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border border-[rgba(14,58,58,0.35)] text-decoration-none hover:bg-[#0E3A3A] hover:text-[#FAF6F1] transition-all duration-200 dark:text-white dark:border-primary-500/30 dark:hover:bg-primary-700">
+              <a href="https://hifzqalb.hidayasoft.com/" target="_blank" rel="noopener noreferrer" className="wcta inline-flex items-center gap-2 sm:gap-2.5 bg-transparent text-[#0E3A3A] rounded-full px-4 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border border-[rgba(14,58,58,0.35)] text-decoration-none hover:bg-[#0E3A3A] hover:text-[#FAF6F1] transition-all duration-200 dark:text-white dark:border-primary-500/30 dark:hover:bg-primary-700">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="sm:w-[19px] sm:h-[19px]"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 {tq.hero.openWebApp}
               </a>
@@ -485,7 +484,7 @@ export default function HifzQalbPage() {
                     <span className="text-xs sm:text-base">{tq.cta.android}</span>
                   </span>
                 </a>
-                <a href="#" className="wcta inline-flex items-center gap-2 sm:gap-2.5 bg-transparent text-[#FAF6F1] rounded-full px-5 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border border-[rgba(243,222,213,0.4)] text-decoration-none">
+                <a href="https://hifzqalb.hidayasoft.com/" target="_blank" rel="noopener noreferrer" className="wcta inline-flex items-center gap-2 sm:gap-2.5 bg-transparent text-[#FAF6F1] rounded-full px-5 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border border-[rgba(243,222,213,0.4)] text-decoration-none">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="sm:w-[19px] sm:h-[19px]"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                   {tq.cta.openWebApp}
                 </a>
@@ -499,13 +498,6 @@ export default function HifzQalbPage() {
           </div>
         </div>
       </section>
-
-      {/* ============ LEGAL LINK ============ */}
-      <div className="bg-[#FAF6F1] dark:bg-ink-950 text-center pb-10 sm:pb-14">
-        <Link to="/hifzqalb/privacy" className="text-[12px] sm:text-[13px] text-[#5A6464] hover:text-[#0E3A3A] underline underline-offset-4 dark:text-ink-400 dark:hover:text-white transition-colors">
-          {tq.footer.privacyLink}
-        </Link>
-      </div>
 
     </div>
     </>

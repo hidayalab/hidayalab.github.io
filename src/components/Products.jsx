@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Reveal from './Reveal'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -16,9 +17,9 @@ const STATUS_STYLES = {
 
 const META = [
   { status: 'Live', preview: AmanaPreview, href: 'https://www.amanafund.org/', external: true },
+  { status: 'Live', preview: HifzPreview, slug: 'hifzqalb' },
   { status: 'Building', preview: ErpPreview },
   { status: 'Building', preview: SchoolPreview },
-  { status: 'Live', preview: HifzPreview, href: 'https://hifzqalb.hidayasoft.com/', external: true },
 ]
 
 export default function Products() {
@@ -60,16 +61,26 @@ export default function Products() {
                   <p className="mt-4 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
                     {product.description}
                   </p>
-                  <a
-                    href={product.slug ? `/${product.slug}` : (product.href || '#contact')}
-                    {...(product.external
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : {})}
-                    className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary-800 dark:text-primary-300"
-                  >
-                    {t.products.learnMore}
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </a>
+                  {product.slug ? (
+                    <Link
+                      to={`/${product.slug}`}
+                      className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary-800 dark:text-primary-300"
+                    >
+                      {t.products.learnMore}
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
+                  ) : (
+                    <a
+                      href={product.href || '#contact'}
+                      {...(product.external
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                      className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary-800 dark:text-primary-300"
+                    >
+                      {t.products.learnMore}
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </a>
+                  )}
                 </div>
               </article>
             </Reveal>

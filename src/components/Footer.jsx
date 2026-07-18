@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import BrandMark from './BrandMark'
 import { useLanguage } from '../contexts/LanguageContext'
 
@@ -10,9 +11,9 @@ export default function Footer() {
       title: t.footer.productsTitle,
       items: [
         { name: 'Amana Fund', href: 'https://www.amanafund.org/' },
+        { name: 'Hifz Qalb', href: 'https://hifzqalb.hidayasoft.com/' },
         { name: 'HidayaERP', href: '#products' },
         { name: 'School Management', href: '#products' },
-        { name: 'Hifzul Qalb', href: '#products' },
       ],
     },
     {
@@ -69,12 +70,15 @@ export default function Footer() {
             <p className="text-ink-400 text-sm">
               © {currentYear} {t.footer.copyright}
             </p>
-            <a
-              href="https://hidayasoft.com"
-              className="text-ink-400 hover:text-primary-300 text-sm transition-colors"
-            >
-              hidayasoft.com
-            </a>
+            <div className="flex items-center gap-6">
+              <Link
+                to="/hifzqalb/privacy"
+                className="text-ink-400 hover:text-primary-300 text-sm transition-colors"
+              >
+                {t.footer.privacyLink}
+              </Link>
+              
+            </div>
           </div>
         </div>
       </div>
