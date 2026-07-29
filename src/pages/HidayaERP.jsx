@@ -24,8 +24,8 @@ const HIDAYAERP_LD = {
   '@graph': [
     {
       '@type': 'WebPage',
-      '@id': 'https://hidayasoft.com/hidayaerp#webpage',
-      url: 'https://hidayasoft.com/hidayaerp',
+      '@id': 'https://hidayasoft.com/hidaya-erp#webpage',
+      url: 'https://hidayasoft.com/hidaya-erp',
       name: 'HidayaERP — Inventory, Sales & Purchases for Online Sellers',
       isPartOf: { '@id': 'https://hidayasoft.com/#website' },
       description: 'HidayaERP is an inventory, sales and purchases ERP built for sellers who buy in one unit and sell in another — bottles to millilitres, cartons to pieces.',
@@ -33,14 +33,14 @@ const HIDAYAERP_LD = {
     },
     {
       '@type': 'SoftwareApplication',
-      '@id': 'https://hidayasoft.com/hidayaerp#app',
+      '@id': 'https://hidayasoft.com/hidaya-erp#app',
       name: 'HidayaERP',
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: 'Inventory & Sales Management',
       operatingSystem: 'Web',
       offers: { '@type': 'Offer', price: '8000', priceCurrency: 'BDT' },
       description: 'Inventory management, sales, purchases, supplier ledgers, team roles and unit-conversion support for online sellers and small businesses.',
-      url: 'https://hidayasoft.com/hidayaerp',
+      url: 'https://hidayasoft.com/hidaya-erp',
       featureList: [
         'Real-time inventory management',
         'Sales, refunds and returns',
@@ -251,7 +251,7 @@ export default function HidayaERPPage() {
         <meta name="description" content={description} />
         <meta name="keywords" content="HidayaERP, ERP software Bangladesh, inventory management software, small business ERP, unit conversion inventory, perfume decant business software, wholesale retail ERP, HidayaSoft" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://hidayasoft.com/hidayaerp" />
+        <meta property="og:url" content="https://hidayasoft.com/hidaya-erp" />
         <meta property="og:site_name" content="HidayaSoft" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -262,10 +262,10 @@ export default function HidayaERPPage() {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content="https://hidayasoft.com/logo.png" />
-        <link rel="canonical" href="https://hidayasoft.com/hidayaerp" />
-        <link rel="alternate" href="https://hidayasoft.com/hidayaerp" hrefLang="en" />
-        <link rel="alternate" href="https://hidayasoft.com/hidayaerp?lang=bn" hrefLang="bn" />
-        <link rel="alternate" href="https://hidayasoft.com/hidayaerp" hrefLang="x-default" />
+        <link rel="canonical" href="https://hidayasoft.com/hidaya-erp" />
+        <link rel="alternate" href="https://hidayasoft.com/hidaya-erp" hrefLang="en" />
+        <link rel="alternate" href="https://hidayasoft.com/hidaya-erp?lang=bn" hrefLang="bn" />
+        <link rel="alternate" href="https://hidayasoft.com/hidaya-erp" hrefLang="x-default" />
         <script type="application/ld+json">{JSON.stringify(HIDAYAERP_LD)}</script>
       </Helmet>
 

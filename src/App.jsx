@@ -38,6 +38,11 @@ function HomePage() {
 function AppContent() {
   const { language, t } = useLanguage()
   const isBangla = language === 'bn'
+  const location = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [location.pathname])
 
   return (
     <div className="min-h-screen bg-white dark:bg-ink-950 text-ink-900 dark:text-ink-100 transition-colors duration-300">
@@ -69,7 +74,7 @@ function AppContent() {
           <Route path="/" element={<HomePage />} />
           <Route path="/hifzqalb" element={<HifzQalbPage />} />
           <Route path="/hifzqalb/privacy" element={<HifzQalbPrivacyPage />} />
-          <Route path="/hidayaerp" element={<HidayaERPPage />} />
+          <Route path="/hidaya-erp" element={<HidayaERPPage />} />
         </Routes>
       </main>
       <Footer />
