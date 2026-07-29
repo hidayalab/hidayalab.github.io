@@ -18,7 +18,7 @@ const STATUS_STYLES = {
 const META = [
   { status: 'Live', preview: AmanaPreview, href: 'https://www.amanafund.org/', external: true },
   { status: 'Live', preview: HifzPreview, slug: 'hifzqalb' },
-  { status: 'Building', preview: ErpPreview },
+  { status: 'Building', preview: ErpPreview, slug: 'hidayaerp' },
   { status: 'Building', preview: SchoolPreview },
 ]
 

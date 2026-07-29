@@ -12,6 +12,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import HifzQalbPage from './pages/HifzQalb'
 import HifzQalbPrivacyPage from './pages/HifzQalbPrivacy'
+import HidayaERPPage from './pages/HidayaERP'
 
 function HomePage() {
   const location = useLocation()
@@ -68,6 +69,7 @@ function AppContent() {
           <Route path="/" element={<HomePage />} />
           <Route path="/hifzqalb" element={<HifzQalbPage />} />
           <Route path="/hifzqalb/privacy" element={<HifzQalbPrivacyPage />} />
+          <Route path="/hidayaerp" element={<HidayaERPPage />} />
         </Routes>
       </main>
       <Footer />
