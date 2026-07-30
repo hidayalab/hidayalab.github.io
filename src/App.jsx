@@ -74,7 +74,7 @@ function AppContent() {
           <Route path="/" element={<HomePage />} />
           <Route path="/hifzqalb" element={<HifzQalbPage />} />
           <Route path="/hifzqalb/privacy" element={<HifzQalbPrivacyPage />} />
-          <Route path="/hidaya-erp" element={<HidayaERPPage />} />
+          <Route path="/erp" element={<HidayaERPPage />} />
         </Routes>
       </main>
       <Footer />
