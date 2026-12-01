@@ -23,13 +23,13 @@ const BREAKPOINT_CLASSES = {
 }
 
 const DESKTOP_LINK_CLASS =
-  'relative px-4 py-2 text-sm font-medium text-ink-600 dark:text-ink-300 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200'
+  'relative whitespace-nowrap px-4 py-2 text-sm font-medium text-ink-600 dark:text-ink-300 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200'
 const MOBILE_LINK_CLASS =
   'block px-4 py-3 rounded-xl text-base font-medium text-ink-700 dark:text-ink-200 hover:bg-primary-50 dark:hover:bg-ink-800 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200'
-const DESKTOP_CTA_CLASS = 'btn-primary ml-2 !py-2 !px-5 text-sm'
+const DESKTOP_CTA_CLASS = 'btn-primary ml-2 !py-2 !px-5 text-sm whitespace-nowrap'
 const MOBILE_CTA_CLASS = 'btn-primary w-full mt-2'
 const MOBILE_CTA_TOP_CLASS = 'btn-primary w-full mb-2'
-const BRAND_TEXT_CLASS = 'text-xl font-display font-extrabold tracking-tight text-ink-900 dark:text-white'
+const BRAND_TEXT_CLASS = 'text-lg sm:text-xl font-display font-extrabold tracking-tight text-ink-900 dark:text-white'
 const BRAND_MARK_CLASS = 'h-9 w-9 transition-transform duration-300 group-hover:rotate-[18deg]'
 
 function normalizePath(pathname) {
@@ -118,21 +118,21 @@ export default function Header() {
         scrolled ? 'header-blur shadow-soft' : 'header-blur'
       }`}
     >
-      <nav className="container-custom">
+      <nav className="container-custom !px-4 sm:!px-6 lg:!px-8">
         <div className="flex items-center justify-between h-16 md:h-18">
           <div className="flex items-center gap-3 min-w-0">
             <SectionLink
               href={brand.anchor}
               home={brand.home}
               isAtHome={isAtHome}
-              className="flex items-center gap-2.5 group"
+              className="flex items-center gap-2.5 group shrink-0"
             >
               {brandContent}
             </SectionLink>
             {brand.parentLink && (
               <Link
                 to={brand.parentLink.to}
-                className="hidden sm:inline text-xs text-ink-500 dark:text-ink-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
+                className="hidden sm:inline lg:hidden xl:inline whitespace-nowrap text-xs text-ink-500 dark:text-ink-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
               >
                 {brand.parentLink.label}
               </Link>

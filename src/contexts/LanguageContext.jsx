@@ -169,7 +169,6 @@ export const translations = {
           'To create and run your account, sign you in and keep it secure',
           'To send account emails: email verification, password resets and team invitations',
           'To store and show sellers their business data, and to run their online stores',
-          'To book deliveries with Pathao when a seller chooses to',
           'To prevent abuse, fix problems and keep a record of changes (audit logs)',
           'To reply to your messages and give support',
         ], after: [
@@ -184,7 +183,6 @@ export const translations = {
           'Neon: hosts our database',
           'Brevo: sends account emails',
           'Google and Facebook: only if you choose to sign in with them',
-          'Pathao: receives the recipient’s name, phone number and address when a seller books a delivery',
           'Google Fonts: provides the fonts on our website and app',
           'Slack: internal alerts to our team about system events, containing only an organization’s name',
         ], after: [
@@ -202,7 +200,7 @@ export const translations = {
           'We keep something longer only when the law requires it.',
         ]},
         { id: 'security', heading: 'How we protect it', paragraphs: [
-          'Passwords and sign-in tokens are stored as one-way hashes. Courier login details that sellers connect are encrypted. All traffic uses HTTPS through Cloudflare. We limit repeated requests to slow down attacks. Each organization’s data is kept separate, and what each person can see depends on their role.',
+          'Passwords and sign-in tokens are stored as one-way hashes. All traffic uses HTTPS through Cloudflare. We limit repeated requests to slow down attacks. Each organization’s data is kept separate, and what each person can see depends on their role.',
           'No system is perfectly secure. If a breach affects your personal data, we will tell you and the relevant authorities as the law requires.',
         ]},
         { id: 'your-rights', heading: 'Your rights', paragraphs: [
@@ -475,6 +473,7 @@ export const translations = {
     hidayaerp: {
       nav: {
         features: 'Features',
+        storefront: 'Online shop',
         roles: 'Team & roles',
         pricing: 'Pricing',
         cta: 'Start free trial',
@@ -485,13 +484,13 @@ export const translations = {
         whatsappPrefill: "Assalamu alaikum, I'd like to start the free one-month trial of HidayaERP.",
       },
       hero: {
-        badge: 'FOR ONLINE SELLERS & SMALL BUSINESSES',
+        badge: 'FOR FACEBOOK, INSTAGRAM & TIKTOK SELLERS',
         title: 'One system for your stock, sales and purchases — online or in your shop.',
         subtitle: "Whether you sell gadgets, clothing, cosmetics or attar, HidayaERP keeps your inventory, orders, payments and team in sync. When you're ready, add your own online shop linked to the same stock.",
         emailUs: 'Email us',
         whatsappUs: 'WhatsApp us',
         builtFor: 'BUILT FOR SELLERS OF:',
-        tags: ['Gadgets & electronics', 'Fashion & clothing', 'Cosmetics & beauty', 'Jewellery & accessories', 'Perfume & attar', 'Wholesale & distribution'],
+        tags: ['Gadgets & electronics', 'Fashion & clothing', 'Cosmetics & beauty', 'Jewellery & accessories', 'Perfume, attar & decants', 'Wholesale & distribution'],
         trialNote: 'Try it free for one month. No payment until you decide to continue.',
       },
       features: {
@@ -506,6 +505,22 @@ export const translations = {
           { title: 'Team Roles & Permissions', description: 'Give owners, managers and staff exactly the access they need — nothing more.' },
           { title: 'Reports & Insights', description: 'Daily, weekly and monthly reports on sales, profit and inventory movement.' },
         ],
+      },
+      storefront: {
+        eyebrow: 'YOUR ONLINE SHOP',
+        title: 'Sell from your own website, not just the inbox.',
+        subtitle: 'Selling on Facebook, Instagram, TikTok or WhatsApp? Share one link where customers browse your products and order by themselves. Every order comes straight into HidayaERP, with stock updated.',
+        items: [
+          { title: 'Your shop, your address', description: 'We host it for you. Start on a free yourshop.hidayasoft.com address, or connect your own domain.' },
+          { title: 'Pick a template, make it yours', description: 'Choose from several templates, then customise the look and layout to match your brand.' },
+          { title: 'In Bangla and English', description: 'Your shop can be shown in Bangla or English, so every customer reads it comfortably.' },
+          { title: 'Quick checkout, no sign-up', description: 'Customers order with just their name, phone, address and a note. Your delivery charge, VAT/tax and rounding are added automatically.' },
+          { title: 'bKash, Nagad or bank, checked by you', description: 'Customers pay you, then enter the transaction ID and upload a payment screenshot. You review every payment yourself.' },
+          { title: 'Orders and stock in one place', description: 'Online orders arrive in your ERP and stock updates automatically. No more copying orders from the inbox into a notebook.' },
+        ],
+        alsoIncluded: 'Also included: customers track their order by reference number, and you publish your own shop policies.',
+        planNote: 'Part of the ERP + Storefront plan. First month free.',
+        pricingLink: 'See pricing',
       },
       unitConversion: {
         eyebrow: 'UNIT CONVERSION',
@@ -532,7 +547,7 @@ export const translations = {
         title: 'Your shop, your roles',
         subtitle: 'Create a role for every job in your shop and choose exactly what it can view, edit or delete. Or use the three ready-made roles as they are.',
         items: [
-          { tag: 'CUSTOM', title: 'Make your own roles', description: 'Create a "Delivery staff" role that can see orders and book couriers, but not your purchases, expenses or reports. Set view, edit or delete for each area.' },
+          { tag: 'CUSTOM', title: 'Make your own roles', description: 'Create a "Delivery staff" role that can see and update sales orders, but not your purchases, expenses or reports. Set view, edit or delete for each area.' },
           { tag: 'OWNER', title: 'Organization Admin', description: 'Full control: shop settings, team, roles and every module.' },
           { tag: 'OVERSIGHT', title: 'Manager', description: "Runs daily work, sees reports and the activity log, and can approve below-cost sales. Can't change shop settings or roles." },
           { tag: 'DAY-TO-DAY', title: 'Staff', description: "Records sales, purchases, stock, payments and expenses. Can't delete records, open reports or manage the team." },
@@ -759,7 +774,6 @@ export const translations = {
           'আপনার অ্যাকাউন্ট তৈরি ও পরিচালনা, সাইন ইন করানো এবং অ্যাকাউন্ট সুরক্ষিত রাখতে',
           'অ্যাকাউন্ট সংক্রান্ত ইমেইল পাঠাতে: ইমেইল যাচাই, পাসওয়ার্ড রিসেট ও টিমের আমন্ত্রণ',
           'বিক্রেতাদের ব্যবসায়িক তথ্য সংরক্ষণ ও দেখাতে, এবং তাদের অনলাইন স্টোর চালাতে',
-          'বিক্রেতা চাইলে পাঠাও-এর মাধ্যমে ডেলিভারি বুক করতে',
           'অপব্যবহার ঠেকাতে, সমস্যা সমাধান করতে এবং পরিবর্তনের রেকর্ড (অডিট লগ) রাখতে',
           'আপনার বার্তার উত্তর দিতে ও সহায়তা করতে',
         ], after: [
@@ -774,7 +788,6 @@ export const translations = {
           'Neon: আমাদের ডেটাবেস হোস্ট করে',
           'Brevo: অ্যাকাউন্ট সংক্রান্ত ইমেইল পাঠায়',
           'গুগল ও ফেসবুক: শুধু আপনি তাদের মাধ্যমে সাইন ইন করলে',
-          'পাঠাও: বিক্রেতা ডেলিভারি বুক করলে প্রাপকের নাম, ফোন নম্বর ও ঠিকানা পায়',
           'গুগল ফন্টস: আমাদের ওয়েবসাইট ও অ্যাপের ফন্ট সরবরাহ করে',
           'Slack: সিস্টেমের ঘটনা নিয়ে আমাদের টিমের অভ্যন্তরীণ সতর্কবার্তা, যাতে শুধু প্রতিষ্ঠানের নাম থাকে',
         ], after: [
@@ -792,7 +805,7 @@ export const translations = {
           'আইন অনুযায়ী প্রয়োজন হলেই কেবল আমরা কোনো তথ্য এর চেয়ে বেশিদিন রাখি।',
         ]},
         { id: 'security', heading: 'আমরা কীভাবে তথ্য সুরক্ষিত রাখি', paragraphs: [
-          'পাসওয়ার্ড ও সাইন-ইন টোকেন একমুখী হ্যাশ হিসেবে রাখা হয়। বিক্রেতারা যে কুরিয়ার অ্যাকাউন্ট যুক্ত করেন, তার লগইন তথ্য এনক্রিপ্ট করে রাখা হয়। সব যোগাযোগ Cloudflare-এর মাধ্যমে HTTPS-এ হয়। আক্রমণ ধীর করতে আমরা বারবার রিকোয়েস্ট পাঠানো সীমিত করি। প্রতিটি প্রতিষ্ঠানের তথ্য আলাদা রাখা হয়, এবং কে কী দেখতে পারবেন তা তার রোলের ওপর নির্ভর করে।',
+          'পাসওয়ার্ড ও সাইন-ইন টোকেন একমুখী হ্যাশ হিসেবে রাখা হয়। সব যোগাযোগ Cloudflare-এর মাধ্যমে HTTPS-এ হয়। আক্রমণ ধীর করতে আমরা বারবার রিকোয়েস্ট পাঠানো সীমিত করি। প্রতিটি প্রতিষ্ঠানের তথ্য আলাদা রাখা হয়, এবং কে কী দেখতে পারবেন তা তার রোলের ওপর নির্ভর করে।',
           'কোনো সিস্টেমই শতভাগ নিরাপদ নয়। কোনো নিরাপত্তা লঙ্ঘনে আপনার ব্যক্তিগত তথ্য ক্ষতিগ্রস্ত হলে আমরা আইন অনুযায়ী আপনাকে ও সংশ্লিষ্ট কর্তৃপক্ষকে জানাব।',
         ]},
         { id: 'your-rights', heading: 'আপনার অধিকার', paragraphs: [
@@ -1065,6 +1078,7 @@ export const translations = {
     hidayaerp: {
       nav: {
         features: 'ফিচার',
+        storefront: 'অনলাইন শপ',
         roles: 'টিম ও রোল',
         pricing: 'মূল্য',
         cta: 'ফ্রি ট্রায়াল শুরু করুন',
@@ -1075,13 +1089,13 @@ export const translations = {
         whatsappPrefill: 'আসসালামু আলাইকুম, আমি হিদায়াERP-এর এক মাসের ফ্রি ট্রায়াল শুরু করতে চাই।',
       },
       hero: {
-        badge: 'অনলাইন বিক্রেতা ও ছোট ব্যবসার জন্য',
+        badge: 'ফেসবুক, ইনস্টাগ্রাম ও টিকটক বিক্রেতাদের জন্য',
         title: 'স্টক, বিক্রয় ও ক্রয় — অনলাইনে হোক বা দোকানে, সব এক সিস্টেমে।',
         subtitle: 'গ্যাজেট, পোশাক, কসমেটিকস বা আতর — যা-ই বিক্রি করুন, হিদায়াERP আপনার স্টক, অর্ডার, পেমেন্ট ও টিমকে এক জায়গায় মিলিয়ে রাখে। প্রস্তুত হলে একই স্টকের সাথে যুক্ত নিজের অনলাইন শপও চালু করতে পারবেন।',
         emailUs: 'ইমেইল করুন',
         whatsappUs: 'হোয়াটসঅ্যাপ করুন',
         builtFor: 'যেসব ব্যবসার জন্য তৈরি:',
-        tags: ['গ্যাজেট ও ইলেকট্রনিক্স', 'পোশাক ও ফ্যাশন', 'কসমেটিকস ও বিউটি', 'জুয়েলারি ও অ্যাক্সেসরিজ', 'পারফিউম ও আতর', 'পাইকারি ও ডিস্ট্রিবিউশন'],
+        tags: ['গ্যাজেট ও ইলেকট্রনিক্স', 'পোশাক ও ফ্যাশন', 'কসমেটিকস ও বিউটি', 'জুয়েলারি ও অ্যাক্সেসরিজ', 'পারফিউম, আতর ও ডিক্যান্ট', 'পাইকারি ও ডিস্ট্রিবিউশন'],
         trialNote: 'এক মাস বিনামূল্যে ব্যবহার করে দেখুন। চালিয়ে যাওয়ার সিদ্ধান্ত না নেওয়া পর্যন্ত কোনো পেমেন্ট নেই।',
       },
       features: {
@@ -1096,6 +1110,22 @@ export const translations = {
           { title: 'টিম রোল ও পারমিশন', description: 'মালিক, ম্যানেজার ও স্টাফকে ঠিক যতটুকু প্রয়োজন ততটুকু অ্যাক্সেস দিন — এর বেশি নয়।' },
           { title: 'রিপোর্ট ও ইনসাইট', description: 'বিক্রয়, মুনাফা ও ইনভেন্টরি চলাচলের দৈনিক, সাপ্তাহিক ও মাসিক রিপোর্ট।' },
         ],
+      },
+      storefront: {
+        eyebrow: 'নিজের অনলাইন শপ',
+        title: 'শুধু ইনবক্সে নয়, নিজের ওয়েবসাইটেও বিক্রি করুন।',
+        subtitle: 'ফেসবুক, ইনস্টাগ্রাম, টিকটক বা হোয়াটসঅ্যাপে বিক্রি করেন? একটি লিংক শেয়ার করুন, কাস্টমার নিজেই পণ্য দেখে অর্ডার করবেন। প্রতিটি অর্ডার সরাসরি হিদায়াERP-তে আসে, স্টকও আপডেট হয়।',
+        items: [
+          { title: 'আপনার শপ, আপনার ঠিকানা', description: 'হোস্টিং আমাদের। শুরু করুন ফ্রি yourshop.hidayasoft.com ঠিকানায়, অথবা যুক্ত করুন নিজের ডোমেইন।' },
+          { title: 'টেমপ্লেট বেছে নিন, সাজান নিজের মতো', description: 'একাধিক টেমপ্লেট থেকে বেছে নিন, তারপর আপনার ব্র্যান্ড অনুযায়ী ডিজাইন ও লেআউট সাজিয়ে নিন।' },
+          { title: 'বাংলা ও ইংরেজিতে', description: 'আপনার শপ বাংলা বা ইংরেজিতে দেখানো যায়, যাতে প্রত্যেক কাস্টমার স্বচ্ছন্দে পড়তে পারেন।' },
+          { title: 'সহজ চেকআউট, অ্যাকাউন্ট লাগে না', description: 'কাস্টমার শুধু নাম, ফোন, ঠিকানা ও একটি নোট দিয়েই অর্ডার করেন। আপনার ডেলিভারি চার্জ, ভ্যাট/ট্যাক্স ও রাউন্ডিং স্বয়ংক্রিয়ভাবে যোগ হয়।' },
+          { title: 'বিকাশ, নগদ বা ব্যাংক — যাচাই আপনার হাতে', description: 'কাস্টমার আপনাকে পেমেন্ট করে ট্রানজ্যাকশন আইডি দেন ও পেমেন্টের স্ক্রিনশট আপলোড করেন। প্রতিটি পেমেন্ট আপনি নিজে যাচাই করেন।' },
+          { title: 'অর্ডার ও স্টক এক জায়গায়', description: 'অনলাইন অর্ডার সরাসরি আপনার ERP-তে আসে, স্টকও আপডেট হয় স্বয়ংক্রিয়ভাবে। ইনবক্স থেকে অর্ডার আর খাতায় তুলতে হবে না।' },
+        ],
+        alsoIncluded: 'আরও থাকছে: রেফারেন্স নম্বর দিয়ে কাস্টমার নিজেই অর্ডার ট্র্যাক করতে পারেন, আর আপনি নিজের লেখা শপ পলিসি প্রকাশ করতে পারেন।',
+        planNote: 'ERP + স্টোরফ্রন্ট প্ল্যানে অন্তর্ভুক্ত। প্রথম মাস বিনামূল্যে।',
+        pricingLink: 'মূল্য দেখুন',
       },
       unitConversion: {
         eyebrow: 'ইউনিট কনভার্সন',
@@ -1122,7 +1152,7 @@ export const translations = {
         title: 'আপনার দোকান, আপনার নিয়মে রোল',
         subtitle: 'দোকানের প্রতিটি কাজের জন্য আলাদা রোল তৈরি করুন, আর ঠিক করে দিন কে কী দেখতে, এডিট করতে বা মুছতে পারবে। চাইলে তৈরি থাকা তিনটি রোলও সরাসরি ব্যবহার করতে পারেন।',
         items: [
-          { tag: 'নিজস্ব রোল', title: 'নিজের মতো রোল বানান', description: '"ডেলিভারি স্টাফ" নামে একটি রোল বানান, যে অর্ডার দেখবে ও কুরিয়ার বুক করবে, কিন্তু আপনার ক্রয়, খরচ বা রিপোর্ট দেখতে পাবে না। প্রতিটি অংশে দেখা, এডিট ও মোছার অনুমতি আলাদা করে দিন।' },
+          { tag: 'নিজস্ব রোল', title: 'নিজের মতো রোল বানান', description: '"ডেলিভারি স্টাফ" নামে একটি রোল বানান, যে বিক্রয় অর্ডার দেখতে ও আপডেট করতে পারবে, কিন্তু আপনার ক্রয়, খরচ বা রিপোর্ট দেখতে পাবে না। প্রতিটি অংশে দেখা, এডিট ও মোছার অনুমতি আলাদা করে দিন।' },
           { tag: 'মালিক', title: 'অর্গানাইজেশন অ্যাডমিন', description: 'পূর্ণ নিয়ন্ত্রণ — দোকানের সেটিংস, টিম, রোল ও প্রতিটি মডিউল।' },
           { tag: 'তদারকি', title: 'ম্যানেজার', description: 'দৈনন্দিন কাজ চালান, রিপোর্ট ও কার্যক্রমের লগ দেখেন, খরচের চেয়ে কম দামে বিক্রি অনুমোদন করতে পারেন। দোকানের সেটিংস বা রোল বদলাতে পারেন না।' },
           { tag: 'দৈনন্দিন', title: 'স্টাফ', description: 'বিক্রয়, ক্রয়, স্টক, পেমেন্ট ও খরচ এন্ট্রি করেন। কোনো রেকর্ড মুছতে, রিপোর্ট দেখতে বা টিম সামলাতে পারেন না।' },

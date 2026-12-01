@@ -16,6 +16,13 @@ import {
   Users,
   Layers,
   CalendarCheck,
+  Store,
+  LayoutTemplate,
+  Languages,
+  ShoppingBag,
+  Wallet,
+  RefreshCw,
+  ArrowRight,
 } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import WhatsAppIcon from '../components/WhatsAppIcon'
@@ -29,9 +36,9 @@ const HIDAYAERP_LD = {
       '@type': 'WebPage',
       '@id': 'https://hidayasoft.com/erp#webpage',
       url: 'https://hidayasoft.com/erp',
-      name: 'HidayaERP — Inventory, Sales & Purchases for Online Sellers',
+      name: 'HidayaERP: Inventory Software & Online Shop for Bangladesh Sellers',
       isPartOf: { '@id': 'https://hidayasoft.com/#website' },
-      description: 'HidayaERP is an inventory, sales and purchases ERP for online and small retail sellers of any kind — gadgets, fashion, cosmetics, jewellery, perfume and more — with unit conversion for items bought and sold in different units, and an optional hosted online shop: multiple templates, customisable layout, a free hidayasoft.com subdomain or your own domain.',
+      description: 'HidayaERP is inventory, sales and purchases software for sellers in Bangladesh who sell on Facebook, Instagram, TikTok, WhatsApp or in a shop: gadgets, fashion, cosmetics, jewellery, perfume, attar and decants. Unit conversion handles items bought by the bottle or carton and sold by the millilitre or piece. An optional online shop adds templates, a free yourshop.hidayasoft.com address or your own domain, bKash, Nagad and bank payments you review, and orders that update stock.',
       inLanguage: ['en-US', 'bn-BD'],
     },
     {
@@ -42,14 +49,14 @@ const HIDAYAERP_LD = {
       applicationSubCategory: 'Inventory & Sales Management',
       operatingSystem: 'Web',
       offers: [
-        { '@type': 'Offer', name: 'ERP Only', price: '8000', priceCurrency: 'BDT',
+        { '@type': 'Offer', name: 'ERP Only', price: '8000', priceCurrency: 'BDT', eligibleRegion: { '@type': 'Country', name: 'Bangladesh' },
           description: '1-month free trial with no payment. If you continue: one-time ৳5,000 setup fee, then ৳1,000/month (no minimum term) or ৳8,000/year.',
           priceSpecification: [
             { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/Subscription', price: '1000', priceCurrency: 'BDT', billingDuration: 'P1M', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
             { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/Subscription', price: '8000', priceCurrency: 'BDT', billingDuration: 'P1Y', unitCode: 'ANN', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'ANN' } },
             { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/ActivationFee', price: '5000', priceCurrency: 'BDT' },
           ] },
-        { '@type': 'Offer', name: 'ERP + Storefront', price: '20000', priceCurrency: 'BDT',
+        { '@type': 'Offer', name: 'ERP + Storefront', price: '20000', priceCurrency: 'BDT', eligibleRegion: { '@type': 'Country', name: 'Bangladesh' },
           description: '1-month free trial with no payment. If you continue: one-time ৳5,000 setup fee, then ৳2,000/month (no minimum term) or ৳20,000/year. Hosted shop, multiple templates, free hidayasoft.com subdomain or own domain.',
           priceSpecification: [
             { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/Subscription', price: '2000', priceCurrency: 'BDT', billingDuration: 'P1M', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
@@ -57,7 +64,7 @@ const HIDAYAERP_LD = {
             { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/ActivationFee', price: '5000', priceCurrency: 'BDT' },
           ] },
       ],
-      description: 'Inventory, sales, purchases, supplier ledgers, team roles, unit conversion and customisable delivery, VAT/tax and rounding. Optional hosted storefront with multiple customisable templates, a free hidayasoft.com subdomain or your own domain, and stock/order sync.',
+      description: 'Inventory, sales and purchases software for online and small retail sellers in Bangladesh, with supplier ledgers, team roles, unit conversion (bottle or carton to millilitre or piece) and your own delivery charges, VAT/tax and rounding. Optional online shop for sellers moving from Facebook, Instagram, TikTok or WhatsApp to their own website: templates, customisable layout, a free yourshop.hidayasoft.com address or your own domain, bKash/Nagad/bank payments reviewed by you, and orders that update ERP stock. Setup and onboarding with the HidayaSoft team.',
       url: 'https://hidayasoft.com/erp',
       featureList: [
         'Real-time inventory management',
@@ -72,16 +79,26 @@ const HIDAYAERP_LD = {
         'Free hidayasoft.com subdomain for your storefront',
         'Connect your own domain',
         'Storefront stock and order sync with the ERP',
+        'Unit conversion for perfume, attar and decants sold by the millilitre',
+        'Online shop website for Facebook, Instagram, TikTok and WhatsApp sellers',
+        'bKash, Nagad and bank transfer payments with manual review',
+        'Hands-on setup and onboarding by the HidayaSoft team',
       ],
+      audience: {
+        '@type': 'BusinessAudience',
+        audienceType: 'Online sellers on Facebook, Instagram, TikTok and WhatsApp, and small retail and wholesale shops, including perfume, attar, decant, gadget, fashion and cosmetics sellers',
+        geographicArea: { '@type': 'Country', name: 'Bangladesh' },
+      },
       author: { '@id': 'https://hidayasoft.com/#organization' },
       publisher: { '@id': 'https://hidayasoft.com/#organization' },
       inLanguage: ['en', 'bn'],
-      keywords: 'ERP software, inventory management, small business ERP, online seller inventory, e-commerce inventory, retail and wholesale software, unit conversion, Bangladesh ERP',
+      keywords: 'inventory software Bangladesh, ইনভেন্টরি সফটওয়্যার, ecommerce website for Facebook page, ফেসবুক পেজ থেকে ওয়েবসাইট, অনলাইন শপ ওয়েবসাইট, perfume decant inventory, attar business software, আতর ব্যবসা, পারফিউম ডিক্যান্ট, gadget shop inventory software, গ্যাজেট শপ সফটওয়্যার, unit conversion inventory',
     },
   ],
 }
 
 const FEATURE_ICONS = [Package, ShoppingCart, Truck, ArrowLeftRight, ShieldCheck, BarChart3]
+const STOREFRONT_ICONS = [Store, LayoutTemplate, Languages, ShoppingBag, Wallet, RefreshCw]
 const ROLE_ICONS = [UserCog, Building2, Eye, Users]
 
 function StatTile({ label, value, tone = 'default' }) {
@@ -275,18 +292,18 @@ export default function HidayaERPPage() {
   const pageUrl = isBangla ? PAGE_URL_BN : PAGE_URL
 
   const title = isBangla
-    ? 'হিদায়াERP — অনলাইন বিক্রেতা ও ছোট ব্যবসার জন্য ইনভেন্টরি ও সেলস সিস্টেম | HidayaSoft'
-    : 'HidayaERP — Inventory, Sales & Purchases for Online Sellers | HidayaSoft'
+    ? 'হিদায়াERP: অনলাইন বিক্রেতাদের ইনভেন্টরি সফটওয়্যার ও অনলাইন শপ'
+    : 'HidayaERP: Inventory Software & Online Shop for Bangladesh Sellers'
   const description = isBangla
-    ? 'হিদায়াERP: যেকোনো ধরনের অনলাইন শপ ও ছোট দোকানের জন্য ইনভেন্টরি, বিক্রয় ও ক্রয় ব্যবস্থাপনা। সাথে নিতে পারেন আমাদের হোস্ট করা অনলাইন শপ: একাধিক কাস্টমাইজযোগ্য টেমপ্লেট, ফ্রি hidayasoft.com সাবডোমেইন বা আপনার নিজের ডোমেইনে।'
-    : 'HidayaERP: inventory, sales and purchases for online shops and small retailers. Add a hosted online shop on a free hidayasoft.com subdomain or your own domain.'
+    ? 'ফেসবুক, ইনস্টাগ্রাম ও টিকটক বিক্রেতাদের জন্য ইনভেন্টরি সফটওয়্যার: স্টক, বিক্রয় ও ক্রয় এক জায়গায়, চাইলে নিজের অনলাইন শপ ওয়েবসাইটও। ১ মাস ফ্রি, এরপর ৳৫,০০০ সেটআপ ও মাসে ৳১,০০০ থেকে।'
+    : 'Inventory software for Facebook, Instagram and TikTok sellers in Bangladesh, with an optional online shop. Free for 1 month, then ৳5,000 setup + from ৳1,000/month.'
 
   return (
     <>
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="keywords" content="HidayaERP, ERP software Bangladesh, inventory management software, small business ERP, online shop inventory software, e-commerce inventory Bangladesh, retail and wholesale ERP, unit conversion inventory, HidayaSoft" />
+        <meta name="keywords" content="HidayaERP, inventory software Bangladesh, ইনভেন্টরি সফটওয়্যার, ecommerce website for Facebook page, ফেসবুক পেজ থেকে ওয়েবসাইট, অনলাইন শপ ওয়েবসাইট, perfume decant inventory, attar business software, আতর ব্যবসা, পারফিউম ডিক্যান্ট, gadget shop inventory software, গ্যাজেট শপ সফটওয়্যার" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:site_name" content="HidayaSoft" />
@@ -392,8 +409,46 @@ export default function HidayaERPPage() {
           </div>
         </section>
 
+        {/* ============ ONLINE SHOP ============ */}
+        <section id="storefront" className="scroll-mt-20 section-padding section-alt border-y border-ink-100 dark:border-ink-800">
+          <div className="container-custom">
+            <Reveal className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
+              <span className="eyebrow justify-center mb-5">{te.storefront.eyebrow}</span>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-[1.1] text-ink-900 dark:text-white mb-4 text-balance">{te.storefront.title}</h2>
+              <p className="text-base sm:text-lg text-ink-600 dark:text-ink-300">{te.storefront.subtitle}</p>
+            </Reveal>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+              {te.storefront.items.map((item, i) => {
+                const Icon = STOREFRONT_ICONS[i]
+                return (
+                  <Reveal key={item.title} delay={(i % 3) * 100} className="h-full">
+                    <div className="card h-full p-6">
+                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 dark:bg-ink-700 mb-5">
+                        <Icon aria-hidden="true" className="h-5 w-5 text-primary-600 dark:text-primary-300" />
+                      </div>
+                      <h3 className="font-serif text-lg sm:text-xl text-ink-900 dark:text-white mb-2">{item.title}</h3>
+                      <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-300">{item.description}</p>
+                    </div>
+                  </Reveal>
+                )
+              })}
+            </div>
+            <Reveal>
+              <div className="mt-8 sm:mt-10 max-w-3xl mx-auto text-center space-y-3">
+                <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300">{te.storefront.alsoIncluded}</p>
+                <p className="text-sm sm:text-base text-ink-700 dark:text-ink-200">
+                  {te.storefront.planNote}{' '}
+                  <a href="#pricing" className="inline-flex items-center gap-1 font-semibold text-primary-700 dark:text-primary-300 underline underline-offset-4 hover:text-primary-800 dark:hover:text-primary-200 py-2">
+                    {te.storefront.pricingLink}<ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  </a>
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
         {/* ============ UNIT CONVERSION ============ */}
-        <section id="unit-conversion" className="scroll-mt-20 section-padding section-alt">
+        <section id="unit-conversion" className="scroll-mt-20 section-padding">
           <div className="container-custom">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
               <Reveal className="order-2 lg:order-1">
@@ -423,7 +478,7 @@ export default function HidayaERPPage() {
         </section>
 
         {/* ============ TRANSACTION DETAIL ============ */}
-        <section id="transaction-detail" className="scroll-mt-20 section-padding">
+        <section id="transaction-detail" className="scroll-mt-20 section-padding border-t border-ink-100 dark:border-ink-800">
           <div className="container-custom">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
               <Reveal>

@@ -18,6 +18,7 @@ function getErpHeaderConfig(t) {
     },
     links: [
       { name: nav.features, href: '#features' },
+      { name: nav.storefront, href: '#storefront' },
       { name: nav.roles, href: '#roles' },
       { name: nav.pricing, href: '#pricing' },
     ],
@@ -45,7 +46,7 @@ function getHidayaSoftHeaderConfig(t) {
     ],
     cta: { label: t.nav.getInTouch, href: '#contact', external: false },
     menuLabel: t.nav.menuLabel,
-    breakpoint: 'md',
+    breakpoint: 'lg',
   }
 }
 
