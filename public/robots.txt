@@ -5,7 +5,8 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-# Google AI (Search Generative Experience / AI Overviews)
+# Google-Extended controls use of content for Gemini model training and grounding
+# in Gemini Apps / Vertex AI. It does not affect Google Search or AI Overviews.
 User-agent: Google-Extended
 Allow: /
 
@@ -16,6 +17,9 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
 # Anthropic / Claude
 User-agent: anthropic-ai
 Allow: /
@@ -23,8 +27,17 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 # Perplexity
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 # Meta AI

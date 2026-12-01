@@ -12,10 +12,16 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import HifzQalbPage from './pages/HifzQalb'
 import HifzQalbPrivacyPage from './pages/HifzQalbPrivacy'
+import PrivacyPage from './pages/Privacy'
 import HidayaERPPage from './pages/HidayaERP'
+
+const HOME_URL = 'https://hidayasoft.com/'
+const HOME_URL_BN = 'https://hidayasoft.com/?lang=bn'
 
 function HomePage() {
   const location = useLocation()
+  const { language } = useLanguage()
+  const pageUrl = language === 'bn' ? HOME_URL_BN : HOME_URL
 
   useEffect(() => {
     if (location.hash) {
@@ -26,6 +32,13 @@ function HomePage() {
 
   return (
     <>
+      <Helmet>
+        <meta property="og:url" content={pageUrl} />
+        <link rel="canonical" href={pageUrl} />
+        <link rel="alternate" href={HOME_URL} hrefLang="en" />
+        <link rel="alternate" href={HOME_URL_BN} hrefLang="bn" />
+        <link rel="alternate" href={HOME_URL} hrefLang="x-default" />
+      </Helmet>
       <Hero />
       <About />
       <Products />
@@ -41,8 +54,9 @@ function AppContent() {
   const location = useLocation()
 
   useEffect(() => {
+    if (location.hash) return
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [location.pathname])
+  }, [location.pathname, location.hash])
 
   return (
     <div className="min-h-screen bg-white dark:bg-ink-950 text-ink-900 dark:text-ink-100 transition-colors duration-300">
@@ -52,7 +66,6 @@ function AppContent() {
         <meta name="description" content={t.seo.description} />
         <meta name="keywords" content={t.seo.keywords} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={isBangla ? 'https://hidayasoft.com/?lang=bn' : 'https://hidayasoft.com/'} />
         <meta property="og:site_name" content="HidayaSoft" />
         <meta property="og:title" content={t.seo.title} />
         <meta property="og:description" content={t.seo.description} />
@@ -63,10 +76,6 @@ function AppContent() {
         <meta name="twitter:title" content={t.seo.title} />
         <meta name="twitter:description" content={t.seo.description} />
         <meta name="twitter:image" content="https://hidayasoft.com/logo.png" />
-        <link rel="canonical" href={isBangla ? 'https://hidayasoft.com/?lang=bn' : 'https://hidayasoft.com/'} />
-        <link rel="alternate" href="https://hidayasoft.com/" hrefLang="en" />
-        <link rel="alternate" href="https://hidayasoft.com/?lang=bn" hrefLang="bn" />
-        <link rel="alternate" href="https://hidayasoft.com/" hrefLang="x-default" />
       </Helmet>
       <Header />
       <main>
@@ -75,6 +84,7 @@ function AppContent() {
           <Route path="/hifzqalb" element={<HifzQalbPage />} />
           <Route path="/hifzqalb/privacy" element={<HifzQalbPrivacyPage />} />
           <Route path="/erp" element={<HidayaERPPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
         </Routes>
       </main>
       <Footer />

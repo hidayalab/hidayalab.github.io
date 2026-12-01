@@ -6,8 +6,13 @@
 
 - [HifzQalb](https://hidayasoft.com/hifzqalb): Free Quran memorization app for Android and web. Uses spaced repetition and active recall. Guided paths from daily prayer surahs to full hifz. No account needed, works offline, no ads — forever free.
 - [Amana Fund](https://www.amanafund.org/): Interest-free microfinance (Qard Hasan) for families in need. HidayaSoft built and maintains their website and management software.
-- HidayaERP: Business ERP — inventory, customers, suppliers, purchases, sales and payments with a customized analytics dashboard.
+- [HidayaERP](https://hidayasoft.com/erp): Business ERP for online and small retail sellers of any category: inventory, customers, suppliers, purchases, sales and payments, with unit conversion and customisable delivery, VAT/tax and rounding. Optional hosted online storefront with multiple customisable templates, a free hidayasoft.com subdomain or your own domain, and stock/order sync with the ERP. Pricing: 1-month free trial, no payment; ERP Only ৳1,000/month or ৳8,000/year; ERP + Storefront ৳2,000/month or ৳20,000/year; ৳5,000 one-time setup after the trial.
 - School Management System: Digital administration for schools — student and teacher records, attendance, expenses, salary and tuition management.
+
+## Policies
+
+- [Privacy policy](https://hidayasoft.com/privacy): how HidayaSoft handles personal data on the website and in HidayaERP; no analytics or tracking.
+- [HifzQalb privacy policy](https://hidayasoft.com/hifzqalb/privacy): what the HifzQalb app collects and how to delete it.
 
 ## Mission
 

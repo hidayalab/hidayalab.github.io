@@ -2,10 +2,15 @@ import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
 
+const PAGE_URL = 'https://hidayasoft.com/hifzqalb/privacy'
+const PAGE_URL_BN = 'https://hidayasoft.com/hifzqalb/privacy?lang=bn'
+
 export default function HifzQalbPrivacyPage() {
   const { t, language } = useLanguage()
   const isBangla = language === 'bn'
   const tp = t.hifzqalb.privacy
+
+  const pageUrl = isBangla ? PAGE_URL_BN : PAGE_URL
 
   const title = isBangla
     ? 'গোপনীয়তা নীতি — হিফজকলব | হিদায়াসফট'
@@ -20,7 +25,7 @@ export default function HifzQalbPrivacyPage() {
         <title>{title}</title>
         <meta name="description" content={description} />
         <meta name="robots" content="noindex, follow" />
-        <link rel="canonical" href="https://hidayasoft.com/hifzqalb/privacy" />
+        <link rel="canonical" href={pageUrl} />
       </Helmet>
 
       <div className="pt-16 md:pt-[72px] min-h-screen bg-[#FAF6F1] dark:bg-ink-950 text-primary-900 dark:text-white transition-colors duration-300">

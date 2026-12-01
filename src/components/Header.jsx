@@ -4,22 +4,83 @@ import { Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import LanguageToggle from './LanguageToggle'
 import BrandMark from './BrandMark'
+import WhatsAppIcon from './WhatsAppIcon'
+import { getHeaderConfig } from './headerConfig'
 import { useLanguage } from '../contexts/LanguageContext'
+
+// Full static class strings per breakpoint so Tailwind does not purge them.
+const BREAKPOINT_CLASSES = {
+  md: {
+    desktopNav: 'hidden md:flex md:items-center md:gap-1',
+    mobileControls: 'md:hidden flex items-center gap-2',
+    mobileMenu: 'md:hidden animate-fade-in',
+  },
+  lg: {
+    desktopNav: 'hidden lg:flex lg:items-center lg:gap-1',
+    mobileControls: 'lg:hidden flex items-center gap-2',
+    mobileMenu: 'lg:hidden animate-fade-in',
+  },
+}
+
+const DESKTOP_LINK_CLASS =
+  'relative px-4 py-2 text-sm font-medium text-ink-600 dark:text-ink-300 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200'
+const MOBILE_LINK_CLASS =
+  'block px-4 py-3 rounded-xl text-base font-medium text-ink-700 dark:text-ink-200 hover:bg-primary-50 dark:hover:bg-ink-800 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200'
+const DESKTOP_CTA_CLASS = 'btn-primary ml-2 !py-2 !px-5 text-sm'
+const MOBILE_CTA_CLASS = 'btn-primary w-full mt-2'
+const MOBILE_CTA_TOP_CLASS = 'btn-primary w-full mb-2'
+const BRAND_TEXT_CLASS = 'text-xl font-display font-extrabold tracking-tight text-ink-900 dark:text-white'
+const BRAND_MARK_CLASS = 'h-9 w-9 transition-transform duration-300 group-hover:rotate-[18deg]'
+
+function normalizePath(pathname) {
+  if (pathname.length > 1 && pathname.endsWith('/')) return pathname.slice(0, -1)
+  return pathname
+}
+
+// Section link: plain anchor when already on the target page, router link otherwise.
+function SectionLink({ href, home, isAtHome, className, onClick, children }) {
+  if (isAtHome) {
+    return (
+      <a href={href} className={className} onClick={onClick}>
+        {children}
+      </a>
+    )
+  }
+  return (
+    <Link to={`${home}${href}`} className={className} onClick={onClick}>
+      {children}
+    </Link>
+  )
+}
+
+function CtaLink({ cta, home, isAtHome, className, onClick }) {
+  if (cta.external) {
+    return (
+      <a href={cta.href} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
+        {cta.icon === 'whatsapp' && <WhatsAppIcon />}
+        {cta.label}
+      </a>
+    )
+  }
+  return (
+    <SectionLink href={cta.href} home={home} isAtHome={isAtHome} className={className} onClick={onClick}>
+      {cta.label}
+    </SectionLink>
+  )
+}
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { t } = useLanguage()
   const location = useLocation()
-  const isHome = location.pathname === '/'
 
-  const navigation = [
-    { name: t.nav.home, href: '#home' },
-    { name: t.nav.about, href: '#about' },
-    { name: t.nav.products, href: '#products' },
-    { name: t.nav.impact, href: '#impact' },
-    { name: t.nav.contact, href: '#contact' },
-  ]
+  const config = getHeaderConfig(location.pathname, t)
+  const { brand, links, cta, backLink, menuLabel } = config
+  const breakpointClasses = BREAKPOINT_CLASSES[config.breakpoint]
+  const isAtHome = normalizePath(location.pathname) === brand.home
+  const isCtaFirstInMenu = Boolean(backLink)
+  const closeMenu = () => setIsMenuOpen(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -27,6 +88,29 @@ export default function Header() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    setIsMenuOpen(false)
+  }, [location.pathname, location.hash, location.key])
+
+  useEffect(() => {
+    if (!isMenuOpen) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setIsMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isMenuOpen])
+
+  const brandContent = (
+    <>
+      <BrandMark className={BRAND_MARK_CLASS} />
+      <span className={BRAND_TEXT_CLASS}>
+        {brand.label}
+        <span className="text-gradient">{brand.accent}</span>
+      </span>
+    </>
+  )
 
   return (
     <header
@@ -36,63 +120,53 @@ export default function Header() {
     >
       <nav className="container-custom">
         <div className="flex items-center justify-between h-16 md:h-18">
-          {isHome ? (
-            <a href="#home" className="flex items-center gap-2.5 group">
-              <BrandMark className="h-9 w-9 transition-transform duration-300 group-hover:rotate-[18deg]" />
-              <span className="text-xl font-display font-extrabold tracking-tight text-ink-900 dark:text-white">
-                Hidaya<span className="text-gradient">Soft</span>
-              </span>
-            </a>
-          ) : (
-            <Link to="/#home" className="flex items-center gap-2.5 group">
-              <BrandMark className="h-9 w-9 transition-transform duration-300 group-hover:rotate-[18deg]" />
-              <span className="text-xl font-display font-extrabold tracking-tight text-ink-900 dark:text-white">
-                Hidaya<span className="text-gradient">Soft</span>
-              </span>
-            </Link>
-          )}
-
-          <div className="hidden md:flex md:items-center md:gap-1">
-            {navigation.map((item) =>
-              isHome ? (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className="relative px-4 py-2 text-sm font-medium text-ink-600 dark:text-ink-300 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
-                >
-                  {item.name}
-                </a>
-              ) : (
-                <Link
-                  key={item.name}
-                  to={`/${item.href}`}
-                  className="relative px-4 py-2 text-sm font-medium text-ink-600 dark:text-ink-300 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
-                >
-                  {item.name}
-                </Link>
-              )
-            )}
-            <div className="mx-2 h-6 w-px bg-ink-100 dark:bg-ink-700" />
-            <LanguageToggle />
-            <ThemeToggle />
-            {isHome ? (
-              <a href="#contact" className="btn-primary ml-2 !py-2 !px-5 text-sm">
-                {t.nav.getInTouch}
-              </a>
-            ) : (
-              <Link to="/#contact" className="btn-primary ml-2 !py-2 !px-5 text-sm">
-                {t.nav.getInTouch}
+          <div className="flex items-center gap-3 min-w-0">
+            <SectionLink
+              href={brand.anchor}
+              home={brand.home}
+              isAtHome={isAtHome}
+              className="flex items-center gap-2.5 group"
+            >
+              {brandContent}
+            </SectionLink>
+            {brand.parentLink && (
+              <Link
+                to={brand.parentLink.to}
+                className="hidden sm:inline text-xs text-ink-500 dark:text-ink-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
+              >
+                {brand.parentLink.label}
               </Link>
             )}
           </div>
 
-          <div className="md:hidden flex items-center gap-2">
+          <div className={breakpointClasses.desktopNav}>
+            {links.map((item) => (
+              <SectionLink
+                key={item.href}
+                href={item.href}
+                home={brand.home}
+                isAtHome={isAtHome}
+                className={DESKTOP_LINK_CLASS}
+              >
+                {item.name}
+              </SectionLink>
+            ))}
+            <div className="mx-2 h-6 w-px bg-ink-100 dark:bg-ink-700" />
+            <LanguageToggle />
+            <ThemeToggle />
+            <CtaLink cta={cta} home={brand.home} isAtHome={isAtHome} className={DESKTOP_CTA_CLASS} />
+          </div>
+
+          <div className={breakpointClasses.mobileControls}>
             <LanguageToggle />
             <ThemeToggle />
             <button
+              type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-xl text-ink-700 dark:text-ink-200 hover:bg-primary-50 dark:hover:bg-ink-800 transition-colors duration-200"
-              aria-label="Toggle menu"
+              className="inline-flex items-center justify-center h-11 w-11 rounded-xl text-ink-700 dark:text-ink-200 hover:bg-primary-50 dark:hover:bg-ink-800 transition-colors duration-200"
+              aria-label={menuLabel}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
             >
               {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -100,44 +174,41 @@ export default function Header() {
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden animate-fade-in">
+          <div id="mobile-menu" className={breakpointClasses.mobileMenu}>
             <div className="px-2 pt-2 pb-4 space-y-1 border-t border-ink-100 dark:border-ink-800">
-              {navigation.map((item) =>
-                isHome ? (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    className="block px-4 py-3 rounded-xl text-base font-medium text-ink-700 dark:text-ink-200 hover:bg-primary-50 dark:hover:bg-ink-800 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {item.name}
-                  </a>
-                ) : (
-                  <Link
-                    key={item.name}
-                    to={`/${item.href}`}
-                    className="block px-4 py-3 rounded-xl text-base font-medium text-ink-700 dark:text-ink-200 hover:bg-primary-50 dark:hover:bg-ink-800 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                )
+              {isCtaFirstInMenu && (
+                <CtaLink
+                  cta={cta}
+                  home={brand.home}
+                  isAtHome={isAtHome}
+                  className={MOBILE_CTA_TOP_CLASS}
+                  onClick={closeMenu}
+                />
               )}
-              {isHome ? (
-                <a
-                  href="#contact"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="btn-primary w-full mt-2"
+              {links.map((item) => (
+                <SectionLink
+                  key={item.href}
+                  href={item.href}
+                  home={brand.home}
+                  isAtHome={isAtHome}
+                  className={MOBILE_LINK_CLASS}
+                  onClick={closeMenu}
                 >
-                  {t.nav.getInTouch}
-                </a>
-              ) : (
-                <Link
-                  to="/#contact"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="btn-primary w-full mt-2"
-                >
-                  {t.nav.getInTouch}
+                  {item.name}
+                </SectionLink>
+              ))}
+              {!isCtaFirstInMenu && (
+                <CtaLink
+                  cta={cta}
+                  home={brand.home}
+                  isAtHome={isAtHome}
+                  className={MOBILE_CTA_CLASS}
+                  onClick={closeMenu}
+                />
+              )}
+              {backLink && (
+                <Link to={backLink.to} className={MOBILE_LINK_CLASS} onClick={closeMenu}>
+                  {backLink.label}
                 </Link>
               )}
             </div>
