@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import {
   Package,
@@ -8,16 +10,24 @@ import {
   BarChart3,
   CheckCircle2,
   Mail,
+  UserCog,
   Building2,
   Eye,
   Users,
   Layers,
+  CalendarCheck,
+  Store,
+  LayoutTemplate,
+  Languages,
+  ShoppingBag,
+  Wallet,
+  RefreshCw,
+  ArrowRight,
 } from 'lucide-react'
 import Reveal from '../components/Reveal'
+import WhatsAppIcon from '../components/WhatsAppIcon'
 import { useLanguage } from '../contexts/LanguageContext'
-
-const EMAIL = 'hidayasoft@gmail.com'
-const WHATSAPP = 'https://wa.me/601114243024'
+import { EMAIL, WHATSAPP } from '../constants/contact'
 
 const HIDAYAERP_LD = {
   '@context': 'https://schema.org',
@@ -26,9 +36,9 @@ const HIDAYAERP_LD = {
       '@type': 'WebPage',
       '@id': 'https://hidayasoft.com/erp#webpage',
       url: 'https://hidayasoft.com/erp',
-      name: 'HidayaERP — Inventory, Sales & Purchases for Online Sellers',
+      name: 'HidayaERP: Inventory Software & Online Shop for Bangladesh Sellers',
       isPartOf: { '@id': 'https://hidayasoft.com/#website' },
-      description: 'HidayaERP is an inventory, sales and purchases ERP built for sellers who buy in one unit and sell in another — bottles to millilitres, cartons to pieces.',
+      description: 'HidayaERP is inventory, sales and purchases software for sellers in Bangladesh who sell on Facebook, Instagram, TikTok, WhatsApp or in a shop: gadgets, fashion, cosmetics, jewellery, perfume, attar and decants. Unit conversion handles items bought by the bottle or carton and sold by the millilitre or piece. An optional online shop adds templates, a free yourshop.hidayasoft.com address or your own domain, bKash, Nagad and bank payments you review, and orders that update stock.',
       inLanguage: ['en-US', 'bn-BD'],
     },
     {
@@ -38,27 +48,58 @@ const HIDAYAERP_LD = {
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: 'Inventory & Sales Management',
       operatingSystem: 'Web',
-      offers: { '@type': 'Offer', price: '8000', priceCurrency: 'BDT' },
-      description: 'Inventory management, sales, purchases, supplier ledgers, team roles and unit-conversion support for online sellers and small businesses.',
+      offers: [
+        { '@type': 'Offer', name: 'ERP Only', price: '8000', priceCurrency: 'BDT', eligibleRegion: { '@type': 'Country', name: 'Bangladesh' },
+          description: '1-month free trial with no payment. If you continue: one-time ৳5,000 setup fee, then ৳1,000/month (no minimum term) or ৳8,000/year.',
+          priceSpecification: [
+            { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/Subscription', price: '1000', priceCurrency: 'BDT', billingDuration: 'P1M', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
+            { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/Subscription', price: '8000', priceCurrency: 'BDT', billingDuration: 'P1Y', unitCode: 'ANN', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'ANN' } },
+            { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/ActivationFee', price: '5000', priceCurrency: 'BDT' },
+          ] },
+        { '@type': 'Offer', name: 'ERP + Storefront', price: '20000', priceCurrency: 'BDT', eligibleRegion: { '@type': 'Country', name: 'Bangladesh' },
+          description: '1-month free trial with no payment. If you continue: one-time ৳5,000 setup fee, then ৳2,000/month (no minimum term) or ৳20,000/year. Hosted shop, multiple templates, free hidayasoft.com subdomain or own domain.',
+          priceSpecification: [
+            { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/Subscription', price: '2000', priceCurrency: 'BDT', billingDuration: 'P1M', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
+            { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/Subscription', price: '20000', priceCurrency: 'BDT', billingDuration: 'P1Y', unitCode: 'ANN', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'ANN' } },
+            { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/ActivationFee', price: '5000', priceCurrency: 'BDT' },
+          ] },
+      ],
+      description: 'Inventory, sales and purchases software for online and small retail sellers in Bangladesh, with supplier ledgers, team roles, unit conversion (bottle or carton to millilitre or piece) and your own delivery charges, VAT/tax and rounding. Optional online shop for sellers moving from Facebook, Instagram, TikTok or WhatsApp to their own website: templates, customisable layout, a free yourshop.hidayasoft.com address or your own domain, bKash/Nagad/bank payments reviewed by you, and orders that update ERP stock. Setup and onboarding with the HidayaSoft team.',
       url: 'https://hidayasoft.com/erp',
       featureList: [
         'Real-time inventory management',
         'Sales, refunds and returns',
         'Purchases and supplier ledgers',
         'Buy-in-bulk, sell-by-piece unit conversion',
-        'Team roles and permissions',
+        'Custom team roles with view/edit/delete permissions',
         'Reports and insights',
+        'Customisable delivery charges, VAT/tax and rounding',
+        'Optional hosted online storefront with multiple templates',
+        'Customisable storefront look and layout',
+        'Free hidayasoft.com subdomain for your storefront',
+        'Connect your own domain',
+        'Storefront stock and order sync with the ERP',
+        'Unit conversion for perfume, attar and decants sold by the millilitre',
+        'Online shop website for Facebook, Instagram, TikTok and WhatsApp sellers',
+        'bKash, Nagad and bank transfer payments with manual review',
+        'Hands-on setup and onboarding by the HidayaSoft team',
       ],
+      audience: {
+        '@type': 'BusinessAudience',
+        audienceType: 'Online sellers on Facebook, Instagram, TikTok and WhatsApp, and small retail and wholesale shops, including perfume, attar, decant, gadget, fashion and cosmetics sellers',
+        geographicArea: { '@type': 'Country', name: 'Bangladesh' },
+      },
       author: { '@id': 'https://hidayasoft.com/#organization' },
       publisher: { '@id': 'https://hidayasoft.com/#organization' },
       inLanguage: ['en', 'bn'],
-      keywords: 'ERP software, inventory management, small business ERP, unit conversion, perfume decant business, wholesale retail software, Bangladesh ERP',
+      keywords: 'inventory software Bangladesh, ইনভেন্টরি সফটওয়্যার, ecommerce website for Facebook page, ফেসবুক পেজ থেকে ওয়েবসাইট, অনলাইন শপ ওয়েবসাইট, perfume decant inventory, attar business software, আতর ব্যবসা, পারফিউম ডিক্যান্ট, gadget shop inventory software, গ্যাজেট শপ সফটওয়্যার, unit conversion inventory',
     },
   ],
 }
 
 const FEATURE_ICONS = [Package, ShoppingCart, Truck, ArrowLeftRight, ShieldCheck, BarChart3]
-const ROLE_ICONS = [Building2, Eye, Users, Layers]
+const STOREFRONT_ICONS = [Store, LayoutTemplate, Languages, ShoppingBag, Wallet, RefreshCw]
+const ROLE_ICONS = [UserCog, Building2, Eye, Users]
 
 function StatTile({ label, value, tone = 'default' }) {
   const toneClass =
@@ -79,9 +120,9 @@ function StatTile({ label, value, tone = 'default' }) {
 function DashboardMock() {
   const tabs = ['Overview', 'Sales', 'Purchases', 'Statement']
   const items = [
-    { name: 'Rose Attar 12ml', pct: 92 },
-    { name: 'Oud Bottle 750ml', pct: 74 },
-    { name: 'Musk Vial 6ml', pct: 58 },
+    { name: 'Earbuds Pro', pct: 92 },
+    { name: 'Cotton Panjabi', pct: 74 },
+    { name: 'Rose Attar 12ml', pct: 58 },
   ]
   return (
     <div className="rounded-2xl sm:rounded-3xl border border-ink-100 dark:border-ink-700 bg-white dark:bg-ink-800 shadow-soft p-4 sm:p-6">
@@ -146,34 +187,34 @@ function OrderFormMock() {
       <div className="flex items-center justify-between mb-3.5 sm:mb-4">
         <span className="text-xs sm:text-sm font-display font-bold text-ink-900 dark:text-white">Add item</span>
         <span className="chip bg-primary-50 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300 !text-[10px]">
-          Box 01
+          Line 01
         </span>
       </div>
 
       <div className="rounded-xl bg-[#f6f2ea] dark:bg-ink-700/40 px-3.5 py-2.5 sm:px-4 sm:py-3 mb-3">
         <div className="text-[10px] sm:text-[11px] text-ink-500 dark:text-ink-400 mb-1">Item</div>
-        <div className="text-xs sm:text-sm font-semibold text-ink-900 dark:text-white">Oud Attar — 100ml Bottle</div>
+        <div className="text-xs sm:text-sm font-semibold text-ink-900 dark:text-white">USB-C Charger — Carton of 50</div>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 mb-3">
         <div className="rounded-xl border border-ink-100 dark:border-ink-700 px-3 py-2 sm:px-3.5 sm:py-2.5">
           <div className="text-[10px] sm:text-[11px] text-ink-500 dark:text-ink-400 mb-1">Purchase unit</div>
-          <div className="text-xs sm:text-sm font-semibold text-ink-900 dark:text-white">1 Bottle</div>
+          <div className="text-xs sm:text-sm font-semibold text-ink-900 dark:text-white">1 Carton</div>
         </div>
         <div className="rounded-xl border-2 border-primary-500 px-3 py-2 sm:px-3.5 sm:py-2.5 bg-primary-50/60 dark:bg-primary-500/10">
           <div className="text-[10px] sm:text-[11px] text-primary-700 dark:text-primary-300 mb-1">Sale unit</div>
-          <div className="text-xs sm:text-sm font-semibold text-ink-900 dark:text-white">15 ML</div>
+          <div className="text-xs sm:text-sm font-semibold text-ink-900 dark:text-white">3 Pcs</div>
         </div>
       </div>
 
       <div className="flex items-center gap-2 mb-3.5 sm:mb-4 text-[10px] sm:text-[11px] text-ink-500 dark:text-ink-400">
         <ArrowLeftRight className="h-3.5 w-3.5 text-primary-600 dark:text-primary-400 shrink-0" />
-        Converted automatically — stock deducted 15ml from a 100ml bottle
+        Converted automatically — 3 pcs deducted from a carton of 50
       </div>
 
       <div className="flex items-center justify-between pt-3 sm:pt-3.5 border-t border-ink-100 dark:border-ink-700">
         <span className="text-[11px] sm:text-xs text-ink-500 dark:text-ink-400">Line total</span>
-        <span className="text-sm sm:text-base font-display font-bold text-ink-900 dark:text-white">৳750.00</span>
+        <span className="text-sm sm:text-base font-display font-bold text-ink-900 dark:text-white">৳1,350.00</span>
       </div>
     </div>
   )
@@ -182,8 +223,8 @@ function OrderFormMock() {
 /** Transaction-detail section mockup — sales order page */
 function OrderDetailMock() {
   const rows = [
-    { item: 'Oud Attar 100ml', qty: '15 ML', total: '৳750' },
-    { item: 'Rose Vial 6ml', qty: '2 pcs', total: '৳320' },
+    { item: 'Cotton Panjabi — M', qty: '1 pc', total: '৳750' },
+    { item: 'Oud Attar 4ml', qty: '4 ml', total: '৳320' },
   ]
   return (
     <div className="rounded-2xl sm:rounded-3xl border border-ink-100 dark:border-ink-700 bg-white dark:bg-ink-800 shadow-soft p-4 sm:p-6">
@@ -232,26 +273,39 @@ function OrderDetailMock() {
   )
 }
 
+const PAGE_URL = 'https://hidayasoft.com/erp'
+const PAGE_URL_BN = 'https://hidayasoft.com/erp?lang=bn'
+
 export default function HidayaERPPage() {
   const { t, language } = useLanguage()
   const isBangla = language === 'bn'
   const te = t.hidayaerp
+  const location = useLocation()
+
+  useEffect(() => {
+    if (location.hash) {
+      const el = document.querySelector(location.hash)
+      if (el) el.scrollIntoView({ behavior: 'smooth' })
+    }
+  }, [location.hash, location.key])
+
+  const pageUrl = isBangla ? PAGE_URL_BN : PAGE_URL
 
   const title = isBangla
-    ? 'হিদায়াERP — অনলাইন বিক্রেতা ও ছোট ব্যবসার জন্য ইনভেন্টরি ও সেলস সিস্টেম | HidayaSoft'
-    : 'HidayaERP — Inventory, Sales & Purchases for Online Sellers | HidayaSoft'
+    ? 'হিদায়াERP: অনলাইন বিক্রেতাদের ইনভেন্টরি সফটওয়্যার ও অনলাইন শপ'
+    : 'HidayaERP: Inventory Software & Online Shop for Bangladesh Sellers'
   const description = isBangla
-    ? 'হিদায়াERP একটি ইনভেন্টরি, বিক্রয় ও ক্রয় ব্যবস্থাপনা সিস্টেম, যারা বোতল কিনে মিলিলিটার বিক্রি করেন বা কার্টন কিনে পিস বিক্রি করেন তাদের জন্য তৈরি।'
-    : 'HidayaERP is an inventory, sales and purchases ERP for sellers who buy in one unit and sell in another — bottles to millilitres, cartons to pieces. Team roles, supplier ledgers and reports included.'
+    ? 'ফেসবুক, ইনস্টাগ্রাম ও টিকটক বিক্রেতাদের জন্য ইনভেন্টরি সফটওয়্যার: স্টক, বিক্রয় ও ক্রয় এক জায়গায়, চাইলে নিজের অনলাইন শপ ওয়েবসাইটও। ১ মাস ফ্রি, এরপর ৳৫,০০০ সেটআপ ও মাসে ৳১,০০০ থেকে।'
+    : 'Inventory software for Facebook, Instagram and TikTok sellers in Bangladesh, with an optional online shop. Free for 1 month, then ৳5,000 setup + from ৳1,000/month.'
 
   return (
     <>
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="keywords" content="HidayaERP, ERP software Bangladesh, inventory management software, small business ERP, unit conversion inventory, perfume decant business software, wholesale retail ERP, HidayaSoft" />
+        <meta name="keywords" content="HidayaERP, inventory software Bangladesh, ইনভেন্টরি সফটওয়্যার, ecommerce website for Facebook page, ফেসবুক পেজ থেকে ওয়েবসাইট, অনলাইন শপ ওয়েবসাইট, perfume decant inventory, attar business software, আতর ব্যবসা, পারফিউম ডিক্যান্ট, gadget shop inventory software, গ্যাজেট শপ সফটওয়্যার" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://hidayasoft.com/erp" />
+        <meta property="og:url" content={pageUrl} />
         <meta property="og:site_name" content="HidayaSoft" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -262,17 +316,17 @@ export default function HidayaERPPage() {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content="https://hidayasoft.com/logo.png" />
-        <link rel="canonical" href="https://hidayasoft.com/erp" />
-        <link rel="alternate" href="https://hidayasoft.com/erp" hrefLang="en" />
-        <link rel="alternate" href="https://hidayasoft.com/erp?lang=bn" hrefLang="bn" />
-        <link rel="alternate" href="https://hidayasoft.com/erp" hrefLang="x-default" />
+        <link rel="canonical" href={pageUrl} />
+        <link rel="alternate" href={PAGE_URL} hrefLang="en" />
+        <link rel="alternate" href={PAGE_URL_BN} hrefLang="bn" />
+        <link rel="alternate" href={PAGE_URL} hrefLang="x-default" />
         <script type="application/ld+json">{JSON.stringify(HIDAYAERP_LD)}</script>
       </Helmet>
 
       <div className="pt-16 md:pt-[72px] min-h-screen bg-white dark:bg-ink-950 transition-colors duration-300">
 
         {/* ============ HERO ============ */}
-        <section className="relative overflow-hidden hero-radial dot-grid">
+        <section id="top" className="relative overflow-hidden hero-radial dot-grid">
           <div className="aurora bg-primary-400 h-72 w-72 -top-10 left-1/4" />
           <div className="aurora bg-gold-300 h-64 w-64 top-20 right-10" />
 
@@ -286,18 +340,17 @@ export default function HidayaERPPage() {
                 <p className="text-base sm:text-lg text-ink-600 dark:text-ink-300 max-w-xl mb-8 text-wrap-pretty">
                   {te.hero.subtitle}
                 </p>
-                <div className="flex flex-wrap gap-3 mb-9">
+                <div className="flex flex-wrap gap-3 mb-3">
                   <a href={`mailto:${EMAIL}`} className="btn-primary">
                     <Mail className="h-4 w-4" />
                     {te.hero.emailUs}
                   </a>
-                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.72 14.14c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.7 1.16 1.51 1.88 1.04.93 1.91 1.22 2.19 1.36.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.43.19.5.3.07.11.07.63-.17 1.31z" />
-                    </svg>
+                  <a href={`${WHATSAPP}?text=${encodeURIComponent(te.nav.whatsappPrefill)}`} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                    <WhatsAppIcon />
                     {te.hero.whatsappUs}
                   </a>
                 </div>
+                <p className="text-sm text-ink-600 dark:text-ink-300 mb-9">{te.hero.trialNote}</p>
                 <div>
                   <div className="text-xs font-semibold text-ink-500 dark:text-ink-400 mb-2.5">
                     {te.hero.builtFor}
@@ -356,8 +409,46 @@ export default function HidayaERPPage() {
           </div>
         </section>
 
+        {/* ============ ONLINE SHOP ============ */}
+        <section id="storefront" className="scroll-mt-20 section-padding section-alt border-y border-ink-100 dark:border-ink-800">
+          <div className="container-custom">
+            <Reveal className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
+              <span className="eyebrow justify-center mb-5">{te.storefront.eyebrow}</span>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-[1.1] text-ink-900 dark:text-white mb-4 text-balance">{te.storefront.title}</h2>
+              <p className="text-base sm:text-lg text-ink-600 dark:text-ink-300">{te.storefront.subtitle}</p>
+            </Reveal>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+              {te.storefront.items.map((item, i) => {
+                const Icon = STOREFRONT_ICONS[i]
+                return (
+                  <Reveal key={item.title} delay={(i % 3) * 100} className="h-full">
+                    <div className="card h-full p-6">
+                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 dark:bg-ink-700 mb-5">
+                        <Icon aria-hidden="true" className="h-5 w-5 text-primary-600 dark:text-primary-300" />
+                      </div>
+                      <h3 className="font-serif text-lg sm:text-xl text-ink-900 dark:text-white mb-2">{item.title}</h3>
+                      <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-300">{item.description}</p>
+                    </div>
+                  </Reveal>
+                )
+              })}
+            </div>
+            <Reveal>
+              <div className="mt-8 sm:mt-10 max-w-3xl mx-auto text-center space-y-3">
+                <p className="text-sm sm:text-base text-ink-600 dark:text-ink-300">{te.storefront.alsoIncluded}</p>
+                <p className="text-sm sm:text-base text-ink-700 dark:text-ink-200">
+                  {te.storefront.planNote}{' '}
+                  <a href="#pricing" className="inline-flex items-center gap-1 font-semibold text-primary-700 dark:text-primary-300 underline underline-offset-4 hover:text-primary-800 dark:hover:text-primary-200 py-2">
+                    {te.storefront.pricingLink}<ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  </a>
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
         {/* ============ UNIT CONVERSION ============ */}
-        <section id="unit-conversion" className="scroll-mt-20 section-padding section-alt">
+        <section id="unit-conversion" className="scroll-mt-20 section-padding">
           <div className="container-custom">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
               <Reveal className="order-2 lg:order-1">
@@ -387,7 +478,7 @@ export default function HidayaERPPage() {
         </section>
 
         {/* ============ TRANSACTION DETAIL ============ */}
-        <section className="section-padding">
+        <section id="transaction-detail" className="scroll-mt-20 section-padding border-t border-ink-100 dark:border-ink-800">
           <div className="container-custom">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
               <Reveal>
@@ -421,7 +512,7 @@ export default function HidayaERPPage() {
           <div className="container-custom">
             <Reveal className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
               <span className="eyebrow justify-center mb-5">{te.roles.eyebrow}</span>
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-[1.1] text-ink-900 dark:text-white mb-4">
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-[1.1] text-ink-900 dark:text-white mb-4 text-balance">
                 {te.roles.title}
               </h2>
               <p className="text-base sm:text-lg text-ink-600 dark:text-ink-300">{te.roles.subtitle}</p>
@@ -432,9 +523,9 @@ export default function HidayaERPPage() {
                 const Icon = ROLE_ICONS[i]
                 return (
                   <Reveal key={role.title} delay={(i % 4) * 90} className="h-full">
-                    <div className="card h-full p-6">
+                    <div className={`card h-full p-6${i === 0 ? ' border-primary-300 dark:border-primary-700' : ''}`}>
                       <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 dark:bg-ink-700 mb-4">
-                        <Icon className="h-5 w-5 text-primary-600 dark:text-primary-300" />
+                        <Icon aria-hidden="true" className="h-5 w-5 text-primary-600 dark:text-primary-300" />
                       </div>
                       <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-gold-600 dark:text-gold-400 mb-2">
                         {role.tag}
@@ -448,13 +539,17 @@ export default function HidayaERPPage() {
                 )
               })}
             </div>
+
+            <Reveal><p className="mt-8 sm:mt-10 max-w-3xl mx-auto flex items-start justify-center gap-2 text-sm sm:text-base text-ink-600 dark:text-ink-300">
+              <Layers aria-hidden="true" className="h-4 w-4 sm:h-5 sm:w-5 mt-0.5 shrink-0 text-primary-600 dark:text-primary-300" />
+              <span>{te.roles.note}</span></p></Reveal>
           </div>
         </section>
 
         {/* ============ PRICING ============ */}
         <section id="pricing" className="scroll-mt-20 section-padding">
           <div className="container-custom">
-            <Reveal className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
+            <Reveal className="max-w-2xl mx-auto text-center mb-8 sm:mb-10">
               <span className="eyebrow justify-center mb-5">{te.pricing.eyebrow}</span>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-[1.1] text-ink-900 dark:text-white mb-4">
                 {te.pricing.title}
@@ -462,49 +557,77 @@ export default function HidayaERPPage() {
               <p className="text-base sm:text-lg text-ink-600 dark:text-ink-300">{te.pricing.subtitle}</p>
             </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
-              {te.pricing.tiers.map((tier, i) => (
-                <Reveal key={tier.name} delay={(i % 3) * 100} className="h-full">
-                  <div className="card h-full p-7">
-                    <h3 className="font-display font-bold text-sm text-ink-900 dark:text-white mb-1">
-                      {tier.name}
-                    </h3>
-                    <div className="font-display text-3xl font-extrabold text-ink-900 dark:text-white mt-3">
-                      {tier.price}
+            <Reveal>
+              <div className="max-w-4xl mx-auto mb-8 sm:mb-10 flex items-start sm:items-center gap-3 rounded-2xl border border-primary-200 dark:border-primary-800 bg-primary-50 dark:bg-primary-900/30 px-4 py-3.5 sm:px-6 sm:py-4">
+                <CalendarCheck aria-hidden="true" className="h-5 w-5 shrink-0 mt-0.5 sm:mt-0 text-primary-700 dark:text-primary-300" />
+                <p className="text-sm sm:text-base leading-relaxed text-ink-700 dark:text-ink-200">
+                  <span className="font-semibold text-ink-900 dark:text-white">{te.pricing.trialTitle}</span>{' '}
+                  {te.pricing.trialText}
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto mb-6 items-stretch">
+              {te.pricing.plans.map((plan, i) => {
+                const highlighted = Boolean(plan.badge)
+                return (
+                  <Reveal key={plan.name} delay={(i % 2) * 100} className="h-full">
+                    <div
+                      className={`card h-full p-5 sm:p-7 flex flex-col relative overflow-visible ${
+                        highlighted ? 'border-2 border-primary-500 dark:border-primary-500' : ''
+                      }`}
+                    >
+                      {plan.badge && (
+                        <span className="chip absolute -top-3 left-6 bg-primary-700 text-white !text-[10px]">
+                          {plan.badge}
+                        </span>
+                      )}
+                      <h3 className="font-display font-bold text-sm text-ink-900 dark:text-white mb-1">
+                        {plan.name}
+                      </h3>
+                      <div className="grid grid-cols-2 gap-2 sm:gap-3 mt-3">
+                        <div className="rounded-xl border border-ink-100 dark:border-ink-700 p-3 sm:p-4 flex flex-col">
+                          <div className="text-xs font-semibold text-ink-500 dark:text-ink-400">{te.pricing.monthlyLabel}</div>
+                          <p aria-hidden="true" className="invisible mt-1 text-sm leading-5 select-none">&nbsp;</p>
+                          <div className="font-display text-2xl sm:text-3xl font-extrabold text-ink-900 dark:text-white">{plan.monthly.price}</div>
+                          <div className="text-xs text-ink-500 dark:text-ink-400">{plan.monthly.period}</div>
+                        </div>
+                        <div className="rounded-xl border border-primary-200 dark:border-primary-700 bg-primary-50 dark:bg-primary-900/30 p-3 sm:p-4 flex flex-col">
+                          <div className="text-xs font-semibold text-primary-700 dark:text-primary-300">{te.pricing.yearlyLabel}</div>
+                          <p className="mt-1 text-sm leading-5 text-ink-500 dark:text-ink-400">
+                            <span className="sr-only">{plan.yearly.compareSr}</span>
+                            <s aria-hidden="true" className="decoration-ink-400 dark:decoration-ink-500">{plan.yearly.compare}</s>
+                          </p>
+                          <div className="font-display text-2xl sm:text-3xl font-extrabold text-ink-900 dark:text-white">{plan.yearly.price}</div>
+                          <div className="text-xs text-ink-500 dark:text-ink-400">{plan.yearly.period}</div>
+                          <span className="mt-2 self-start rounded-lg bg-primary-100 dark:bg-primary-800/60 text-primary-800 dark:text-primary-100 text-[11px] font-semibold px-2 py-0.5">{plan.yearly.save}</span>
+                        </div>
+                      </div>
+                      <p className="mt-4 text-sm leading-relaxed text-ink-600 dark:text-ink-300 mb-5">
+                        {plan.description}
+                      </p>
+                      <ul className="flex flex-col gap-2 flex-1">
+                        {plan.features.map((feature) => (
+                          <li key={feature} className="flex items-start gap-2.5 text-sm text-ink-700 dark:text-ink-300">
+                            <CheckCircle2 className="h-4 w-4 text-primary-600 dark:text-primary-400 shrink-0 mt-0.5" />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <div className="text-xs text-ink-400 dark:text-ink-500 mb-4">{tier.period}</div>
-                    <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-                      {tier.description}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
+                  </Reveal>
+                )
+              })}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
-              {te.pricing.bundles.map((bundle, i) => (
-                <Reveal key={bundle.name} delay={(i % 2) * 100} className="h-full">
-                  <div className="card h-full p-7 border-2 border-primary-500 dark:border-primary-500 relative overflow-visible">
-                    <span className="chip absolute -top-3 left-6 bg-primary-700 text-white !text-[10px]">
-                      {bundle.badge}
-                    </span>
-                    <h3 className="font-display font-bold text-sm text-ink-900 dark:text-white mt-2 mb-1">
-                      {bundle.name}
-                    </h3>
-                    <div className="font-display text-3xl font-extrabold text-ink-900 dark:text-white mt-3">
-                      {bundle.price}
-                    </div>
-                    <div className="text-xs text-ink-400 dark:text-ink-500 mb-4">{bundle.period}</div>
-                    <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-                      {bundle.description}
-                    </p>
-                  </div>
-                </Reveal>
+            <ul className="max-w-4xl mx-auto text-sm text-ink-500 dark:text-ink-400 space-y-1 mb-10 md:text-center">
+              {te.pricing.notes.map((note) => (
+                <li key={note}>{note}</li>
               ))}
-            </div>
+            </ul>
 
             <Reveal>
-              <div className="rounded-2xl bg-[#f6f2ea] dark:bg-ink-900/60 p-7 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div className="max-w-4xl mx-auto rounded-2xl bg-[#f6f2ea] dark:bg-ink-900/60 p-7 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <div>
                   <div className="text-sm font-bold text-ink-900 dark:text-white mb-3.5">
                     {te.pricing.includesTitle}
@@ -520,11 +643,16 @@ export default function HidayaERPPage() {
                 </div>
                 <div>
                   <div className="text-sm font-bold text-ink-900 dark:text-white mb-3.5">
-                    {te.pricing.renewalTitle}
+                    {te.pricing.flexibleTitle}
                   </div>
-                  <p className="text-sm leading-relaxed text-ink-700 dark:text-ink-300">
-                    {te.pricing.renewalText}
-                  </p>
+                  <div className="flex flex-col gap-2">
+                    {te.pricing.flexible.map((line) => (
+                      <div key={line} className="flex items-start gap-2.5 text-sm text-ink-700 dark:text-ink-300">
+                        <CheckCircle2 className="h-4 w-4 text-primary-600 dark:text-primary-400 shrink-0 mt-0.5" />
+                        {line}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </Reveal>
@@ -548,17 +676,16 @@ export default function HidayaERPPage() {
                   {te.contact.emailCta}
                 </a>
                 <a
-                  href={WHATSAPP}
+                  href={`${WHATSAPP}?text=${encodeURIComponent(te.nav.whatsappPrefill)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold py-3.5 px-7 border border-white/30 transition-all duration-300 hover:-translate-y-0.5"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.72 14.14c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.7 1.16 1.51 1.88 1.04.93 1.91 1.22 2.19 1.36.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.43.19.5.3.07.11.07.63-.17 1.31z" />
-                  </svg>
+                  <WhatsAppIcon />
                   {te.contact.whatsappCta}
                 </a>
               </div>
+              <p className="mt-6 text-sm text-primary-100">{te.contact.trialNote}</p>
             </Reveal>
           </div>
         </section>

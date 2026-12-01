@@ -44,10 +44,15 @@ const HIFZQALB_LD = {
   ],
 }
 
+const PAGE_URL = 'https://hidayasoft.com/hifzqalb'
+const PAGE_URL_BN = 'https://hidayasoft.com/hifzqalb?lang=bn'
+
 export default function HifzQalbPage() {
   const { t, language } = useLanguage()
   const isBangla = language === 'bn'
   const tq = t.hifzqalb
+
+  const pageUrl = isBangla ? PAGE_URL_BN : PAGE_URL
 
   const title = isBangla
     ? 'হিফজকলব — কুরআন মুখস্থ করুন আয়াত আয়াত করে | হিদায়াসফট'
@@ -63,7 +68,7 @@ export default function HifzQalbPage() {
         <meta name="description" content={description} />
         <meta name="keywords" content="HifzQalb, Quran memorization app, hifz app, Islamic app, free Quran app, spaced repetition Quran, memorize Quran, hifz helper, HidayaSoft" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://hidayasoft.com/hifzqalb" />
+        <meta property="og:url" content={pageUrl} />
         <meta property="og:site_name" content="HidayaSoft" />
         <meta property="og:title" content={isBangla ? 'হিফজকলব — কুরআন মুখস্থ করুন আয়াত আয়াত করে' : "HifzQalb — Memorize the Qurʼan, Verse by Verse"} />
         <meta property="og:description" content={isBangla
@@ -81,10 +86,10 @@ export default function HifzQalbPage() {
         } />
         <meta name="twitter:image" content="https://hidayasoft.com/logo.png" />
         <meta name="twitter:image:alt" content="HifzQalb by HidayaSoft" />
-        <link rel="canonical" href="https://hidayasoft.com/hifzqalb" />
-        <link rel="alternate" href="https://hidayasoft.com/hifzqalb" hrefLang="en" />
-        <link rel="alternate" href="https://hidayasoft.com/hifzqalb?lang=bn" hrefLang="bn" />
-        <link rel="alternate" href="https://hidayasoft.com/hifzqalb" hrefLang="x-default" />
+        <link rel="canonical" href={pageUrl} />
+        <link rel="alternate" href={PAGE_URL} hrefLang="en" />
+        <link rel="alternate" href={PAGE_URL_BN} hrefLang="bn" />
+        <link rel="alternate" href={PAGE_URL} hrefLang="x-default" />
         <script type="application/ld+json">{JSON.stringify(HIFZQALB_LD)}</script>
       </Helmet>
 

@@ -33,7 +33,6 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://hidayasoft.com/" />
     <meta property="og:site_name" content="HidayaSoft" />
     <meta property="og:title" content="HidayaSoft — Digital Solutions for the Ummah" />
     <meta property="og:description" content="Modern, faith-conscious software for the Ummah. Building Amana Fund, HidayaERP, School Management, and HifzQalb — with part of our income devoted to charity." />
@@ -45,17 +44,12 @@
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@HidayaSoft" />
-    <meta name="twitter:url" content="https://hidayasoft.com/" />
     <meta name="twitter:title" content="HidayaSoft — Digital Solutions for the Ummah" />
     <meta name="twitter:description" content="Modern, faith-conscious software for the Ummah. Building Amana Fund, HidayaERP, School Management, and HifzQalb — with part of our income devoted to charity." />
     <meta name="twitter:image" content="https://hidayasoft.com/logo.png" />
     <meta name="twitter:image:alt" content="HidayaSoft — Digital Solutions for the Ummah" />
 
-    <!-- Canonical & hreflang -->
-    <link rel="canonical" href="https://hidayasoft.com/" />
-    <link rel="alternate" href="https://hidayasoft.com/" hreflang="en" />
-    <link rel="alternate" href="https://hidayasoft.com/?lang=bn" hreflang="bn" />
-    <link rel="alternate" href="https://hidayasoft.com/" hreflang="x-default" />
+    <!-- Canonical, og:url and hreflang are set per route via react-helmet-async (a static canonical here would be served for every SPA route) -->
 
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -162,7 +156,7 @@
             "@type": "SoftwareApplication",
             "name": "HidayaERP",
             "applicationCategory": "BusinessApplication",
-            "description": "Business ERP software — inventory, customers, suppliers, purchases, sales and payments with a customized analytics dashboard.",
+            "description": "Business ERP software: inventory, sales, purchases and payments, plus an optional hosted online storefront with multiple customisable templates on a free hidayasoft.com subdomain or your own domain.",
             "author": { "@id": "https://hidayasoft.com/#organization" }
           }
         },
