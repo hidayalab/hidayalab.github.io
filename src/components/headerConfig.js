@@ -1,5 +1,3 @@
-import { WHATSAPP } from '../constants/contact'
-
 const ERP_PATH = '/erp'
 
 function isErpPath(pathname) {
@@ -19,18 +17,17 @@ function getErpHeaderConfig(t) {
     links: [
       { name: nav.features, href: '#features' },
       { name: nav.storefront, href: '#storefront' },
-      { name: nav.roles, href: '#roles' },
       { name: nav.pricing, href: '#pricing' },
     ],
     cta: {
       label: nav.cta,
-      href: `${WHATSAPP}?text=${encodeURIComponent(nav.whatsappPrefill)}`,
-      external: true,
-      icon: 'whatsapp',
+      href: '#pricing',
+      external: false,
     },
     backLink: { to: '/', label: nav.backToHidayaSoft },
     menuLabel: nav.menuLabel,
     breakpoint: 'lg',
+    calm: true,
   }
 }
 

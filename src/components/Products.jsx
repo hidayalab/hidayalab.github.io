@@ -15,11 +15,12 @@ const STATUS_STYLES = {
   'In progress': 'bg-gold-100 text-gold-700 dark:bg-gold-500/15 dark:text-gold-300',
 }
 
+// Same order as translations.*.products.items (ERP first).
 const META = [
-  { status: 'Live', preview: AmanaPreview, href: 'https://www.amanafund.org/', external: true },
-  { status: 'Live', preview: HifzPreview, slug: 'hifzqalb' },
-  { status: 'Building', preview: ErpPreview, slug: 'erp' },
-  { status: 'Building', preview: SchoolPreview },
+  { id: 'erp', status: 'Live', preview: ErpPreview, slug: 'erp' },
+  { id: 'amana_fund', status: 'Live', preview: AmanaPreview, href: 'https://www.amanafund.org/', external: true },
+  { id: 'hifzqalb', status: 'Live', preview: HifzPreview, slug: 'hifzqalb' },
+  { id: 'school_management', status: 'Building', preview: SchoolPreview },
 ]
 
 export default function Products() {
@@ -64,6 +65,9 @@ export default function Products() {
                   {product.slug ? (
                     <Link
                       to={`/${product.slug}`}
+                      data-track="product_card_click"
+                      data-track-slug={product.id}
+                      data-track-link-type="internal"
                       className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary-800 dark:text-primary-300"
                     >
                       {t.products.learnMore}
@@ -72,6 +76,9 @@ export default function Products() {
                   ) : (
                     <a
                       href={product.href || '#contact'}
+                      data-track="product_card_click"
+                      data-track-slug={product.id}
+                      data-track-link-type={product.external ? 'external' : 'internal'}
                       {...(product.external
                         ? { target: '_blank', rel: 'noopener noreferrer' }
                         : {})}

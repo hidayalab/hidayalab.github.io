@@ -28,17 +28,6 @@ export default function About() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
           <Reveal>
-            <h3 className="font-display font-bold text-2xl text-ink-900 dark:text-white mb-5">
-              {t.about.missionTitle}
-            </h3>
-            <p className="text-ink-600 dark:text-ink-300 mb-5">
-              {t.about.missionP1Pre}
-              <span className="font-semibold text-primary-700 dark:text-primary-300">
-                {t.about.missionP1Bold}
-              </span>
-              {t.about.missionP1Post}
-            </p>
-            <p className="text-ink-600 dark:text-ink-300 mb-6">{t.about.missionP2}</p>
             <div className="glass rounded-2xl p-6 border-primary-100 dark:border-ink-700">
               <p className="text-primary-800 dark:text-primary-200 font-arabic text-xl text-center leading-relaxed">
                 وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ
@@ -57,7 +46,7 @@ export default function About() {
                   {t.about.stats.map((s, i) => (
                     <div
                       key={s.l}
-                      className="bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-100 dark:border-ink-700"
+                      className={`${i === t.about.stats.length - 1 && t.about.stats.length % 2 === 1 ? 'col-span-2 ' : ''}bg-white dark:bg-ink-800 rounded-2xl p-5 border border-ink-100 dark:border-ink-700`}
                     >
                       <div className={`text-3xl font-display font-extrabold ${statColors[i]}`}>{s.v}</div>
                       <div className="text-sm text-ink-500 dark:text-ink-400 mt-1">{s.l}</div>

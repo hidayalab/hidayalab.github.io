@@ -29,6 +29,20 @@ const MOBILE_LINK_CLASS =
 const DESKTOP_CTA_CLASS = 'btn-primary ml-2 !py-2 !px-5 text-sm whitespace-nowrap'
 const MOBILE_CTA_CLASS = 'btn-primary w-full mt-2'
 const MOBILE_CTA_TOP_CLASS = 'btn-primary w-full mb-2'
+// Calm design (/erp): mint bar that scrolls away, nav wraps instead of a hamburger menu.
+const CALM_STYLES = {
+  header: 'bg-calm-mint text-calm-ink',
+  inner: 'mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-4 px-6 py-3.5',
+  brandRow: 'flex w-full items-center justify-between lg:w-auto',
+  toggleMobile: 'lg:hidden',
+  toggleDesktop: 'hidden lg:inline-flex',
+  brandLink: 'flex items-center gap-2.5',
+  brandText: 'font-calm text-[21px] font-extrabold tracking-[-0.01em] text-calm-ink',
+  brandMark: 'h-[34px] w-[34px] rounded-[10px] bg-calm-surface p-[3px] object-contain',
+  nav: 'flex flex-wrap items-center gap-[22px] font-calm-body text-[15px] font-medium',
+  link: 'whitespace-nowrap text-calm-muted hover:text-calm-accent transition-colors duration-200',
+  cta: 'inline-flex min-h-11 items-center whitespace-nowrap rounded-xl bg-calm-green px-[18px] font-bold text-calm-on-green',
+}
 const BRAND_TEXT_CLASS = 'text-lg sm:text-xl font-display font-extrabold tracking-tight text-ink-900 dark:text-white'
 const BRAND_MARK_CLASS = 'h-9 w-9 transition-transform duration-300 group-hover:rotate-[18deg]'
 
@@ -38,16 +52,17 @@ function normalizePath(pathname) {
 }
 
 // Section link: plain anchor when already on the target page, router link otherwise.
-function SectionLink({ href, home, isAtHome, className, onClick, children }) {
+function SectionLink({ href, home, isAtHome, className, onClick, trackCtaId, children }) {
+  const trackProps = trackCtaId ? { 'data-track': 'cta_click', 'data-track-cta-id': trackCtaId } : {}
   if (isAtHome) {
     return (
-      <a href={href} className={className} onClick={onClick}>
+      <a href={href} className={className} onClick={onClick} {...trackProps}>
         {children}
       </a>
     )
   }
   return (
-    <Link to={`${home}${href}`} className={className} onClick={onClick}>
+    <Link to={`${home}${href}`} className={className} onClick={onClick} {...trackProps}>
       {children}
     </Link>
   )
@@ -56,29 +71,68 @@ function SectionLink({ href, home, isAtHome, className, onClick, children }) {
 function CtaLink({ cta, home, isAtHome, className, onClick }) {
   if (cta.external) {
     return (
-      <a href={cta.href} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
+      <a href={cta.href} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick} data-track="cta_click" data-track-cta-id="nav_cta">
         {cta.icon === 'whatsapp' && <WhatsAppIcon />}
         {cta.label}
       </a>
     )
   }
   return (
-    <SectionLink href={cta.href} home={home} isAtHome={isAtHome} className={className} onClick={onClick}>
+    <SectionLink href={cta.href} home={home} isAtHome={isAtHome} className={className} onClick={onClick} trackCtaId="nav_cta">
       {cta.label}
     </SectionLink>
   )
 }
 
+function CalmHeader({ config, isAtHome }) {
+  const { brand, links, cta } = config
+  return (
+    <header className={CALM_STYLES.header}>
+      <div className={CALM_STYLES.inner}>
+        <div className={CALM_STYLES.brandRow}>
+          <SectionLink href={brand.anchor} home={brand.home} isAtHome={isAtHome} className={CALM_STYLES.brandLink}>
+            <img src={`${import.meta.env.BASE_URL}erp-logo-mark.png`} width="34" height="34" className={CALM_STYLES.brandMark} alt="" />
+            <span className={CALM_STYLES.brandText}>
+              {brand.label}
+              {brand.accent}
+            </span>
+          </SectionLink>
+          <span className={CALM_STYLES.toggleMobile}>
+            <ThemeToggle calm />
+          </span>
+        </div>
+        <nav aria-label="Main" className={CALM_STYLES.nav}>
+          {links.map((item) => (
+            <SectionLink key={item.href} href={item.href} home={brand.home} isAtHome={isAtHome} className={CALM_STYLES.link}>
+              {item.name}
+            </SectionLink>
+          ))}
+          <LanguageToggle calm />
+          <span className={CALM_STYLES.toggleDesktop}>
+            <ThemeToggle calm />
+          </span>
+          <CtaLink cta={cta} home={brand.home} isAtHome={isAtHome} className={CALM_STYLES.cta} />
+        </nav>
+      </div>
+    </header>
+  )
+}
+
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const { t } = useLanguage()
   const location = useLocation()
-
   const config = getHeaderConfig(location.pathname, t)
+  const isAtHome = normalizePath(location.pathname) === config.brand.home
+  if (config.calm) return <CalmHeader config={config} isAtHome={isAtHome} />
+  return <DefaultHeader config={config} location={location} isAtHome={isAtHome} />
+}
+
+function DefaultHeader({ config, location, isAtHome }) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
   const { brand, links, cta, backLink, menuLabel } = config
   const breakpointClasses = BREAKPOINT_CLASSES[config.breakpoint]
-  const isAtHome = normalizePath(location.pathname) === brand.home
   const isCtaFirstInMenu = Boolean(backLink)
   const closeMenu = () => setIsMenuOpen(false)
 
@@ -114,9 +168,7 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed w-full top-0 z-50 transition-shadow duration-300 ${
-        scrolled ? 'header-blur shadow-soft' : 'header-blur'
-      }`}
+      className={`fixed w-full top-0 z-50 transition-shadow duration-300 header-blur ${scrolled ? 'shadow-soft' : ''}`}
     >
       <nav className="container-custom !px-4 sm:!px-6 lg:!px-8">
         <div className="flex items-center justify-between h-16 md:h-18">

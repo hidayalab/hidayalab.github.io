@@ -43,6 +43,12 @@ export default function HifzQalbPrivacyPage() {
             <h1 className="font-display text-[clamp(30px,6vw,44px)] leading-[1.08] tracking-[-0.01em] text-[#0E3A3A] mb-3 sm:mb-4 dark:text-white">{tp.title}</h1>
             <p className="text-[13px] sm:text-[14px] text-[#5A6464] mb-6 sm:mb-8 dark:text-ink-400">{tp.lastUpdated}</p>
             <p className="text-[15px] sm:text-[17px] leading-[1.65] text-[#2B3636] mb-0 text-wrap-pretty dark:text-ink-300">{tp.intro}</p>
+            <p className="mt-4 text-[14px] sm:text-[15.5px] leading-[1.65] text-[#2B3636] mb-0 text-wrap-pretty dark:text-ink-300">
+              {tp.analyticsNote}{' '}
+              <Link to="/privacy" className="text-[#1F5C5C] underline underline-offset-2 hover:text-[#0E3A3A] dark:text-primary-300 dark:hover:text-white transition-colors">
+                {tp.analyticsLink}
+              </Link>
+            </p>
           </div>
         </section>
 

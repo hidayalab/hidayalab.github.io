@@ -1,4 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap');
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,6 +19,51 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+}
+
+/* Calm tokens for /erp as RGB channels. Light = design values; dark = values from the night design (CalmDark.dc.html).
+   accent = text/icons on page surfaces; green = filled buttons/chips (white text on it). */
+:root {
+  --calm-green: 47 107 84;
+  --calm-on-green: 255 255 255;
+  --calm-accent: 47 107 84;
+  --calm-accent-line: 47 107 84;
+  --calm-paper: 251 250 246;
+  --calm-mint: 241 245 241;
+  --calm-surface: 255 255 255;
+  --calm-tint: 230 239 232;
+  --calm-sand: 235 221 190;
+  --calm-sand-soft: 243 241 234;
+  --calm-sand-cream: 243 238 226;
+  --calm-sand-warm: 244 236 221;
+  --calm-ink: 18 33 27;
+  --calm-muted: 74 88 82;
+  --calm-muted-soft: 91 102 96;
+  --calm-muted-mid: 86 99 92;
+  --calm-line: 236 233 224;
+  --calm-line-green: 213 226 217;
+  --calm-warn: 180 65 15;
+}
+.dark {
+  --calm-green: 58 128 98;
+  --calm-on-green: 255 255 255;
+  --calm-accent: 143 208 176;
+  --calm-accent-line: 95 165 133;
+  --calm-paper: 17 23 20;
+  --calm-mint: 21 32 25;
+  --calm-surface: 27 37 32;
+  --calm-tint: 34 53 43;
+  --calm-sand: 42 38 25;
+  --calm-sand-soft: 34 43 38;
+  --calm-sand-cream: 26 29 24;
+  --calm-sand-warm: 30 28 22;
+  --calm-ink: 230 237 232;
+  --calm-muted: 169 182 175;
+  --calm-muted-soft: 163 177 169;
+  --calm-muted-mid: 157 171 163;
+  --calm-line: 43 54 49;
+  --calm-line-green: 46 61 53;
+  --calm-warn: 243 148 102;
 }
 
 body {
@@ -39,6 +91,9 @@ body {
 .lang-bn .font-display,
 .lang-bn .font-serif {
   font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+}
+.lang-bn .font-calm {
+  font-family: 'Bricolage Grotesque', 'Hind Siliguri', system-ui, sans-serif;
 }
 .lang-bn .shimmer-text {
   line-height: 1.35;
