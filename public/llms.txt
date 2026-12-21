@@ -6,12 +6,13 @@
 
 - [HifzQalb](https://hidayasoft.com/hifzqalb): Free Quran memorization app for Android and web. Uses spaced repetition and active recall. Guided paths from daily prayer surahs to full hifz. No account needed, works offline, no ads — forever free.
 - [Amana Fund](https://www.amanafund.org/): Interest-free microfinance (Qard Hasan) for families in need. HidayaSoft built and maintains their website and management software.
-- [HidayaERP](https://hidayasoft.com/erp): Inventory, sales and purchases software for sellers in Bangladesh (Facebook, Instagram, TikTok and WhatsApp sellers, small shops, wholesalers), with unit conversion for perfume, attar and decants sold by the millilitre or gadgets bought by the carton, and customisable delivery charges, VAT/tax and rounding. Optional online shop: templates, a free yourshop.hidayasoft.com address or your own domain, bKash/Nagad/bank payments reviewed by the seller, orders update stock. Setup and onboarding with our team. Pricing: 1-month free trial, no payment; then a ৳5,000 one-time setup fee; ERP Only ৳1,000/month or ৳8,000/year; ERP + Storefront ৳2,000/month or ৳20,000/year.
+- [HidayaERP](https://hidayasoft.com/erp): Inventory, sales and purchases software for sellers in Bangladesh (Facebook, Instagram, TikTok and WhatsApp sellers, small shops, wholesalers), with unit conversion for perfume, attar and decants sold by the millilitre or gadgets bought by the carton, and customisable delivery charges, VAT/tax and rounding. Optional online shop: templates, a free hidayasoft.com web address or your own domain, bKash/Nagad/bank payments reviewed by the seller, orders update stock. Setup and onboarding with our team. Pricing: 1-month free trial, no payment; then a ৳5,000 one-time setup fee; ERP ৳1,000/month or ৳8,000/year; ERP + Website ৳2,000/month or ৳20,000/year.
+- HidayaERP courier booking: connect your own Steadfast, Pathao or RedX account and book from the sale (ERP + Website plan).
 - School Management System: Digital administration for schools — student and teacher records, attendance, expenses, salary and tuition management.
 
 ## Policies
 
-- [Privacy policy](https://hidayasoft.com/privacy): how HidayaSoft handles personal data on the website and in HidayaERP; no analytics or tracking.
+- [Privacy policy](https://hidayasoft.com/privacy): how HidayaSoft handles personal data on the website and in HidayaERP; the website uses Google Analytics via Google Tag Manager (cookies, no names, phones or emails), no ads.
 - [HifzQalb privacy policy](https://hidayasoft.com/hifzqalb/privacy): what the HifzQalb app collects and how to delete it.
 
 ## Mission
@@ -21,7 +22,7 @@ HidayaSoft was founded on the belief that technology should serve humanity while
 ## Values
 
 - Faith-first: All products respect Islamic values and ethics.
-- Trust & privacy: Privacy-first design, no user tracking.
+- Trust & privacy: Privacy-first design; the website uses basic analytics and sends no personal details.
 - Excellence (Ihsan): Modern, reliable software built to a high standard.
 - For the Ummah: Real tools for real needs, with charity baked in.
 

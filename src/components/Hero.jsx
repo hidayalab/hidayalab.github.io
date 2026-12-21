@@ -1,4 +1,5 @@
-import { ArrowRight, Sparkles, HeartHandshake, ShieldCheck, Code2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, Sparkles, HeartHandshake, ShieldCheck, Code2, Store } from 'lucide-react'
 import Reveal from './Reveal'
 import { useLanguage } from '../contexts/LanguageContext'
 
@@ -43,14 +44,15 @@ export default function Hero() {
 
           <Reveal delay={220}>
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-14">
-              <a href="#products" className="btn-primary">
+              <a href="#products" className="btn-primary" data-track="cta_click" data-track-cta-id="hero_explore_products">
                 {t.hero.cta1}
                 <ArrowRight className="h-5 w-5" />
               </a>
-              <a href="#impact" className="btn-secondary">
-                <HeartHandshake className="h-5 w-5" />
+              <Link to="/erp" className="btn-secondary" data-track="cta_click" data-track-cta-id="hero_erp_for_sellers">
+                <Store className="h-5 w-5" />
                 {t.hero.cta2}
-              </a>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </Reveal>
         </div>

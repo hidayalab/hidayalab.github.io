@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext'
 import { Helmet } from 'react-helmet-async'
@@ -14,6 +14,9 @@ import HifzQalbPage from './pages/HifzQalb'
 import HifzQalbPrivacyPage from './pages/HifzQalbPrivacy'
 import PrivacyPage from './pages/Privacy'
 import HidayaERPPage from './pages/HidayaERP'
+import { startClickTracking, track } from './lib/track'
+
+const PAGE_TITLE_SETTLE_MS = 200
 
 const HOME_URL = 'https://hidayasoft.com/'
 const HOME_URL_BN = 'https://hidayasoft.com/?lang=bn'
@@ -52,6 +55,24 @@ function AppContent() {
   const { language, t } = useLanguage()
   const isBangla = language === 'bn'
   const location = useLocation()
+  const isFirstRender = useRef(true)
+
+  useEffect(() => {
+    startClickTracking()
+  }, [])
+
+  // The first page view is counted by GTM itself; only later route changes are virtual.
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return undefined
+    }
+    // Helmet updates document.title shortly after the route renders.
+    const timer = window.setTimeout(() => {
+      track('virtual_page_view', { page_path: location.pathname, page_title: document.title, language: document.documentElement.lang })
+    }, PAGE_TITLE_SETTLE_MS)
+    return () => window.clearTimeout(timer)
+  }, [location.pathname])
 
   useEffect(() => {
     if (location.hash) return

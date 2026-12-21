@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WTHVWXLV');</script>
+    <!-- End Google Tag Manager -->
+
     <!-- Favicon & app icons -->
     <link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/logo-icon.png" />
@@ -37,19 +41,24 @@
     <meta property="og:title" content="HidayaSoft — Digital Solutions for the Ummah" />
     <meta property="og:description" content="Modern, faith-conscious software for the Ummah. Building Amana Fund, HidayaERP, School Management, and HifzQalb — with part of our income devoted to charity." />
     <meta property="og:image" content="https://hidayasoft.com/logo.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content="HidayaSoft — Digital Solutions for the Ummah" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="bn_BD" />
 
     <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content="@HidayaSoft" />
     <meta name="twitter:title" content="HidayaSoft — Digital Solutions for the Ummah" />
     <meta name="twitter:description" content="Modern, faith-conscious software for the Ummah. Building Amana Fund, HidayaERP, School Management, and HifzQalb — with part of our income devoted to charity." />
     <meta name="twitter:image" content="https://hidayasoft.com/logo.png" />
     <meta name="twitter:image:alt" content="HidayaSoft — Digital Solutions for the Ummah" />
 
-    <!-- Canonical, og:url and hreflang are set per route via react-helmet-async (a static canonical here would be served for every SPA route) -->
+    <!-- Static fallback for crawlers that skip JS. main.jsx removes these at runtime before react-helmet-async renders its own canonical/og:url (no duplicates) -->
+    <link rel="canonical" href="https://hidayasoft.com/" data-prerender="true" />
+    <meta property="og:url" content="https://hidayasoft.com/" data-prerender="true" />
 
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -86,15 +95,7 @@
           "name": "HidayaSoft",
           "description": "Digital solutions for the Ummah — Islamic software built with faith and purpose.",
           "publisher": { "@id": "https://hidayasoft.com/#organization" },
-          "inLanguage": ["en-US", "bn-BD"],
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://hidayasoft.com/?q={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
-          }
+          "inLanguage": ["en-US", "bn-BD"]
         },
         {
           "@type": "WebPage",
@@ -156,7 +157,8 @@
             "@type": "SoftwareApplication",
             "name": "HidayaERP",
             "applicationCategory": "BusinessApplication",
-            "description": "Business ERP software: inventory, sales, purchases and payments, plus an optional hosted online storefront with multiple customisable templates on a free hidayasoft.com subdomain or your own domain.",
+            "url": "https://hidayasoft.com/erp",
+            "description": "Business ERP software: inventory, sales, purchases and payments, plus an optional hosted e-commerce website with multiple customisable templates on a free hidayasoft.com web address or your own domain.",
             "author": { "@id": "https://hidayasoft.com/#organization" }
           }
         },
@@ -176,6 +178,9 @@
     </script>
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTHVWXLV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
