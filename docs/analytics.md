@@ -32,6 +32,8 @@ On /erp the nav CTA ("Start 1-month trial") links to `#pricing`, so `nav_cta` no
 
 One click can fire several events by design, for example the per-plan WhatsApp button fires `pricing_click`, `contact_click` and `demo_request`. In GA4 use the funnel events below and avoid summing them.
 
+The free-setup banner in `#pricing` fires `cta_click` with `cta_id=pricing_offer_whatsapp`, plus `contact_click` and `demo_request`.
+
 ## Suggested GTM setup
 
 1. Variables: Data Layer Variables for `page_path`, `page_title`, `language`, `section_id`, `percent`, `plan`, `question_id`, `cta`, `cta_id`, `location`, `channel`, `source`, `slug`, `link_type`, `link_domain`, `from`, `to`.

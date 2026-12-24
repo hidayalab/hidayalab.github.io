@@ -32,15 +32,15 @@ const HIDAYAERP_LD = {
       applicationSubCategory: 'Inventory & Sales Management',
       operatingSystem: 'Web',
       offers: [
-        { '@type': 'Offer', name: 'ERP', price: '8000', priceCurrency: 'BDT', eligibleRegion: { '@type': 'Country', name: 'Bangladesh' },
-          description: '1-month free trial with no payment. If you continue: one-time ৳5,000 setup fee, then ৳1,000/month (no minimum term) or ৳8,000/year.',
+        { '@type': 'Offer', name: 'ERP', price: '10000', priceCurrency: 'BDT', eligibleRegion: { '@type': 'Country', name: 'Bangladesh' },
+          description: '1-month free trial with no payment. If you continue: ৳1,000/month (no minimum term) plus a one-time ৳5,000 setup fee, or ৳10,000/year with free setup.',
           priceSpecification: [
             { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/Subscription', price: '1000', priceCurrency: 'BDT', billingDuration: 'P1M', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
-            { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/Subscription', price: '8000', priceCurrency: 'BDT', billingDuration: 'P1Y', unitCode: 'ANN', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'ANN' } },
+            { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/Subscription', price: '10000', priceCurrency: 'BDT', billingDuration: 'P1Y', unitCode: 'ANN', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'ANN' } },
             { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/ActivationFee', price: '5000', priceCurrency: 'BDT' },
           ] },
         { '@type': 'Offer', name: 'ERP + Website', price: '20000', priceCurrency: 'BDT', eligibleRegion: { '@type': 'Country', name: 'Bangladesh' },
-          description: '1-month free trial with no payment. If you continue: one-time ৳5,000 setup fee, then ৳2,000/month (no minimum term) or ৳20,000/year. Hosted shop, multiple templates, free hidayasoft.com web address or own domain.',
+          description: '1-month free trial with no payment. If you continue: ৳2,000/month (no minimum term) plus a one-time ৳5,000 setup fee, or ৳20,000/year with free setup. Hosted shop, multiple templates, free hidayasoft.com web address or own domain.',
           priceSpecification: [
             { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/Subscription', price: '2000', priceCurrency: 'BDT', billingDuration: 'P1M', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
             { '@type': 'UnitPriceSpecification', priceComponentType: 'https://schema.org/Subscription', price: '20000', priceCurrency: 'BDT', billingDuration: 'P1Y', unitCode: 'ANN', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'ANN' } },
@@ -467,6 +467,25 @@ export default function HidayaERPPage() {
         {/* ============ PRICING ============ */}
         <section id="pricing" className={`bg-calm-mint ${CALM_SECTION_CLASS}`}>
           <div className="mx-auto max-w-[1000px] px-6 py-[88px]">
+            {te.pricing.offer && (
+              <div className="mb-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-3xl bg-calm-sand p-6 sm:px-8 sm:py-7">
+                <div className="max-w-[560px] flex-[1_1_320px]">
+                  <p className="m-0 font-calm text-[clamp(22px,2.6vw,28px)] font-extrabold leading-[1.2] [text-wrap:balance]">{te.pricing.offer.title}</p>
+                  <p className="m-0 mt-1.5 text-calm-muted [text-wrap:balance]">{te.pricing.offer.description}</p>
+                </div>
+                <a
+                  href={`${WHATSAPP}?text=${encodeURIComponent(te.pricing.offer.whatsappPrefill)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] items-center gap-2.5 rounded-[14px] bg-calm-green px-6 text-[17px] font-bold text-calm-on-green"
+                  data-track="cta_click"
+                  data-track-cta-id="pricing_offer_whatsapp"
+                >
+                  {WHATSAPP_OUTLINE_ICON}
+                  {te.pricing.offer.cta}
+                </a>
+              </div>
+            )}
             <h2 className={`${CALM_HEADING_CLASS} mb-3 text-center`}>{te.pricing.title}</h2>
             <p className="mx-auto mb-7 max-w-[560px] text-center text-lg text-calm-muted-mid">{te.pricing.subtitle}</p>
 
@@ -508,9 +527,12 @@ export default function HidayaERPPage() {
                       <h3 className="m-0 text-xl font-bold">{plan.name}</h3>
                       <div className="text-[15px] text-calm-muted-soft">{plan.description}</div>
                     </div>
-                    <div className="flex flex-wrap items-baseline gap-x-1.5">
-                      <span className="font-calm text-[52px] font-extrabold leading-none tracking-[-0.02em]">{billing.price}</span>
-                      <span className="text-base text-calm-muted-soft">{billing.period}</span>
+                    <div>
+                      <div className="flex flex-wrap items-baseline gap-x-1.5">
+                        <span className="font-calm text-[52px] font-extrabold leading-none tracking-[-0.02em]">{billing.price}</span>
+                        <span className="text-base text-calm-muted-soft">{billing.period}</span>
+                      </div>
+                      <div className="mt-2 text-[15px] font-semibold text-calm-accent">{billing.note}</div>
                     </div>
                     <div className="flex flex-1 flex-col gap-2.5 text-base">
                       {plan.features.map((feature) => (
@@ -539,9 +561,14 @@ export default function HidayaERPPage() {
               })}
             </div>
 
-            <p className="mx-auto mt-7 max-w-[620px] text-center text-[15px] text-calm-muted-mid">{te.pricing.footnote}</p>
+            <div className="mx-auto mt-7 flex max-w-[680px] flex-col gap-1 text-center text-base text-calm-muted-mid">
+              {te.pricing.setupNotes.map((note, index) => (
+                <p key={note} className={`m-0 ${index === 0 ? 'font-semibold text-calm-ink' : ''}`}>{note}</p>
+              ))}
+            </div>
 
-            <div className="mx-auto mt-12 flex max-w-[720px] flex-col gap-2.5">
+            <h3 className="m-0 mb-5 mt-14 text-center font-calm text-[26px] font-extrabold leading-[1.2]">{te.pricing.faqTitle}</h3>
+            <div className="mx-auto flex max-w-[720px] flex-col gap-2.5">
               {te.pricing.faq.map((item, index) => (
                 <details key={item.question} className="rounded-[14px] border border-calm-line-green bg-calm-surface px-5 py-1.5">
                   <summary
