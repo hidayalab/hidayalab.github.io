@@ -55,6 +55,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hidayasoft.com/erp" />
   </url>
   <url>
+    <loc>https://hidayasoft.com/erp/careers</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hidayasoft.com/erp/careers" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://hidayasoft.com/erp/careers?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hidayasoft.com/erp/careers" />
+  </url>
+  <url>
+    <loc>https://hidayasoft.com/erp/careers?lang=bn</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hidayasoft.com/erp/careers" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://hidayasoft.com/erp/careers?lang=bn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hidayasoft.com/erp/careers" />
+  </url>
+  <url>
     <loc>https://hidayasoft.com/privacy</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>

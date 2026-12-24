@@ -14,6 +14,7 @@ import HifzQalbPage from './pages/HifzQalb'
 import HifzQalbPrivacyPage from './pages/HifzQalbPrivacy'
 import PrivacyPage from './pages/Privacy'
 import HidayaERPPage from './pages/HidayaERP'
+import CareersPage from './pages/Careers'
 import { startClickTracking, track } from './lib/track'
 
 const PAGE_TITLE_SETTLE_MS = 200
@@ -105,6 +106,7 @@ function AppContent() {
           <Route path="/hifzqalb" element={<HifzQalbPage />} />
           <Route path="/hifzqalb/privacy" element={<HifzQalbPrivacyPage />} />
           <Route path="/erp" element={<HidayaERPPage />} />
+          <Route path="/erp/careers" element={<CareersPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
         </Routes>
       </main>

@@ -41,6 +41,7 @@ const CALM_STYLES = {
   brandMark: 'h-[34px] w-[34px] rounded-[10px] bg-calm-surface p-[3px] object-contain',
   nav: 'flex flex-wrap items-center gap-[22px] font-calm-body text-[15px] font-medium',
   link: 'whitespace-nowrap text-calm-muted hover:text-calm-accent transition-colors duration-200',
+  linkCurrent: 'whitespace-nowrap font-bold text-calm-accent',
   cta: 'inline-flex min-h-11 items-center whitespace-nowrap rounded-xl bg-calm-green px-[18px] font-bold text-calm-on-green',
 }
 const BRAND_TEXT_CLASS = 'text-lg sm:text-xl font-display font-extrabold tracking-tight text-ink-900 dark:text-white'
@@ -69,6 +70,13 @@ function SectionLink({ href, home, isAtHome, className, onClick, trackCtaId, chi
 }
 
 function CtaLink({ cta, home, isAtHome, className, onClick }) {
+  if (cta.mailto) {
+    return (
+      <a href={cta.href} className={className} onClick={onClick} data-track="cta_click" data-track-cta-id="nav_apply">
+        {cta.label}
+      </a>
+    )
+  }
   if (cta.external) {
     return (
       <a href={cta.href} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick} data-track="cta_click" data-track-cta-id="nav_cta">
@@ -102,11 +110,17 @@ function CalmHeader({ config, isAtHome }) {
           </span>
         </div>
         <nav aria-label="Main" className={CALM_STYLES.nav}>
-          {links.map((item) => (
-            <SectionLink key={item.href} href={item.href} home={brand.home} isAtHome={isAtHome} className={CALM_STYLES.link}>
-              {item.name}
-            </SectionLink>
-          ))}
+          {links.map((item) =>
+            item.to ? (
+              <Link key={item.to} to={item.to} aria-current={item.isCurrent ? 'page' : undefined} className={item.isCurrent ? CALM_STYLES.linkCurrent : CALM_STYLES.link}>
+                {item.name}
+              </Link>
+            ) : (
+              <SectionLink key={item.href} href={item.href} home={brand.home} isAtHome={isAtHome} className={CALM_STYLES.link}>
+                {item.name}
+              </SectionLink>
+            ),
+          )}
           <LanguageToggle calm />
           <span className={CALM_STYLES.toggleDesktop}>
             <ThemeToggle calm />

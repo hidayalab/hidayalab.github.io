@@ -1,11 +1,15 @@
+import { JOB_APPLICATION_MAILTO } from '../constants/contact'
+
 const ERP_PATH = '/erp'
+const CAREERS_PATH = '/erp/careers'
 
 function isErpPath(pathname) {
   return pathname === ERP_PATH || pathname.startsWith(`${ERP_PATH}/`)
 }
 
-function getErpHeaderConfig(t) {
+function getErpHeaderConfig(pathname, t) {
   const nav = t.hidayaerp.nav
+  const isCareersPage = pathname.startsWith(CAREERS_PATH)
   return {
     brand: {
       label: 'Hidaya',
@@ -18,12 +22,12 @@ function getErpHeaderConfig(t) {
       { name: nav.features, href: '#features' },
       { name: nav.storefront, href: '#storefront' },
       { name: nav.pricing, href: '#pricing' },
+      { name: nav.careers, to: CAREERS_PATH, isCurrent: isCareersPage },
     ],
-    cta: {
-      label: nav.cta,
-      href: '#pricing',
-      external: false,
-    },
+    // Applicants get an apply button instead of the trial CTA.
+    cta: isCareersPage
+      ? { label: t.hidayaerp.careers.applyCta, href: JOB_APPLICATION_MAILTO, mailto: true }
+      : { label: nav.cta, href: '#pricing', external: false },
     backLink: { to: '/', label: nav.backToHidayaSoft },
     menuLabel: nav.menuLabel,
     breakpoint: 'lg',
@@ -49,6 +53,6 @@ function getHidayaSoftHeaderConfig(t) {
 
 // `/` and `/hifzqalb*` intentionally share the HidayaSoft header (unchanged behaviour).
 export function getHeaderConfig(pathname, t) {
-  if (isErpPath(pathname)) return getErpHeaderConfig(t)
+  if (isErpPath(pathname)) return getErpHeaderConfig(pathname, t)
   return getHidayaSoftHeaderConfig(t)
 }

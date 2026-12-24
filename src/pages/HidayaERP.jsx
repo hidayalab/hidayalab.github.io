@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import steadfastLogo from '../assets/couriers/steadfast.svg'
 import pathaoLogo from '../assets/couriers/pathao.svg'
@@ -10,6 +10,7 @@ import elixirAddictImage from '../assets/storefront/elixir-addict.webp'
 import diorHommeIntenseImage from '../assets/storefront/dior-homme-intense.webp'
 import { useLanguage } from '../contexts/LanguageContext'
 import { WHATSAPP } from '../constants/contact'
+import { CALM_HEADING_CLASS, CALM_SECTION_CLASS } from '../constants/calmStyles'
 import { startErpPageTracking } from '../lib/track'
 
 const HIDAYAERP_LD = {
@@ -163,8 +164,6 @@ function PhoneMock({ label }) {
   )
 }
 
-const CALM_HEADING_CLASS = 'm-0 font-calm text-[clamp(32px,4vw,46px)] font-extrabold leading-[1.1] tracking-[-0.02em] [text-wrap:balance]'
-const CALM_SECTION_CLASS = 'font-calm-body text-[17px] leading-normal text-calm-ink antialiased'
 const HERO_BUTTON_ARROW = (
   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -582,6 +581,24 @@ export default function HidayaERPPage() {
                 {te.contact.whatsappCta}
               </a>
             </div>
+          </div>
+        </section>
+
+        {/* ============ HIRING STRIP ============ */}
+        <section id="hiring" aria-label={te.hiring.label} className={`bg-calm-surface ${CALM_SECTION_CLASS}`}>
+          <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-7">
+            <p className="m-0 text-lg">
+              <strong>{te.hiring.title}</strong> <span className="text-calm-muted-mid">{te.hiring.subtitle}</span>
+            </p>
+            <Link
+              to="/erp/careers"
+              className="inline-flex min-h-11 items-center gap-2 font-bold text-calm-accent underline underline-offset-4"
+              data-track="cta_click"
+              data-track-cta-id="hiring_see_job"
+            >
+              {te.hiring.cta}
+              {HERO_BUTTON_ARROW}
+            </Link>
           </div>
         </section>
 

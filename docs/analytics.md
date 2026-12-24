@@ -20,9 +20,9 @@ Container: `GTM-WTHVWXLV`. The standard snippet is in `index.html` (head script 
 | `faq_open` | `question_id` (`faq_1`, `faq_2`, ...), `location`, `page` | A pricing FAQ is opened (closing does not fire) |
 | `scroll_depth` | `percent` (25, 50, 75, 100) | /erp scrolled that far, once each |
 | `pricing_click` | `plan` (`erp_only`, `erp_storefront`), `cta`, `language` | The per-plan "Start trial" button only (`cta=start_free_month`). Untagged clicks are not tracked and no page text is ever sent |
-| `cta_click` | `cta_id`, `location`, `page` | Tagged CTAs: `nav_cta`, `hero_whatsapp`, `hero_see_pricing`, `hero_explore_products`, `hero_erp_for_sellers`, `contact_whatsapp`, `contact_start_conversation` |
+| `cta_click` | `cta_id`, `location`, `page` | Tagged CTAs: `nav_cta`, `hero_whatsapp`, `hero_see_pricing`, `hero_explore_products`, `hero_erp_for_sellers`, `contact_whatsapp`, `contact_start_conversation`, `hiring_see_job` (/erp strip), `nav_apply`, `careers_hero_apply`, `careers_apply`, `careers_email_address`, `careers_copy_email`, `careers_explore_erp` (/erp/careers) |
 | `contact_click` | `channel` (whatsapp, email, phone, facebook), `location` | Click on a wa.me, mailto:, tel: or facebook.com link |
-| `demo_request` | `channel` (whatsapp, email), `source` (section) | WhatsApp or email click while on /erp. This is the lead-intent event |
+| `demo_request` | `channel` (whatsapp, email), `source` (section) | WhatsApp or email click while on /erp. Not fired on /erp/careers, where emails are job applications. This is the lead-intent event |
 | `product_card_click` | `slug` (erp, amana_fund, hifzqalb, school_management), `link_type` (internal, external) | Home Products card link |
 | `outbound_click` | `link_domain`, `location` | Link to another domain (not WhatsApp/email/phone/Facebook, which are `contact_click`) |
 | `language_switch` | `from`, `to` | Language toggle |

@@ -7,3 +7,4 @@
 - `/hifzqalb/privacy` is noindex and deliberately not in `public/sitemap.xml`.
 - After deploy: `curl -sI https://hidayasoft.com/erp` (expect 200, no redirect) and `curl -s https://hidayasoft.com/erp | grep -c 'rel="canonical"'` (expect 1).
 - /erp page structure (Calm design): features tile grid, your website (`#storefront`, with `#discoverable`), couriers strip, how it works, pricing, contact. Visible claims there must match the JSON-LD and Helmet strings in `src/pages/HidayaERP.jsx`, `scripts/prerender-meta.mjs` and `public/llms.txt` (plan names `ERP` and `ERP + Website`; payments are bKash, Nagad and bank; keep the design's wording, e.g. no invented claims).
+- /erp/careers holds the open job. When the job closes or its terms change, update `hidayaerp.careers` and `hidayaerp.hiring` (EN + BN), `scripts/prerender-meta.mjs`, `public/llms.txt` and `public/sitemap.xml`.
