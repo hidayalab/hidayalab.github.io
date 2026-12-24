@@ -82,7 +82,7 @@ npm run preview
 │   │   ├── Hero.jsx
 │   │   ├── About.jsx
 │   │   ├── Products.jsx
-│   │   ├── ProductPreviews.jsx  # In-card product UI mockups
+│   │   ├── DeviceFrames.jsx     # Laptop/tablet frames for product screenshots
 │   │   ├── Impact.jsx           # Charity / Amana Fund commitment
 │   │   ├── Contact.jsx
 │   │   ├── Footer.jsx

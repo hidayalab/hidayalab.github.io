@@ -49,7 +49,7 @@ Custom font families: `font-sans` (Inter), `font-display` (Plus Jakarta Sans), `
 
 ### Products section pattern
 
-`Products.jsx` merges translation data with a static `META` array that holds non-translatable metadata (status badge, preview component, `href` for external links, `slug` for internal routes). Each product card renders a preview component from `ProductPreviews.jsx`. To add a new product: add an entry to `translations.en.products.items` + `translations.bn.products.items`, and a corresponding entry in `META`.
+`Products.jsx` merges translation data with a static `META` array that holds non-translatable metadata (status badge, screenshot, device frame, backdrop, `href` for external links, `slug` for internal routes). The first product with a screenshot is the large card, the others are half-width cards, and a product without a screenshot is a plain row. Frames and backdrops are in `DeviceFrames.jsx`; screenshots are in `src/assets/products/`. Use real product screens only. To add a new product: add an entry (with `screenAlt`) to `translations.en.products.items` + `translations.bn.products.items`, and a corresponding entry in `META`.
 
 ### Reveal animation
 
