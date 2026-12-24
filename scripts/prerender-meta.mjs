@@ -18,12 +18,12 @@ const routes = [
   {
     path: 'erp/careers',
     title: 'Sales Assistant (Remote, Part-Time) | Careers at HidayaSoft',
-    description: 'Join HidayaSoft as a part-time Sales Assistant. Work from home with flexible hours: ৳5,000 monthly basic salary, commission on every confirmed sale and an Eid-ul-Fitr bonus.',
+    description: 'Join HidayaSoft as a part-time Sales Assistant. Work from home 4 days a week with flexible hours: ৳6,000 monthly basic salary, commission on every confirmed sale and an Eid-ul-Fitr bonus.',
     ogTitle: 'Sales Assistant (Remote, Part-Time) | Careers at HidayaSoft',
-    ogDescription: 'Join HidayaSoft as a part-time Sales Assistant. Work from home with flexible hours: ৳5,000 monthly basic salary, commission on every confirmed sale and an Eid-ul-Fitr bonus.',
+    ogDescription: 'Join HidayaSoft as a part-time Sales Assistant. Work from home 4 days a week with flexible hours: ৳6,000 monthly basic salary, commission on every confirmed sale and an Eid-ul-Fitr bonus.',
     imageAlt: 'Sales Assistant (Remote, Part-Time) | Careers at HidayaSoft',
     twitterTitle: 'Sales Assistant (Remote, Part-Time) | Careers at HidayaSoft',
-    twitterDescription: 'Join HidayaSoft as a part-time Sales Assistant. Work from home with flexible hours: ৳5,000 monthly basic salary, commission on every confirmed sale and an Eid-ul-Fitr bonus.',
+    twitterDescription: 'Join HidayaSoft as a part-time Sales Assistant. Work from home 4 days a week with flexible hours: ৳6,000 monthly basic salary, commission on every confirmed sale and an Eid-ul-Fitr bonus.',
   },
   {
     path: 'hifzqalb',

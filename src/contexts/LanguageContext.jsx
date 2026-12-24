@@ -593,13 +593,13 @@ export const translations = {
       hiring: {
         label: 'We are hiring',
         title: 'We’re hiring a Sales Assistant.',
-        subtitle: 'Part-time, fully remote, commission on every confirmed sale.',
+        subtitle: 'Part-time (4 days a week), fully remote, commission on every confirmed sale.',
         cta: 'See the job',
       },
       careers: {
         seo: {
           title: 'Sales Assistant (Remote, Part-Time) | Careers at HidayaSoft',
-          description: 'Join HidayaSoft as a part-time Sales Assistant. Work from home with flexible hours: ৳5,000 monthly basic salary, commission on every confirmed sale and an Eid-ul-Fitr bonus.',
+          description: 'Join HidayaSoft as a part-time Sales Assistant. Work from home 4 days a week with flexible hours: ৳6,000 monthly basic salary, commission on every confirmed sale and an Eid-ul-Fitr bonus.',
         },
         breadcrumbLabel: 'Breadcrumb',
         applyCta: 'Apply by email',
@@ -607,13 +607,13 @@ export const translations = {
           titleStart: 'Sales ',
           titleAccent: 'Assistant',
           subtitle: 'Talk to online sellers, show them how HidayaERP helps, and earn commission on every confirmed sale. All from your own home.',
-          facts: ['Fully remote', 'Part-time', 'Flexible hours', 'Freshers welcome', '3-month probation'],
+          facts: ['Fully remote', 'Part-time, 4 days a week', 'Flexible hours', 'Freshers welcome', '3-month probation'],
           productCta: 'See what you’ll sell',
         },
         pay: {
           title: 'What you earn',
-          salary: '৳5,000',
-          salaryNote: 'basic salary, every month',
+          salary: '৳6,000',
+          salaryNote: 'basic salary a month, for 4 working days a week',
           extras: [
             { title: '+ Commission', note: 'on every confirmed sale' },
             { title: '+ Eid bonus', note: 'at Eid-ul-Fitr' },
@@ -1247,13 +1247,13 @@ export const translations = {
       hiring: {
         label: 'আমরা লোক নিচ্ছি',
         title: 'আমরা একজন সেলস অ্যাসিস্ট্যান্ট নিচ্ছি।',
-        subtitle: 'খণ্ডকালীন, পুরোপুরি রিমোট, প্রতিটি নিশ্চিত বিক্রিতে কমিশন।',
+        subtitle: 'খণ্ডকালীন (সপ্তাহে ৪ দিন), পুরোপুরি রিমোট, প্রতিটি নিশ্চিত বিক্রিতে কমিশন।',
         cta: 'চাকরির বিস্তারিত দেখুন',
       },
       careers: {
         seo: {
           title: 'সেলস অ্যাসিস্ট্যান্ট (রিমোট, খণ্ডকালীন) | হিদায়াসফট ক্যারিয়ার',
-          description: 'হিদায়াসফটে খণ্ডকালীন সেলস অ্যাসিস্ট্যান্ট হিসেবে যোগ দিন। ঘরে বসে কাজ, নমনীয় সময়: মাসিক মূল বেতন ৳৫,০০০, প্রতিটি নিশ্চিত বিক্রিতে কমিশন ও ঈদুল ফিতরের বোনাস।',
+          description: 'হিদায়াসফটে খণ্ডকালীন সেলস অ্যাসিস্ট্যান্ট হিসেবে যোগ দিন। ঘরে বসে সপ্তাহে ৪ দিন কাজ, নমনীয় সময়: মাসিক মূল বেতন ৳৬,০০০, প্রতিটি নিশ্চিত বিক্রিতে কমিশন ও ঈদুল ফিতরের বোনাস।',
         },
         breadcrumbLabel: 'ব্রেডক্রাম্ব',
         applyCta: 'ইমেইলে আবেদন করুন',
@@ -1261,13 +1261,13 @@ export const translations = {
           titleStart: 'সেলস ',
           titleAccent: 'অ্যাসিস্ট্যান্ট',
           subtitle: 'অনলাইন বিক্রেতাদের সাথে কথা বলুন, হিদায়াERP কীভাবে কাজে লাগে তা দেখান, আর প্রতিটি নিশ্চিত বিক্রিতে কমিশন পান। সবই নিজের ঘরে বসে।',
-          facts: ['পুরোপুরি রিমোট', 'খণ্ডকালীন', 'নমনীয় সময়', 'ফ্রেশাররাও আবেদন করতে পারেন', '৩ মাস প্রবেশন'],
+          facts: ['পুরোপুরি রিমোট', 'খণ্ডকালীন, সপ্তাহে ৪ দিন', 'নমনীয় সময়', 'ফ্রেশাররাও আবেদন করতে পারেন', '৩ মাস প্রবেশন'],
           productCta: 'কী বিক্রি করবেন দেখুন',
         },
         pay: {
           title: 'আপনার আয়',
-          salary: '৳৫,০০০',
-          salaryNote: 'মূল বেতন, প্রতি মাসে',
+          salary: '৳৬,০০০',
+          salaryNote: 'মাসিক মূল বেতন, সপ্তাহে ৪ কর্মদিবস',
           extras: [
             { title: '+ কমিশন', note: 'প্রতিটি নিশ্চিত বিক্রিতে' },
             { title: '+ ঈদ বোনাস', note: 'ঈদুল ফিতরে' },
