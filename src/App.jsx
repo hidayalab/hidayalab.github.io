@@ -7,7 +7,6 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import About from './components/About'
 import Products from './components/Products'
-import Impact from './components/Impact'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import HifzQalbPage from './pages/HifzQalb'
@@ -46,7 +45,6 @@ function HomePage() {
       <Hero />
       <About />
       <Products />
-      <Impact />
       <Contact />
     </>
   )
@@ -91,13 +89,13 @@ function AppContent() {
         <meta property="og:site_name" content="HidayaSoft" />
         <meta property="og:title" content={t.seo.title} />
         <meta property="og:description" content={t.seo.description} />
-        <meta property="og:image" content="https://hidayasoft.com/logo.png" />
+        <meta property="og:image" content="https://hidayasoft.com/og-hidayasoft.jpg" />
         <meta property="og:image:alt" content="HidayaSoft — Digital Solutions for the Ummah" />
         <meta property="og:locale" content={isBangla ? 'bn_BD' : 'en_US'} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={t.seo.title} />
         <meta name="twitter:description" content={t.seo.description} />
-        <meta name="twitter:image" content="https://hidayasoft.com/logo.png" />
+        <meta name="twitter:image" content="https://hidayasoft.com/og-hidayasoft.jpg" />
       </Helmet>
       <Header />
       <main>

@@ -59,16 +59,18 @@ export default function Hero() {
 
         {/* Feature pills */}
         <Reveal delay={280}>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto">
             {t.hero.features.map((f, i) => {
               const Icon = featureIcons[i]
               return (
-                <div key={f.title} className="card card-hover p-5 text-left">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 dark:bg-ink-700 mb-3">
+                <div key={f.title} className="card card-hover flex items-start gap-3 p-4 sm:block sm:p-5 text-left">
+                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 dark:bg-ink-700 sm:mb-3">
                     <Icon className="h-5 w-5 text-primary-600 dark:text-primary-300" />
                   </div>
-                  <h3 className="font-display font-bold text-ink-900 dark:text-white mb-1">{f.title}</h3>
-                  <p className="text-sm text-ink-500 dark:text-ink-400">{f.desc}</p>
+                  <div className="min-w-0">
+                    <h3 className="font-display font-bold text-ink-900 dark:text-white mb-0.5 sm:mb-1">{f.title}</h3>
+                    <p className="text-sm text-ink-500 dark:text-ink-400">{f.desc}</p>
+                  </div>
                 </div>
               )
             })}

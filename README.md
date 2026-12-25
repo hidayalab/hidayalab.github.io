@@ -83,7 +83,6 @@ npm run preview
 │   │   ├── About.jsx
 │   │   ├── Products.jsx
 │   │   ├── DeviceFrames.jsx     # Laptop/tablet frames for product screenshots
-│   │   ├── Impact.jsx           # Charity / Amana Fund commitment
 │   │   ├── Contact.jsx
 │   │   ├── Footer.jsx
 │   │   ├── Reveal.jsx           # Scroll-reveal animation helper

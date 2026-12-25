@@ -240,13 +240,13 @@ export default function HidayaERPPage() {
         <meta property="og:site_name" content="HidayaSoft" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content="https://hidayasoft.com/logo.png" />
+        <meta property="og:image" content="https://hidayasoft.com/og-hidayasoft.jpg" />
         <meta property="og:image:alt" content="HidayaERP — Inventory & sales ERP by HidayaSoft" />
         <meta property="og:locale" content={isBangla ? 'bn_BD' : 'en_US'} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content="https://hidayasoft.com/logo.png" />
+        <meta name="twitter:image" content="https://hidayasoft.com/og-hidayasoft.jpg" />
         <link rel="canonical" href={pageUrl} />
         <link rel="alternate" href={PAGE_URL} hrefLang="en" />
         <link rel="alternate" href={PAGE_URL_BN} hrefLang="bn" />

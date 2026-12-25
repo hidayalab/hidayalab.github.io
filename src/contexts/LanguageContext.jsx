@@ -21,7 +21,6 @@ export const translations = {
       home: 'Home',
       about: 'About',
       products: 'Products',
-      impact: 'Impact',
       contact: 'Contact',
       getInTouch: 'Get in touch',
       menuLabel: 'Open menu',
@@ -78,14 +77,6 @@ export const translations = {
         { title: 'School Management', tagline: 'For schools & investors', description: 'Teacher, student and investor records, attendance, salary and tuition.' },
       ],
     },
-    impact: {
-      eyebrow: 'Sadaqah Jariyah',
-      titlePre: 'A part of everything we build funds ',
-      titleHighlight: 'Amana Fund.',
-      body:
-        'Amana Fund gives interest-free loans (Qard Hasan) to families in need. Working with HidayaSoft helps fund that work.',
-      cta: 'About Amana Fund',
-    },
     contact: {
       eyebrow: 'Get in touch',
       title: 'Let’s build something for the ummah.',
@@ -110,7 +101,6 @@ export const translations = {
         HifzQalb: 'HifzQalb',
         Careers: 'Careers',
         About: 'About',
-        Impact: 'Impact',
         Contact: 'Contact',
       },
     },
@@ -692,7 +682,6 @@ export const translations = {
       home: 'হোম',
       about: 'আমাদের কথা',
       products: 'পণ্যসমূহ',
-      impact: 'আমাদের প্রভাব',
       contact: 'যোগাযোগ',
       getInTouch: 'যোগাযোগ করুন',
       menuLabel: 'মেনু খুলুন',
@@ -749,14 +738,6 @@ export const translations = {
         { title: 'স্কুল ম্যানেজমেন্ট', tagline: 'শিক্ষাপ্রতিষ্ঠানের জন্য', description: 'শিক্ষক, শিক্ষার্থী ও বিনিয়োগকারীর তথ্য, উপস্থিতি, বেতন ও টিউশন।' },
       ],
     },
-    impact: {
-      eyebrow: 'সদকায়ে জারিয়া',
-      titlePre: 'আমাদের প্রতিটি কাজের একটি অংশ অর্থায়ন করে ',
-      titleHighlight: 'আমানাহ ফান্ড।',
-      body:
-        'আমানাহ ফান্ড অভাবী পরিবারকে সুদমুক্ত ঋণ (করজে হাসানা) দেয়। হিদায়াসফটের সাথে কাজ করলে আপনিও এই কাজের অংশীদার।',
-      cta: 'আমানাহ ফান্ড সম্পর্কে জানুন',
-    },
     contact: {
       eyebrow: 'যোগাযোগ করুন',
       title: 'আসুন উম্মাহর জন্য বিশেষ কিছু করি।',
@@ -781,7 +762,6 @@ export const translations = {
         HifzQalb: 'HifzQalb',
         Careers: 'ক্যারিয়ার',
         About: 'পরিচিতি',
-        Impact: 'আমাদের প্রভাব',
         Contact: 'যোগাযোগ',
       },
     },
