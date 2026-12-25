@@ -66,7 +66,7 @@ function CopyEmailButton({ label, copiedLabel }) {
       onClick={copyEmail}
       data-track="cta_click"
       data-track-cta-id="careers_copy_email"
-      className={`inline-flex min-h-12 items-center rounded-xl border-[1.5px] border-[#A9C2B4] bg-calm-surface px-[18px] text-base font-bold text-calm-accent dark:border-[#3E5247] ${FOCUS_CLASS}`}
+      className={`inline-flex min-h-12 items-center justify-center rounded-xl border-[1.5px] border-[#A9C2B4] bg-calm-surface px-2 py-2 text-center text-base font-bold leading-tight text-calm-accent dark:border-[#3E5247] sm:px-[18px] sm:py-0 ${FOCUS_CLASS}`}
     >
       <span aria-live="polite">{isCopied ? copiedLabel : label}</span>
     </button>
@@ -113,27 +113,22 @@ export default function CareersPage() {
                 <span className="text-calm-accent">{tc.hero.titleAccent}</span>
               </h1>
               <p className="m-0 max-w-[500px] text-xl leading-normal text-calm-muted [text-wrap:pretty]">{tc.hero.subtitle}</p>
-              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+              <ul className="m-0 grid list-none grid-cols-2 gap-x-3 gap-y-2.5 p-0 sm:flex sm:flex-wrap sm:gap-2">
                 {tc.hero.facts.map((fact) => (
-                  <li key={fact} className="rounded-full border border-calm-line-green bg-calm-surface px-3.5 py-1.5 text-base font-semibold">{fact}</li>
+                  <li key={fact} className="flex gap-2 text-base font-semibold last:col-span-2 sm:block sm:rounded-full sm:border sm:border-calm-line-green sm:bg-calm-surface sm:px-3.5 sm:py-1.5">
+                    <span className="flex-none sm:hidden">{CHECK_ICON}</span>
+                    <span>{fact}</span>
+                  </li>
                 ))}
               </ul>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={JOB_APPLICATION_MAILTO}
-                  data-track="cta_click"
-                  data-track-cta-id="careers_hero_apply"
-                  className={`inline-flex min-h-[54px] items-center rounded-[14px] bg-calm-green px-[26px] text-lg font-bold text-calm-on-green ${FOCUS_CLASS}`}
-                >
-                  {tc.applyCta}
-                </a>
-                <a
-                  href="#product"
-                  className={`inline-flex min-h-[54px] items-center rounded-[14px] border-[1.5px] border-[#A9C2B4] bg-calm-surface px-[22px] text-[17px] font-semibold text-calm-ink dark:border-[#3E5247] ${FOCUS_CLASS}`}
-                >
-                  {tc.hero.productCta}
-                </a>
-              </div>
+              <a
+                href={JOB_APPLICATION_MAILTO}
+                data-track="cta_click"
+                data-track-cta-id="careers_hero_apply"
+                className={`inline-flex min-h-[54px] items-center justify-center rounded-[14px] bg-calm-green px-[26px] text-lg font-bold text-calm-on-green sm:self-start ${FOCUS_CLASS}`}
+              >
+                {tc.applyCta}
+              </a>
             </div>
 
             <div className="relative flex justify-center">
@@ -247,14 +242,14 @@ export default function CareersPage() {
               <p className="m-0 rounded-[14px] bg-calm-sand-warm px-[18px] py-4">
                 <strong>{tc.apply.noteTitle}</strong> {tc.apply.note}
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
                 <a
                   href={JOB_APPLICATION_MAILTO}
                   data-track="cta_click"
                   data-track-cta-id="careers_apply"
-                  className={`inline-flex min-h-12 items-center rounded-xl bg-calm-green px-[26px] text-base font-bold text-calm-on-green ${FOCUS_CLASS}`}
+                  className={`inline-flex min-h-12 items-center justify-center rounded-xl bg-calm-green px-2 py-2 text-center text-base font-bold leading-tight text-calm-on-green sm:px-[26px] sm:py-0 ${FOCUS_CLASS}`}
                 >
-                  {tc.applyCta}
+                  {tc.apply.cta}
                 </a>
                 <CopyEmailButton label={tc.apply.copyEmail} copiedLabel={tc.apply.copied} />
               </div>
