@@ -21,7 +21,7 @@ There is no test suite.
 ### Routing & page structure
 
 `App.jsx` wraps everything in `ThemeProvider → LanguageProvider → Router`. There are two routes:
-- `/` — the main landing page, composed of section components: `Hero → About → Products → Impact → Contact`
+- `/` — the main landing page, composed of section components: `Hero → About → Products → Contact`
 - `/hifzqalb` — standalone product landing page (`src/pages/HifzQalb.jsx`)
 
 `Header` and `Footer` render on every route.

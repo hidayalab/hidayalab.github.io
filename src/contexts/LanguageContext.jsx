@@ -21,7 +21,6 @@ export const translations = {
       home: 'Home',
       about: 'About',
       products: 'Products',
-      impact: 'Impact',
       contact: 'Contact',
       getInTouch: 'Get in touch',
       menuLabel: 'Open menu',
@@ -78,14 +77,6 @@ export const translations = {
         { title: 'School Management', tagline: 'For schools & investors', description: 'Teacher, student and investor records, attendance, salary and tuition.' },
       ],
     },
-    impact: {
-      eyebrow: 'Sadaqah Jariyah',
-      titlePre: 'A part of everything we build funds ',
-      titleHighlight: 'Amana Fund.',
-      body:
-        'Amana Fund gives interest-free loans (Qard Hasan) to families in need. Working with HidayaSoft helps fund that work.',
-      cta: 'About Amana Fund',
-    },
     contact: {
       eyebrow: 'Get in touch',
       title: 'Let’s build something for the ummah.',
@@ -110,7 +101,6 @@ export const translations = {
         HifzQalb: 'HifzQalb',
         Careers: 'Careers',
         About: 'About',
-        Impact: 'Impact',
         Contact: 'Contact',
       },
     },
@@ -624,8 +614,7 @@ export const translations = {
           titleStart: 'Sales ',
           titleAccent: 'Assistant',
           subtitle: 'Talk to online sellers, show them how HidayaERP helps, and earn commission on every confirmed sale. All from your own home.',
-          facts: ['Fully remote', 'Part-time, 4 days a week', 'Flexible hours', 'Freshers welcome', '3-month probation'],
-          productCta: 'See what you’ll sell',
+          facts: ['Fully remote', 'Flexible hours', 'Freshers welcome', '3-month probation', 'Part-time, 4 days a week'],
         },
         pay: {
           title: 'What you earn',
@@ -674,6 +663,7 @@ export const translations = {
         },
         apply: {
           title: 'Send your application to',
+          cta: 'Apply by email',
           noteTitle: 'Please write it yourself.',
           note: 'We value genuine communication and original thinking. Don’t send generic, AI-generated or ChatGPT copy-paste applications.',
           copyEmail: 'Copy email address',
@@ -692,7 +682,6 @@ export const translations = {
       home: 'হোম',
       about: 'আমাদের কথা',
       products: 'পণ্যসমূহ',
-      impact: 'আমাদের প্রভাব',
       contact: 'যোগাযোগ',
       getInTouch: 'যোগাযোগ করুন',
       menuLabel: 'মেনু খুলুন',
@@ -749,14 +738,6 @@ export const translations = {
         { title: 'স্কুল ম্যানেজমেন্ট', tagline: 'শিক্ষাপ্রতিষ্ঠানের জন্য', description: 'শিক্ষক, শিক্ষার্থী ও বিনিয়োগকারীর তথ্য, উপস্থিতি, বেতন ও টিউশন।' },
       ],
     },
-    impact: {
-      eyebrow: 'সদকায়ে জারিয়া',
-      titlePre: 'আমাদের প্রতিটি কাজের একটি অংশ অর্থায়ন করে ',
-      titleHighlight: 'আমানাহ ফান্ড।',
-      body:
-        'আমানাহ ফান্ড অভাবী পরিবারকে সুদমুক্ত ঋণ (করজে হাসানা) দেয়। হিদায়াসফটের সাথে কাজ করলে আপনিও এই কাজের অংশীদার।',
-      cta: 'আমানাহ ফান্ড সম্পর্কে জানুন',
-    },
     contact: {
       eyebrow: 'যোগাযোগ করুন',
       title: 'আসুন উম্মাহর জন্য বিশেষ কিছু করি।',
@@ -781,7 +762,6 @@ export const translations = {
         HifzQalb: 'HifzQalb',
         Careers: 'ক্যারিয়ার',
         About: 'পরিচিতি',
-        Impact: 'আমাদের প্রভাব',
         Contact: 'যোগাযোগ',
       },
     },
@@ -1287,7 +1267,7 @@ export const translations = {
       careers: {
         seo: {
           title: 'সেলস অ্যাসিস্ট্যান্ট (রিমোট, খণ্ডকালীন) | হিদায়াসফট ক্যারিয়ার',
-          description: 'হিদায়াসফটে খণ্ডকালীন সেলস অ্যাসিস্ট্যান্ট হিসেবে যোগ দিন। ঘরে বসে সপ্তাহে ৪ দিন কাজ, নমনীয় সময়: মাসিক মূল বেতন ৳৬,০০০, প্রতিটি নিশ্চিত বিক্রিতে কমিশন ও ঈদুল ফিতরের বোনাস।',
+          description: 'হিদায়াসফটে খণ্ডকালীন সেলস অ্যাসিস্ট্যান্ট হিসেবে যোগ দিন। ঘরে বসে সপ্তাহে ৪ দিন কাজ, ফ্লেক্সিবল সময়: মাসিক মূল বেতন ৳৬,০০০, প্রতিটি নিশ্চিত বিক্রিতে কমিশন ও ঈদুল ফিতরের বোনাস।',
         },
         breadcrumbLabel: 'ব্রেডক্রাম্ব',
         applyCta: 'ইমেইলে আবেদন করুন',
@@ -1295,8 +1275,7 @@ export const translations = {
           titleStart: 'সেলস ',
           titleAccent: 'অ্যাসিস্ট্যান্ট',
           subtitle: 'অনলাইন বিক্রেতাদের সাথে কথা বলুন, হিদায়াERP কীভাবে কাজে লাগে তা দেখান, আর প্রতিটি নিশ্চিত বিক্রিতে কমিশন পান। সবই নিজের ঘরে বসে।',
-          facts: ['পুরোপুরি রিমোট', 'খণ্ডকালীন, সপ্তাহে ৪ দিন', 'নমনীয় সময়', 'ফ্রেশাররাও আবেদন করতে পারেন', '৩ মাস প্রবেশন'],
-          productCta: 'কী বিক্রি করবেন দেখুন',
+          facts: ['পুরোপুরি রিমোট', 'ফ্লেক্সিবল সময়', 'ফ্রেশাররাও আবেদন করতে পারেন', '৩ মাস প্রবেশন', 'সপ্তাহে ৪ দিন'],
         },
         pay: {
           title: 'আপনার আয়',
@@ -1330,7 +1309,7 @@ export const translations = {
         },
         benefits: {
           title: 'আয়ের বাইরে যা পাবেন',
-          items: ['ঘরে বসে কাজ, পুরোপুরি রিমোট', 'নমনীয় কাজের সময়', 'পেশাগত উন্নতির সুযোগ', 'বহুজাতিক কোম্পানিতে কাজ করা অভিজ্ঞ পেশাজীবীদের সাথে কাজের সুযোগ'],
+          items: ['ঘরে বসে কাজ, পুরোপুরি রিমোট', 'ফ্লেক্সিবল কাজের সময়', 'পেশাগত উন্নতির সুযোগ', 'বহুজাতিক কোম্পানিতে কাজ করা অভিজ্ঞ পেশাজীবীদের সাথে কাজের সুযোগ'],
           noteTitle: 'তিন মাসের প্রবেশন।',
           note: 'চাকরির শুরুতে তিন মাস শিক্ষানবিশকাল (প্রবেশন) থাকবে। এরপর কাজের ভিত্তিতে আমরা পদটি নিশ্চিত করি।',
         },
@@ -1345,9 +1324,10 @@ export const translations = {
         },
         apply: {
           title: 'আবেদন পাঠান এই ঠিকানায়',
+          cta: 'আবেদন করুন',
           noteTitle: 'নিজে লিখুন।',
           note: 'আমরা আন্তরিক যোগাযোগ ও নিজস্ব চিন্তাকে মূল্য দিই। গতানুগতিক, এআই দিয়ে লেখা বা ChatGPT থেকে কপি-পেস্ট করা আবেদন পাঠাবেন না।',
-          copyEmail: 'ইমেইল ঠিকানা কপি করুন',
+          copyEmail: 'ইমেইল কপি করুন',
           copied: 'কপি হয়েছে',
         },
       },

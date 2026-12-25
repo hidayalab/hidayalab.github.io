@@ -58,19 +58,21 @@ export default function About() {
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {values.map((value, index) => {
             const Icon = valueIcons[index]
             return (
               <Reveal key={value.title} delay={index * 80}>
-                <div className="card card-hover p-6 h-full">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 mb-4">
-                    <Icon className="h-6 w-6 text-white" />
+                <div className="card card-hover flex items-start gap-3 p-4 sm:block sm:p-6 h-full">
+                  <div className="inline-flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 sm:mb-4">
+                    <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                   </div>
-                  <h4 className="font-display font-bold text-lg text-ink-900 dark:text-white mb-2">
-                    {value.title}
-                  </h4>
-                  <p className="text-sm text-ink-500 dark:text-ink-400">{value.description}</p>
+                  <div className="min-w-0">
+                    <h4 className="font-display font-bold text-base sm:text-lg text-ink-900 dark:text-white mb-0.5 sm:mb-2">
+                      {value.title}
+                    </h4>
+                    <p className="text-sm text-ink-500 dark:text-ink-400">{value.description}</p>
+                  </div>
                 </div>
               </Reveal>
             )

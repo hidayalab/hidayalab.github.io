@@ -10,7 +10,7 @@ export default function Footer() {
   const location = useLocation()
   const showHifzqalbPrivacyLink = location.pathname.startsWith('/hifzqalb')
 
-  const footerLinkClassName = 'text-ink-200 hover:text-primary-300 transition-colors duration-200'
+  const footerLinkClassName = 'inline-block py-2.5 md:py-0 text-ink-200 hover:text-primary-300 transition-colors duration-200'
 
   const renderFooterLink = (item) => {
     const label = t.footer.items[item.name] || item.name
@@ -49,7 +49,6 @@ export default function Footer() {
       items: [
         { name: 'Careers', href: '/erp/careers' },
         { name: 'About', href: '/#about' },
-        { name: 'Impact', href: '/#impact' },
         { name: 'Contact', href: '/#contact' },
       ],
     },
@@ -58,8 +57,8 @@ export default function Footer() {
   return (
     <footer className="footer-dark">
       <div className="container-custom py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
-          <div className="lg:col-span-2 max-w-md">
+        <div className="grid grid-cols-[3fr_2fr] md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 md:gap-x-10 lg:gap-8">
+          <div className="col-span-2 md:col-span-1 lg:col-span-2 max-w-md">
             <Link to="/#home" className="flex items-center gap-2.5 mb-5">
               <BrandMark className="h-9 w-9" />
               <span className="text-2xl font-display font-extrabold text-white">
@@ -87,7 +86,7 @@ export default function Footer() {
               <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-400 mb-5">
                 {section.title}
               </h4>
-              <ul className="space-y-3.5">
+              <ul className="-my-2.5 md:my-0 md:space-y-3.5">
                 {section.items.map((item) => (
                   <li key={item.name}>
                     {renderFooterLink(item)}

@@ -42,7 +42,6 @@ function getHidayaSoftHeaderConfig(t) {
       { name: t.nav.home, href: '#home' },
       { name: t.nav.about, href: '#about' },
       { name: t.nav.products, href: '#products' },
-      { name: t.nav.impact, href: '#impact' },
       { name: t.nav.contact, href: '#contact' },
     ],
     cta: { label: t.nav.getInTouch, href: '#contact', external: false },

@@ -75,7 +75,7 @@ export default function HifzQalbPage() {
           ? 'বিনামূল্যের কুরআন হিফজ অ্যাপ — কোনো বিজ্ঞাপন নেই, কোনো অ্যাকাউন্ট লাগে না, অফলাইনে কাজ করে।'
           : 'Free offline-ready Quran memorization — guided paths from daily prayer surahs to full hifz. No ads, no sign-up required.'
         } />
-        <meta property="og:image" content="https://hidayasoft.com/logo.png" />
+        <meta property="og:image" content="https://hidayasoft.com/og-hidayasoft.jpg" />
         <meta property="og:image:alt" content="HifzQalb — Quran memorization app by HidayaSoft" />
         <meta property="og:locale" content={isBangla ? 'bn_BD' : 'en_US'} />
         <meta name="twitter:card" content="summary_large_image" />
@@ -84,7 +84,7 @@ export default function HifzQalbPage() {
           ? 'বিনামূল্যের কুরআন হিফজ অ্যাপ — স্পেসড রিপিটিশন, অ্যাক্টিভ রিকল, অফলাইন।'
           : 'Free Quran memorization — spaced repetition, active recall, offline, no ads.'
         } />
-        <meta name="twitter:image" content="https://hidayasoft.com/logo.png" />
+        <meta name="twitter:image" content="https://hidayasoft.com/og-hidayasoft.jpg" />
         <meta name="twitter:image:alt" content="HifzQalb by HidayaSoft" />
         <link rel="canonical" href={pageUrl} />
         <link rel="alternate" href={PAGE_URL} hrefLang="en" />

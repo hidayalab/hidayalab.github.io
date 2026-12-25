@@ -240,13 +240,13 @@ export default function HidayaERPPage() {
         <meta property="og:site_name" content="HidayaSoft" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content="https://hidayasoft.com/logo.png" />
+        <meta property="og:image" content="https://hidayasoft.com/og-hidayasoft.jpg" />
         <meta property="og:image:alt" content="HidayaERP — Inventory & sales ERP by HidayaSoft" />
         <meta property="og:locale" content={isBangla ? 'bn_BD' : 'en_US'} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content="https://hidayasoft.com/logo.png" />
+        <meta name="twitter:image" content="https://hidayasoft.com/og-hidayasoft.jpg" />
         <link rel="canonical" href={pageUrl} />
         <link rel="alternate" href={PAGE_URL} hrefLang="en" />
         <link rel="alternate" href={PAGE_URL_BN} hrefLang="bn" />
@@ -448,13 +448,13 @@ export default function HidayaERPPage() {
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
               {te.regulars.items.map((item, index) => (
-                <div key={item.title} className="flex flex-col gap-4 rounded-[20px] border border-calm-line bg-calm-surface p-6">
+                <div key={item.title} className="flex items-start gap-3.5 rounded-[20px] border border-calm-line bg-calm-surface p-5 sm:gap-4 sm:p-6">
                   <div className="flex h-12 w-12 flex-none items-center justify-center rounded-[14px] bg-calm-tint text-calm-accent">
                     <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       {REGULARS_ICONS[index]}
                     </svg>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="m-0 text-xl font-bold leading-[1.3]">{item.title}</h3>
                     <p className="m-0 mt-1 text-base text-calm-muted-soft">{item.description}</p>
                   </div>
