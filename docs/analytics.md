@@ -16,7 +16,7 @@ Container: `GTM-WTHVWXLV`. The standard snippet is in `index.html` (head script 
 |---|---|---|
 | `virtual_page_view` | `page_path`, `page_title`, `language` | Route (pathname) changes after first load |
 | `pricing_section_view` | `language` | `#pricing` reaches the upper 60% of the viewport, once per /erp view |
-| `section_view` | `section_id` (familiar, features, unit-conversion, transaction-detail, roles, storefront, discoverable, couriers, how-it-works, pricing, contact) | Section top enters the upper 60% of the viewport (observer threshold 0, bottom margin -40%), once each per /erp view |
+| `section_view` | `section_id` (familiar, features, unit-conversion, transaction-detail, roles, storefront, discoverable, regulars, couriers, how-it-works, pricing, contact) | Section top enters the upper 60% of the viewport (observer threshold 0, bottom margin -40%), once each per /erp view |
 | `faq_open` | `question_id` (`faq_1`, `faq_2`, ...), `location`, `page` | A pricing FAQ is opened (closing does not fire) |
 | `scroll_depth` | `percent` (25, 50, 75, 100) | /erp scrolled that far, once each |
 | `pricing_click` | `plan` (`erp_only`, `erp_storefront`), `cta`, `language` | The per-plan "Start trial" button only (`cta=start_free_month`). Untagged clicks are not tracked and no page text is ever sent |

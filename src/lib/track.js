@@ -2,7 +2,7 @@
 // Events are described in docs/analytics.md.
 
 const SCROLL_DEPTHS = [25, 50, 75, 100]
-const SECTION_VIEW_IDS = ['familiar', 'features', 'unit-conversion', 'transaction-detail', 'roles', 'storefront', 'discoverable', 'couriers', 'how-it-works', 'pricing', 'contact']
+const SECTION_VIEW_IDS = ['familiar', 'features', 'unit-conversion', 'transaction-detail', 'roles', 'storefront', 'discoverable', 'regulars', 'couriers', 'how-it-works', 'pricing', 'contact']
 const SECTION_VIEW_OPTIONS = { threshold: 0, rootMargin: '0px 0px -40% 0px' } // fires once the section top is in the upper 60% of the screen, works for tall sections on phones
 const ERP_PATH = '/erp'
 const CAREERS_PATH = '/erp/careers' // job applications, not sales leads
