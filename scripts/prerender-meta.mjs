@@ -1,5 +1,5 @@
 // Writes per-route copies of dist/index.html with route-specific head meta for crawlers that do not run JS.
-// Copy (English) must stay in sync with the Helmet blocks in src/pages/*.jsx.
+// Copy (English) must stay in sync with the Helmet blocks in src/pages/*.jsx (careers: `hidayaerp.careers.seo` in LanguageContext).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 
@@ -14,6 +14,16 @@ const routes = [
     imageAlt: 'HidayaERP — Inventory & sales ERP by HidayaSoft',
     twitterTitle: 'HidayaERP: Inventory Software & Online Shop for Bangladesh Sellers',
     twitterDescription: 'Inventory software for Facebook, Instagram and TikTok sellers in Bangladesh, with an optional online shop. Free for 1 month, then ৳5,000 setup + from ৳1,000/month.',
+  },
+  {
+    path: 'erp/careers',
+    title: 'Sales Assistant (Remote, Part-Time) | Careers at HidayaSoft',
+    description: 'Join HidayaSoft as a part-time Sales Assistant. Work from home 4 days a week with flexible hours: ৳6,000 monthly basic salary, commission on every confirmed sale and an Eid-ul-Fitr bonus.',
+    ogTitle: 'Sales Assistant (Remote, Part-Time) | Careers at HidayaSoft',
+    ogDescription: 'Join HidayaSoft as a part-time Sales Assistant. Work from home 4 days a week with flexible hours: ৳6,000 monthly basic salary, commission on every confirmed sale and an Eid-ul-Fitr bonus.',
+    imageAlt: 'Sales Assistant (Remote, Part-Time) | Careers at HidayaSoft',
+    twitterTitle: 'Sales Assistant (Remote, Part-Time) | Careers at HidayaSoft',
+    twitterDescription: 'Join HidayaSoft as a part-time Sales Assistant. Work from home 4 days a week with flexible hours: ৳6,000 monthly basic salary, commission on every confirmed sale and an Eid-ul-Fitr bonus.',
   },
   {
     path: 'hifzqalb',

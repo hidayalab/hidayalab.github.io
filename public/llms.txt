@@ -10,6 +10,10 @@
 - HidayaERP courier booking: connect your own Steadfast, Pathao or RedX account and book from the sale (ERP + Website plan).
 - School Management System: Digital administration for schools — student and teacher records, attendance, expenses, salary and tuition management.
 
+## Careers
+
+- [Sales Assistant](https://hidayasoft.com/erp/careers): part-time (4 working days a week), fully remote. Monthly basic salary of ৳6,000, commission on every confirmed sale and an Eid-ul-Fitr bonus. Freshers are welcome. Three-month probation. Apply by email to hidayasoft@gmail.com.
+
 ## Policies
 
 - [Privacy policy](https://hidayasoft.com/privacy): how HidayaSoft handles personal data on the website and in HidayaERP; the website uses Google Analytics via Google Tag Manager (cookies, no names, phones or emails), no ads.

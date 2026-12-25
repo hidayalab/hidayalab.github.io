@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import steadfastLogo from '../assets/couriers/steadfast.svg'
 import pathaoLogo from '../assets/couriers/pathao.svg'
@@ -10,6 +10,7 @@ import elixirAddictImage from '../assets/storefront/elixir-addict.webp'
 import diorHommeIntenseImage from '../assets/storefront/dior-homme-intense.webp'
 import { useLanguage } from '../contexts/LanguageContext'
 import { WHATSAPP } from '../constants/contact'
+import { CALM_HEADING_CLASS, CALM_SECTION_CLASS } from '../constants/calmStyles'
 import { startErpPageTracking } from '../lib/track'
 
 const HIDAYAERP_LD = {
@@ -163,8 +164,6 @@ function PhoneMock({ label }) {
   )
 }
 
-const CALM_HEADING_CLASS = 'm-0 font-calm text-[clamp(32px,4vw,46px)] font-extrabold leading-[1.1] tracking-[-0.02em] [text-wrap:balance]'
-const CALM_SECTION_CLASS = 'font-calm-body text-[17px] leading-normal text-calm-ink antialiased'
 const HERO_BUTTON_ARROW = (
   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -177,6 +176,14 @@ const WHATSAPP_OUTLINE_ICON = (
 )
 
 const DISCOVERABLE_POINT_INDEX = 3 // 'Found on Google and AI search' (last storefront point)
+// Founding offer banner above the pricing cards: set to false when the 5 places are taken.
+const SHOW_SETUP_OFFER = true
+
+const REGULARS_ICONS = [
+  <g key="coupon"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6z" /><path d="M14.5 9.5l-5 5M9.5 9.5h.01M14.5 14.5h.01" /></g>,
+  <path key="points" d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z" />,
+  <path key="ads" d="M3 3v18h18M8 17v-5M13 17V8M18 17v-8" />,
+]
 const BILLING_BUTTON_CLASS = 'inline-flex min-h-11 items-center rounded-full px-[22px] text-base font-bold'
 const FEATURE_TILES = [
   { icon: [<path key="a" d="M21 8 12 3 3 8v8l9 5 9-5V8z" />, <path key="b" d="M3 8l9 5 9-5M12 13v8" />] },
@@ -432,6 +439,44 @@ export default function HidayaERPPage() {
           </div>
         </section>
 
+        {/* ============ REPEAT CUSTOMERS ============ */}
+        <section id="regulars" className={`bg-calm-paper ${CALM_SECTION_CLASS}`}>
+          <div className="mx-auto max-w-[1160px] px-6 py-[88px]">
+            <div className="mb-9 flex flex-col items-start gap-4">
+              <h2 className={CALM_HEADING_CLASS}>{te.regulars.title}</h2>
+              <span className="rounded-full bg-calm-tint px-3 py-[5px] text-sm font-semibold text-calm-accent">{te.regulars.label}</span>
+            </div>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
+              {te.regulars.items.map((item, index) => (
+                <div key={item.title} className="flex flex-col gap-4 rounded-[20px] border border-calm-line bg-calm-surface p-6">
+                  <div className="flex h-12 w-12 flex-none items-center justify-center rounded-[14px] bg-calm-tint text-calm-accent">
+                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      {REGULARS_ICONS[index]}
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="m-0 text-xl font-bold leading-[1.3]">{item.title}</h3>
+                    <p className="m-0 mt-1 text-base text-calm-muted-soft">{item.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            {/* Not part of any plan: kept outside the "included" cards on purpose. */}
+            <div className="mt-10 flex flex-col items-start gap-2 border-t border-calm-line pt-7">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <h3 className="m-0 text-xl font-bold leading-[1.3]">{te.regulars.email.title}</h3>
+                <span className="rounded-full bg-calm-sand px-3 py-1 text-sm font-bold text-calm-ink">{te.regulars.email.badge}</span>
+              </div>
+              <p className="m-0 text-base text-calm-muted-soft">
+                {te.regulars.email.description}{' '}
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="font-semibold text-calm-accent underline underline-offset-4">
+                  {te.regulars.email.cta}
+                </a>
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* ============ COURIERS ============ */}
         <section id="couriers" className={`border-b border-calm-line bg-calm-surface ${CALM_SECTION_CLASS}`}>
           <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-center gap-x-10 gap-y-5 px-6 py-9">
@@ -491,6 +536,26 @@ export default function HidayaERPPage() {
                 </button>
               </div>
             </div>
+
+            {SHOW_SETUP_OFFER && (
+              <div className="mb-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-3xl bg-calm-sand p-6 sm:px-8 sm:py-7">
+                <div className="max-w-[560px] flex-[1_1_320px]">
+                  <p className="m-0 font-calm text-[clamp(22px,2.6vw,28px)] font-extrabold leading-[1.2] [text-wrap:balance]">{te.pricing.offer.title}</p>
+                  <p className="m-0 mt-1.5 text-calm-muted [text-wrap:balance]">{te.pricing.offer.description}</p>
+                </div>
+                <a
+                  href={`${WHATSAPP}?text=${encodeURIComponent(te.pricing.offer.whatsappPrefill)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] items-center gap-2.5 rounded-[14px] bg-calm-green px-6 text-[17px] font-bold text-calm-on-green"
+                  data-track="cta_click"
+                  data-track-cta-id="pricing_offer_whatsapp"
+                >
+                  {WHATSAPP_OUTLINE_ICON}
+                  {te.pricing.offer.cta}
+                </a>
+              </div>
+            )}
 
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] items-stretch gap-5">
               {te.pricing.plans.map((plan) => {
@@ -582,6 +647,24 @@ export default function HidayaERPPage() {
                 {te.contact.whatsappCta}
               </a>
             </div>
+          </div>
+        </section>
+
+        {/* ============ HIRING STRIP ============ */}
+        <section id="hiring" aria-label={te.hiring.label} className={`bg-calm-surface ${CALM_SECTION_CLASS}`}>
+          <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-7">
+            <p className="m-0 text-lg">
+              <strong>{te.hiring.title}</strong> <span className="text-calm-muted-mid">{te.hiring.subtitle}</span>
+            </p>
+            <Link
+              to="/erp/careers"
+              className="inline-flex min-h-11 items-center gap-2 font-bold text-calm-accent underline underline-offset-4"
+              data-track="cta_click"
+              data-track-cta-id="hiring_see_job"
+            >
+              {te.hiring.cta}
+              {HERO_BUTTON_ARROW}
+            </Link>
           </div>
         </section>
 

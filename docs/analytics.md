@@ -16,13 +16,13 @@ Container: `GTM-WTHVWXLV`. The standard snippet is in `index.html` (head script 
 |---|---|---|
 | `virtual_page_view` | `page_path`, `page_title`, `language` | Route (pathname) changes after first load |
 | `pricing_section_view` | `language` | `#pricing` reaches the upper 60% of the viewport, once per /erp view |
-| `section_view` | `section_id` (familiar, features, unit-conversion, transaction-detail, roles, storefront, discoverable, couriers, how-it-works, pricing, contact) | Section top enters the upper 60% of the viewport (observer threshold 0, bottom margin -40%), once each per /erp view |
+| `section_view` | `section_id` (familiar, features, unit-conversion, transaction-detail, roles, storefront, discoverable, regulars, couriers, how-it-works, pricing, contact) | Section top enters the upper 60% of the viewport (observer threshold 0, bottom margin -40%), once each per /erp view |
 | `faq_open` | `question_id` (`faq_1`, `faq_2`, ...), `location`, `page` | A pricing FAQ is opened (closing does not fire) |
 | `scroll_depth` | `percent` (25, 50, 75, 100) | /erp scrolled that far, once each |
 | `pricing_click` | `plan` (`erp_only`, `erp_storefront`), `cta`, `language` | The per-plan "Start trial" button only (`cta=start_free_month`). Untagged clicks are not tracked and no page text is ever sent |
-| `cta_click` | `cta_id`, `location`, `page` | Tagged CTAs: `nav_cta`, `hero_whatsapp`, `hero_see_pricing`, `hero_explore_products`, `hero_erp_for_sellers`, `contact_whatsapp`, `contact_start_conversation` |
+| `cta_click` | `cta_id`, `location`, `page` | Tagged CTAs: `nav_cta`, `hero_whatsapp`, `hero_see_pricing`, `hero_explore_products`, `hero_erp_for_sellers`, `contact_whatsapp`, `contact_start_conversation`, `hiring_see_job` (/erp strip), `nav_apply`, `careers_hero_apply`, `careers_apply`, `careers_email_address`, `careers_copy_email`, `careers_explore_erp` (/erp/careers) |
 | `contact_click` | `channel` (whatsapp, email, phone, facebook), `location` | Click on a wa.me, mailto:, tel: or facebook.com link |
-| `demo_request` | `channel` (whatsapp, email), `source` (section) | WhatsApp or email click while on /erp. This is the lead-intent event |
+| `demo_request` | `channel` (whatsapp, email), `source` (section) | WhatsApp or email click while on /erp. Not fired on /erp/careers, where emails are job applications. This is the lead-intent event |
 | `product_card_click` | `slug` (erp, amana_fund, hifzqalb, school_management), `link_type` (internal, external) | Home Products card link |
 | `outbound_click` | `link_domain`, `location` | Link to another domain (not WhatsApp/email/phone/Facebook, which are `contact_click`) |
 | `language_switch` | `from`, `to` | Language toggle |
@@ -31,6 +31,8 @@ Container: `GTM-WTHVWXLV`. The standard snippet is in `index.html` (head script 
 On /erp the nav CTA ("Start 1-month trial") links to `#pricing`, so `nav_cta` no longer fires `contact_click` / `demo_request`; the /erp contact section has WhatsApp only (the email button and `contact_email` were removed). `discoverable` is the "Found on Google and AI search" tick inside `#storefront`. Ids keep the old "storefront" name for analytics continuity; the visible section/plan is "Your website" / "ERP + Website". `unit-conversion`, `transaction-detail` and `roles` are now feature tiles inside `#features` (not sections), so their `section_view` fires when the tile reaches the viewport; `location` for clicks inside them is `features`. `how-it-works` is the 3-step section.
 
 One click can fire several events by design, for example the per-plan WhatsApp button fires `pricing_click`, `contact_click` and `demo_request`. In GA4 use the funnel events below and avoid summing them.
+
+The free-setup banner in `#pricing` fires `cta_click` with `cta_id=pricing_offer_whatsapp`, plus `contact_click` and `demo_request`.
 
 ## Suggested GTM setup
 
