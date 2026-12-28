@@ -20,7 +20,7 @@ const PHOTO_BACKDROP = <img src={amanaBackdrop} alt="" loading="lazy" decoding="
 const META = [
   { id: 'erp', status: 'Live', slug: 'erp', Frame: LaptopFrame, screen: { src: erpScreen, width: 1059, height: 662 }, backdrop: <StudioBackdrop /> },
   { id: 'amana_fund', status: 'Live', href: 'https://www.amanafund.org/', external: true, Frame: LaptopFrame, screen: { src: amanaScreen, width: 1200, height: 750 }, backdrop: PHOTO_BACKDROP },
-  { id: 'hifzqalb', status: 'Live', slug: 'hifzqalb', Frame: TabletFrame, screen: { src: hifzScreen, width: 830, height: 655 }, backdrop: <NightBackdrop /> },
+  { id: 'hifzqalb', status: 'Live', slug: 'hifzqalb', Frame: TabletFrame, screen: { src: hifzScreen, width: 1245, height: 983 }, backdrop: <NightBackdrop /> },
   { id: 'school_management', status: 'Building' },
 ]
 
