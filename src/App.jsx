@@ -16,6 +16,9 @@ import HidayaERPPage from './pages/HidayaERP'
 import CareersPage from './pages/Careers'
 import { startClickTracking, track } from './lib/track'
 
+// Pages that bring their own header and footer
+const STANDALONE_PATHS = ['/hifzqalb', '/hifzqalb/']
+
 const PAGE_TITLE_SETTLE_MS = 200
 
 const HOME_URL = 'https://hidayasoft.com/'
@@ -55,6 +58,8 @@ function AppContent() {
   const isBangla = language === 'bn'
   const location = useLocation()
   const isFirstRender = useRef(true)
+  const isStandalone = STANDALONE_PATHS.includes(location.pathname)
+  const Content = isStandalone ? 'div' : 'main'
 
   useEffect(() => {
     startClickTracking()
@@ -97,8 +102,8 @@ function AppContent() {
         <meta name="twitter:description" content={t.seo.description} />
         <meta name="twitter:image" content="https://hidayasoft.com/og-hidayasoft.jpg" />
       </Helmet>
-      <Header />
-      <main>
+      {!isStandalone && <Header />}
+      <Content>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/hifzqalb" element={<HifzQalbPage />} />
@@ -107,8 +112,8 @@ function AppContent() {
           <Route path="/erp/careers" element={<CareersPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
         </Routes>
-      </main>
-      <Footer />
+      </Content>
+      {!isStandalone && <Footer />}
     </div>
   )
 }
