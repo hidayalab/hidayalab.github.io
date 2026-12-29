@@ -6,7 +6,7 @@
   "homepage": "https://hidayasoft.com",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender-meta.mjs",
+    "build": "vite build && vite build --ssr src/ssr/hifzqalb.jsx --outDir node_modules/.hifzqalb-ssr --emptyOutDir && node scripts/prerender-meta.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",

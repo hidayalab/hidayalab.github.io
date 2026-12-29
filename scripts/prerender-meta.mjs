@@ -1,7 +1,9 @@
 // Writes per-route copies of dist/index.html with route-specific head meta for crawlers that do not run JS.
 // Copy (English) must stay in sync with the Helmet blocks in src/pages/*.jsx (careers: `hidayaerp.careers.seo` in LanguageContext).
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
+
+import { renderPage } from '../node_modules/.hifzqalb-ssr/hifzqalb.js'
 
 const ORIGIN = 'https://hidayasoft.com'
 const routes = [
@@ -24,16 +26,6 @@ const routes = [
     imageAlt: 'Sales Assistant (Remote, Part-Time) | Careers at HidayaSoft',
     twitterTitle: 'Sales Assistant (Remote, Part-Time) | Careers at HidayaSoft',
     twitterDescription: 'Join HidayaSoft as a part-time Sales Assistant. Work from home 4 days a week with flexible hours: ৳6,000 monthly basic salary, commission on every confirmed sale and an Eid-ul-Fitr bonus.',
-  },
-  {
-    path: 'hifzqalb',
-    title: 'HifzQalb — Memorize the Qurʼan, Verse by Verse | HidayaSoft',
-    description: 'HifzQalb is a free Quran memorization app using spaced repetition and active recall. Available on Android and web. No account needed, no ads, works offline — free forever.',
-    ogTitle: 'HifzQalb — Memorize the Qurʼan, Verse by Verse',
-    ogDescription: 'Free offline-ready Quran memorization — guided paths from daily prayer surahs to full hifz. No ads, no sign-up required.',
-    imageAlt: 'HifzQalb — Quran memorization app by HidayaSoft',
-    twitterTitle: 'HifzQalb — Memorize the Qurʼan',
-    twitterDescription: 'Free Quran memorization — spaced repetition, active recall, offline, no ads.',
   },
   {
     path: 'privacy',
@@ -98,4 +90,54 @@ for (const route of routes) {
   mkdirSync(dirname(outputFile), { recursive: true })
   writeFileSync(outputFile, html)
   console.log(`prerender-meta: wrote ${outputFile}`)
+}
+
+// /hifzqalb: full page text in both languages, taken from the same component and copy as the live page.
+// worker/index.js serves hifzqalb-bn.html for /hifzqalb?lang=bn.
+const hifzqalbPages = [
+  { language: 'en', file: 'hifzqalb', locale: 'en_US' },
+  { language: 'bn', file: 'hifzqalb-bn', locale: 'bn_BD' },
+]
+
+// The visitor's language can differ from the file's (saved choice or browser language, same order as LanguageProvider).
+// Then the static text is cleared so it does not flash before React renders.
+const languageGuard = (language) =>
+  `<script>try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('hidayasoft-lang'),l=q==='bn'||q==='en'?q:s==='bn'||s==='en'?s:navigator.language.indexOf('bn')===0?'bn':'en';if(l!=='${language}')document.getElementById('root').textContent=''}catch(e){}</script>`
+
+for (const { language, file, locale } of hifzqalbPages) {
+  const page = renderPage(language)
+  for (const [, asset] of page.body.matchAll(/src="(\/assets\/[^"]+)"/g)) {
+    if (!existsSync(`dist${asset}`)) {
+      console.error(`prerender-meta: ${asset} is used by ${file}.html but missing from dist`)
+      process.exit(1)
+    }
+  }
+  const { seo } = page
+  const meta = (attr, name, value) => [name, new RegExp(`<meta ${attr}="${name}" content="[^"]*" ?/>`), `<meta ${attr}="${name}" content="${escapeHtml(value)}" />`]
+  const alternates = Object.entries(page.alternates).map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}" data-prerender="true" />`)
+  const jsonLd = `<script type="application/ld+json" data-prerender="true">${JSON.stringify(page.structuredData).replace(/</g, '\\u003c')}</script>`
+  const replacements = [
+    ['html lang', /<html lang="en">/, `<html lang="${language}">`],
+    ['title', /<title>[^<]*<\/title>/, `<title>${escapeHtml(seo.title)}</title>`],
+    meta('name', 'description', seo.description),
+    meta('property', 'og:title', seo.ogTitle),
+    meta('property', 'og:description', seo.description),
+    meta('property', 'og:image', page.shareImage),
+    meta('property', 'og:image:alt', seo.imageAlt),
+    meta('property', 'og:locale', locale),
+    meta('property', 'og:locale:alternate', locale === 'bn_BD' ? 'en_US' : 'bn_BD'),
+    meta('name', 'twitter:title', seo.ogTitle),
+    meta('name', 'twitter:description', seo.description),
+    meta('name', 'twitter:image', page.shareImage),
+    meta('name', 'twitter:image:alt', seo.imageAlt),
+    ['canonical', /<link rel="canonical" href="[^"]*"[^>]*\/>/, [`<link rel="canonical" href="${page.url}" data-prerender="true" />`, ...alternates, jsonLd].join('\n    ')],
+    ['og:url', /<meta property="og:url" content="[^"]*"[^>]*\/>/, `<meta property="og:url" content="${page.url}" data-prerender="true" />`],
+    ['root', /<div id="root"><\/div>/, `<div id="root">${page.body}</div>\n    ${languageGuard(language)}`],
+  ]
+  let html = baseHtml
+  for (const [label, pattern, replacement] of replacements) {
+    html = replaceOnce(html, pattern, replacement, label, file)
+  }
+  writeFileSync(`dist/${file}.html`, html)
+  console.log(`prerender-meta: wrote dist/${file}.html`)
 }

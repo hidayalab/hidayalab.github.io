@@ -57,6 +57,8 @@ export default {
           'sand-cream': 'rgb(var(--calm-sand-cream) / <alpha-value>)',
           'sand-warm': 'rgb(var(--calm-sand-warm) / <alpha-value>)',
         },
+        // hifzQalb "Sky" palette (/hifzqalb only, light only)
+        hifz: { ink: '#171b21', sky: '#72c7ff', pale: '#dceffd', blue: '#075e96', grey: '#4d5763' },
         // Deep neutral surfaces for dark mode
         ink: {
           50: '#f6f7f9',
@@ -78,12 +80,15 @@ export default {
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
         arabic: ['Amiri', 'serif'],
         calm: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        hifz: ['Manrope', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
+        'hifz-body': ['Inter', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
         'calm-body': ['"Hind Siliguri"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
       },
       boxShadow: {
         glow: '0 0 0 1px rgba(16,185,129,0.08), 0 18px 40px -12px rgba(6,95,70,0.25)',
         'glow-gold': '0 0 0 1px rgba(245,158,11,0.10), 0 18px 40px -12px rgba(180,83,9,0.30)',
         calm: '0 24px 50px rgba(30,50,40,0.18)',
+        hifz: '0 24px 60px rgba(4,35,58,0.24)',
         soft: '0 10px 30px -12px rgba(2,44,34,0.18)',
       },
       keyframes: {

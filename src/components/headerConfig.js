@@ -50,7 +50,7 @@ function getHidayaSoftHeaderConfig(t) {
   }
 }
 
-// `/` and `/hifzqalb*` intentionally share the HidayaSoft header (unchanged behaviour).
+// `/` and `/hifzqalb/privacy` share the HidayaSoft header; `/hifzqalb` has its own (HifzQalbView.jsx).
 export function getHeaderConfig(pathname, t) {
   if (isErpPath(pathname)) return getErpHeaderConfig(pathname, t)
   return getHidayaSoftHeaderConfig(t)
