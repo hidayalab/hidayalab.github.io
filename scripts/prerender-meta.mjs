@@ -39,13 +39,13 @@ const routes = [
   },
   {
     path: 'hifzqalb/privacy',
-    title: 'Privacy Policy — HifzQalb | HidayaSoft',
-    description: 'The privacy policy for the HifzQalb app — what information we collect and how you can delete it.',
-    ogTitle: 'Privacy Policy — HifzQalb | HidayaSoft',
-    ogDescription: 'The privacy policy for the HifzQalb app — what information we collect and how you can delete it.',
-    imageAlt: 'Privacy Policy — HifzQalb | HidayaSoft',
-    twitterTitle: 'Privacy Policy — HifzQalb | HidayaSoft',
-    twitterDescription: 'The privacy policy for the HifzQalb app — what information we collect and how you can delete it.',
+    title: 'Privacy Policy — hifzQalb | HidayaSoft',
+    description: 'The privacy policy for the hifzQalb app — what information we collect and how to delete your account or data.',
+    ogTitle: 'Privacy Policy — hifzQalb | HidayaSoft',
+    ogDescription: 'The privacy policy for the hifzQalb app — what information we collect and how to delete your account or data.',
+    imageAlt: 'Privacy Policy — hifzQalb | HidayaSoft',
+    twitterTitle: 'Privacy Policy — hifzQalb | HidayaSoft',
+    twitterDescription: 'The privacy policy for the hifzQalb app — what information we collect and how to delete your account or data.',
     robots: 'noindex, follow', // matches the page Helmet
   },
 ]

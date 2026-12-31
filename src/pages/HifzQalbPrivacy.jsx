@@ -1,5 +1,6 @@
+import { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
 
 const PAGE_URL = 'https://hidayasoft.com/hifzqalb/privacy'
@@ -10,14 +11,21 @@ export default function HifzQalbPrivacyPage() {
   const isBangla = language === 'bn'
   const tp = t.hifzqalb.privacy
 
+  const { hash } = useLocation()
+
+  // Google Play links straight to #delete.
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [hash])
+
   const pageUrl = isBangla ? PAGE_URL_BN : PAGE_URL
 
   const title = isBangla
-    ? 'গোপনীয়তা নীতি — হিফজকলব | হিদায়াসফট'
-    : 'Privacy Policy — HifzQalb | HidayaSoft'
+    ? 'গোপনীয়তা নীতি — hifzQalb | হিদায়াসফট'
+    : 'Privacy Policy — hifzQalb | HidayaSoft'
   const description = isBangla
-    ? 'হিফজকলব অ্যাপের গোপনীয়তা নীতি — আমরা কী তথ্য সংগ্রহ করি এবং আপনি কীভাবে তা মুছে ফেলতে পারেন।'
-    : 'The privacy policy for the HifzQalb app — what information we collect and how you can delete it.'
+    ? 'hifzQalb অ্যাপের গোপনীয়তা নীতি — আমরা কী তথ্য সংগ্রহ করি এবং আপনার অ্যাকাউন্ট বা তথ্য কীভাবে মুছবেন।'
+    : 'The privacy policy for the hifzQalb app — what information we collect and how to delete your account or data.'
 
   return (
     <>
@@ -49,6 +57,9 @@ export default function HifzQalbPrivacyPage() {
                 {tp.analyticsLink}
               </Link>
             </p>
+            <a href="#delete" className="mt-6 inline-flex items-center min-h-[44px] rounded-full border border-[#1F5C5C] px-5 text-[14px] sm:text-[15px] font-medium text-[#1F5C5C] hover:bg-[#1F5C5C] hover:text-white dark:border-primary-300 dark:text-primary-300 dark:hover:bg-primary-300 dark:hover:text-ink-950 transition-colors">
+              {tp.deleteLink}
+            </a>
           </div>
         </section>
 
@@ -56,7 +67,7 @@ export default function HifzQalbPrivacyPage() {
           <div className="max-w-[760px] mx-auto px-4 sm:px-8 pb-20 sm:pb-28">
             <div className="flex flex-col gap-10 sm:gap-14">
               {tp.sections.map((section, index) => (
-                <div key={index} className="border-t border-[#D9D3CB] dark:border-primary-500/20 pt-8 sm:pt-10">
+                <div key={index} id={section.id} className="scroll-mt-20 border-t border-[#D9D3CB] dark:border-primary-500/20 pt-8 sm:pt-10">
                   <h2 className="font-display text-[20px] sm:text-[24px] text-[#0E3A3A] mb-3 sm:mb-4 dark:text-white">{section.heading}</h2>
                   <div className="flex flex-col gap-3 sm:gap-4">
                     {section.paragraphs.map((paragraph, pIndex) => (
@@ -64,6 +75,14 @@ export default function HifzQalbPrivacyPage() {
                         {paragraph}
                       </p>
                     ))}
+                    {section.email && (
+                      <a
+                        href={`mailto:hidayasoft@gmail.com?subject=${encodeURIComponent(section.email.subject)}`}
+                        className="self-start inline-flex items-center min-h-[44px] rounded-full bg-[#1F5C5C] px-5 text-[14px] sm:text-[15px] font-medium text-white hover:bg-[#0E3A3A] dark:bg-primary-300 dark:text-ink-950 dark:hover:bg-white transition-colors"
+                      >
+                        {section.email.label}
+                      </a>
+                    )}
                   </div>
                 </div>
               ))}

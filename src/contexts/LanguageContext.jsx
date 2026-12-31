@@ -338,58 +338,63 @@ export const translations = {
       privacy: {
         eyebrow: 'Privacy Policy',
         title: 'Your privacy, respected.',
-        lastUpdated: 'Last updated: 18 July 2026',
+        lastUpdated: 'Last updated: 31 December 2026',
         analyticsNote: 'This website also uses Google Analytics through Google Tag Manager.',
         analyticsLink: 'Read our main privacy policy',
+        deleteLink: 'Delete your account or data',
         intro:
-          'HifzQalb ("the app") is built and maintained by HidayaSoft. This policy explains what information HifzQalb collects, how it is used, and how you can control or delete it. HifzQalb is designed to work fully offline and does not require an account to use.',
+          'hifzQalb ("the app") is built and maintained by HidayaSoft. This policy explains what information the app collects on Android and on the web, how it is used, and how you can delete it. You can use the app without signing in. It has no ads.',
         sections: [
           {
             heading: 'Information we collect',
             paragraphs: [
-              'HifzQalb does not require you to create an account. Your memorization progress, settings, and preferences are stored locally on your device by default.',
-              'If you choose to sign in with Google to back up or sync your progress across devices, we receive only your name and email address from your Google account. We do not receive or store your Google password.',
-              'The app may use Firebase (a Google service) for basic, aggregated diagnostics — such as crash reports and anonymous usage analytics — to help us fix bugs and improve the app. This diagnostic data is not linked to your name or email.',
+              'Without signing in: your progress and settings are saved on your device. The app also creates a profile with a random ID on our server and saves a copy of your progress there: the verses you have memorized and how well you know them, your streak, your lesson plan and your milestones. This profile does not contain your name or email.',
+              'If you sign in with Google: we also receive your name, email address and Google account ID, and connect them to your profile, so that your progress is safe and appears on your other devices. Your app settings and your points are saved with it, and we note the type of browser or app you signed in from. We never receive your Google password.',
+              'If you join the ranking: the name you pick there and your points are saved on our server, and other people in the ranking can see them. You can leave the ranking at any time in the app.',
+              'Usage and crash reports: the app uses Google\'s Firebase Analytics, and on Android also Firebase Crashlytics. They receive events such as opening the app, memorizing a verse, finishing a quiz or changing a setting, together with technical details about your device. These reports carry the ID of your profile, but not your name or email. We do not use your device\'s advertising ID.',
             ],
           },
           {
             heading: 'How we use your information',
             paragraphs: [
-              'Your name and email (for Google sign-in users) are used only to identify your account and sync your memorization progress across your devices.',
-              'We do not sell, rent, or share your personal information with third parties for advertising or marketing purposes. HifzQalb has no ads.',
+              'We use your progress to plan your lessons and revision and to keep it safe, your name and email to recognise your account, and the reports to fix problems and improve the app.',
+              'We do not sell or rent your personal information, or share it for advertising or marketing.',
             ],
           },
           {
-            heading: 'Deleting your information',
+            id: 'delete',
+            heading: 'Deleting your account or data',
             paragraphs: [
-              'If you signed in with Google, the name and email we store for your account can be permanently deleted at any time, directly from within the app — no need to contact us.',
-              'Open the app, go to Settings, scroll to the bottom of the page, and tap the Delete Account button. This permanently removes your stored name and email from our systems.',
-              'If you never signed in with Google, we do not hold any account information about you — your progress lives only on your device, and you can remove it at any time by clearing the app\'s data or uninstalling the app.',
+              'By email, without the app: write to hidayasoft@gmail.com from the email address of your account and ask us to delete your hifzQalb account. We delete your account and everything saved with it, including your sign-in record at Firebase, within 30 days.',
+              'In the app: open Settings, choose "Erase progress or account", then "Delete my account". This removes your profile from our server at once: your name, email, progress, settings, points and place in the ranking. Your sign-in record at Firebase, with your name and email, is not removed by this button. Email us if you want that deleted too.',
+              'To delete your progress but keep your account, choose "Erase my progress" on the same page. This also works if you never signed in. Please do it before you uninstall the app: without a name or email we usually cannot tell afterwards which profile was yours.',
+              'Usage and crash reports already sent to Google are not deleted with your account. Google removes them after a limited time.',
             ],
+            email: { label: 'Ask us to delete your account', subject: 'Delete my hifzQalb account' },
           },
           {
-            heading: 'Data storage and security',
+            heading: 'Where your information is kept',
             paragraphs: [
-              'Account data (name and email) for Google sign-in users is stored securely using Firebase Authentication, a service operated by Google, with industry-standard safeguards.',
-              'We take reasonable technical and organisational measures to protect your information from unauthorised access, alteration, or disclosure.',
+              'Your profile is kept on our own server, which runs at a hosting provider. Signing in, usage reports and crash reports are handled by Google Firebase. Recitations are downloaded directly from the services that host them, such as Quran.com. Like any website, these services receive your IP address.',
+              'The app connects to our server over an encrypted connection. We take reasonable technical and organisational measures to protect your information from unauthorised access, alteration, or disclosure.',
             ],
           },
           {
             heading: 'Children\'s privacy',
             paragraphs: [
-              'HifzQalb is suitable for all ages, including children, as a Qur\'an memorization companion. We do not knowingly collect more information from children than described in this policy, and Google sign-in is optional and intended to be used with a parent or guardian\'s awareness.',
+              'hifzQalb is suitable for all ages, including children. We collect the same information from children as described in this policy, and nothing more. Signing in with Google is optional and should be done together with a parent or guardian. In the ranking, people who are not signed in can only use one of our made-up names.',
             ],
           },
           {
             heading: 'Changes to this policy',
             paragraphs: [
-              'We may update this privacy policy from time to time to reflect changes in the app or applicable law. Material changes will be reflected by updating the "Last updated" date above.',
+              'We may update this policy when the app or the law changes. We then change the "Last updated" date at the top.',
             ],
           },
           {
             heading: 'Contact us',
             paragraphs: [
-              'If you have any questions about this privacy policy or how your data is handled, reach out to us at hidayasoft@gmail.com.',
+              'If you have any questions about this policy or your information, write to us at hidayasoft@gmail.com.',
             ],
           },
         ],
@@ -938,58 +943,63 @@ export const translations = {
       privacy: {
         eyebrow: 'গোপনীয়তা নীতি',
         title: 'আপনার গোপনীয়তা, সম্মানিত।',
-        lastUpdated: 'সর্বশেষ হালনাগাদ: ১৮ জুলাই ২০২৬',
+        lastUpdated: 'সর্বশেষ হালনাগাদ: ৩১ ডিসেম্বর ২০২৬',
         analyticsNote: 'এই ওয়েবসাইটও গুগল ট্যাগ ম্যানেজারের মাধ্যমে গুগল অ্যানালিটিক্স ব্যবহার করে।',
         analyticsLink: 'আমাদের মূল গোপনীয়তা নীতি পড়ুন',
+        deleteLink: 'আপনার অ্যাকাউন্ট বা তথ্য মুছুন',
         intro:
-          'হিফজকলব ("অ্যাপ") হিদায়াসফট দ্বারা তৈরি ও পরিচালিত। এই নীতিতে ব্যাখ্যা করা হয়েছে হিফজকলব কী তথ্য সংগ্রহ করে, তা কীভাবে ব্যবহৃত হয়, এবং আপনি কীভাবে তা নিয়ন্ত্রণ বা মুছে ফেলতে পারেন। হিফজকলব সম্পূর্ণ অফলাইনে কাজ করার জন্য তৈরি এবং ব্যবহারের জন্য কোনো অ্যাকাউন্টের প্রয়োজন নেই।',
+          'hifzQalb ("অ্যাপ") হিদায়াসফট তৈরি ও পরিচালনা করে। অ্যান্ড্রয়েড ও ওয়েবে অ্যাপটি কী তথ্য সংগ্রহ করে, তা কীভাবে ব্যবহৃত হয় এবং আপনি কীভাবে তা মুছে ফেলতে পারেন, এই নীতিতে তা বলা হয়েছে। সাইন ইন না করেও অ্যাপটি ব্যবহার করা যায়। এতে কোনো বিজ্ঞাপন নেই।',
         sections: [
           {
             heading: 'আমরা যে তথ্য সংগ্রহ করি',
             paragraphs: [
-              'হিফজকলব ব্যবহারের জন্য অ্যাকাউন্ট তৈরির প্রয়োজন নেই। আপনার মুখস্থের অগ্রগতি, সেটিংস এবং পছন্দসমূহ ডিফল্টভাবে আপনার ডিভাইসে স্থানীয়ভাবে সংরক্ষিত হয়।',
-              'আপনি যদি আপনার অগ্রগতি ব্যাকআপ বা বিভিন্ন ডিভাইসে সিঙ্ক করার জন্য গুগল দিয়ে সাইন ইন করা বেছে নেন, তাহলে আমরা শুধুমাত্র আপনার গুগল অ্যাকাউন্ট থেকে আপনার নাম ও ইমেইল ঠিকানা পাই। আমরা আপনার গুগল পাসওয়ার্ড গ্রহণ বা সংরক্ষণ করি না।',
-              'অ্যাপটি মৌলিক, সমষ্টিগত ডায়াগনস্টিকসের জন্য ফায়ারবেস (একটি গুগল সেবা) ব্যবহার করতে পারে — যেমন ক্র্যাশ রিপোর্ট ও অজ্ঞাতনামা ব্যবহার-সংক্রান্ত অ্যানালিটিক্স — যা আমাদের বাগ ঠিক করতে ও অ্যাপ উন্নত করতে সাহায্য করে। এই ডায়াগনস্টিক তথ্য আপনার নাম বা ইমেইলের সাথে যুক্ত থাকে না।',
+              'সাইন ইন না করলে: আপনার অগ্রগতি ও সেটিংস আপনার ডিভাইসে থাকে। অ্যাপটি আমাদের সার্ভারে একটি এলোমেলো আইডি দিয়ে একটি প্রোফাইলও তৈরি করে এবং সেখানে আপনার অগ্রগতির একটি কপি রাখে: কোন আয়াত মুখস্থ করেছেন ও কতটা ভালো মনে আছে, আপনার ধারাবাহিকতা, পাঠের পরিকল্পনা ও মাইলফলক। এই প্রোফাইলে আপনার নাম বা ইমেইল থাকে না।',
+              'গুগল দিয়ে সাইন ইন করলে: আমরা আপনার নাম, ইমেইল ঠিকানা ও গুগল অ্যাকাউন্ট আইডিও পাই এবং আপনার প্রোফাইলের সাথে যুক্ত করি, যাতে আপনার অগ্রগতি নিরাপদ থাকে ও আপনার অন্য ডিভাইসেও পাওয়া যায়। এর সাথে অ্যাপের সেটিংস ও পয়েন্টও থাকে, এবং কোন ধরনের ব্রাউজার বা অ্যাপ থেকে সাইন ইন করেছেন তা আমরা লিখে রাখি। আপনার গুগল পাসওয়ার্ড আমরা কখনো পাই না।',
+              'র‍্যাংকিংয়ে যোগ দিলে: সেখানে বেছে নেওয়া নাম ও আপনার পয়েন্ট আমাদের সার্ভারে থাকে, এবং র‍্যাংকিংয়ের অন্যরা তা দেখতে পারে। অ্যাপ থেকে যেকোনো সময় র‍্যাংকিং ছেড়ে যেতে পারেন।',
+              'ব্যবহার ও ক্র্যাশ রিপোর্ট: অ্যাপটি গুগলের ফায়ারবেস অ্যানালিটিক্স এবং অ্যান্ড্রয়েডে ফায়ারবেস ক্র্যাশলিটিক্সও ব্যবহার করে। অ্যাপ খোলা, আয়াত মুখস্থ করা, কুইজ শেষ করা বা সেটিংস বদলানোর মতো ঘটনা এবং আপনার ডিভাইসের কিছু কারিগরি তথ্য সেখানে যায়। এসব রিপোর্টে আপনার প্রোফাইলের আইডি থাকে, কিন্তু নাম বা ইমেইল থাকে না। আপনার ডিভাইসের বিজ্ঞাপন আইডি আমরা ব্যবহার করি না।',
             ],
           },
           {
             heading: 'আমরা আপনার তথ্য কীভাবে ব্যবহার করি',
             paragraphs: [
-              'আপনার নাম ও ইমেইল (গুগল সাইন-ইন ব্যবহারকারীদের জন্য) শুধুমাত্র আপনার অ্যাকাউন্ট শনাক্ত করতে ও বিভিন্ন ডিভাইসে আপনার মুখস্থের অগ্রগতি সিঙ্ক করতে ব্যবহৃত হয়।',
-              'আমরা বিজ্ঞাপন বা মার্কেটিংয়ের উদ্দেশ্যে আপনার ব্যক্তিগত তথ্য কোনো তৃতীয় পক্ষের কাছে বিক্রি, ভাড়া বা শেয়ার করি না। হিফজকলবে কোনো বিজ্ঞাপন নেই।',
+              'আপনার অগ্রগতি আমরা ব্যবহার করি পাঠ ও রিভিশন সাজাতে এবং তা নিরাপদ রাখতে, নাম ও ইমেইল ব্যবহার করি আপনার অ্যাকাউন্ট চিনতে, আর রিপোর্টগুলো ব্যবহার করি সমস্যা ঠিক করতে ও অ্যাপ উন্নত করতে।',
+              'আমরা আপনার ব্যক্তিগত তথ্য বিক্রি করি না, ভাড়া দিই না, এবং বিজ্ঞাপন বা মার্কেটিংয়ের জন্য শেয়ার করি না।',
             ],
           },
           {
-            heading: 'আপনার তথ্য মুছে ফেলা',
+            id: 'delete',
+            heading: 'আপনার অ্যাকাউন্ট বা তথ্য মুছে ফেলা',
             paragraphs: [
-              'আপনি যদি গুগল দিয়ে সাইন ইন করে থাকেন, তাহলে আমাদের সংরক্ষিত আপনার নাম ও ইমেইল যেকোনো সময় স্থায়ীভাবে মুছে ফেলা যায়, সরাসরি অ্যাপের ভেতর থেকেই — আমাদের সাথে যোগাযোগ করার প্রয়োজন নেই।',
-              'অ্যাপটি খুলুন, সেটিংসে যান, পৃষ্ঠার একেবারে নিচে স্ক্রল করুন, এবং "অ্যাকাউন্ট ডিলিট করুন" বাটনে ট্যাপ করুন। এটি আমাদের সিস্টেম থেকে আপনার সংরক্ষিত নাম ও ইমেইল স্থায়ীভাবে সরিয়ে দেয়।',
-              'আপনি যদি কখনো গুগল দিয়ে সাইন ইন না করে থাকেন, তাহলে আমরা আপনার সম্পর্কে কোনো অ্যাকাউন্ট তথ্য রাখি না — আপনার অগ্রগতি শুধুমাত্র আপনার ডিভাইসে থাকে, এবং আপনি যেকোনো সময় অ্যাপের ডেটা মুছে বা অ্যাপটি আনইনস্টল করে তা সরিয়ে ফেলতে পারেন।',
+              'অ্যাপ ছাড়া, ইমেইলে: আপনার অ্যাকাউন্টের ইমেইল ঠিকানা থেকে hidayasoft@gmail.com-এ লিখে আপনার hifzQalb অ্যাকাউন্ট মুছতে বলুন। ৩০ দিনের মধ্যে আমরা আপনার অ্যাকাউন্ট ও তার সাথে রাখা সবকিছু মুছে ফেলি, ফায়ারবেসে থাকা আপনার সাইন-ইন তথ্যসহ।',
+              'অ্যাপ থেকে: সেটিংস খুলে "অগ্রগতি বা অ্যাকাউন্ট মুছুন", তারপর "আমার অ্যাকাউন্ট মুছুন" বেছে নিন। এতে আমাদের সার্ভার থেকে আপনার প্রোফাইল সঙ্গে সঙ্গে মুছে যায়: নাম, ইমেইল, অগ্রগতি, সেটিংস, পয়েন্ট ও র‍্যাংকিংয়ে আপনার স্থান। ফায়ারবেসে থাকা আপনার সাইন-ইন তথ্য (নাম ও ইমেইল) এই বাটনে মোছে না। সেটিও মুছতে চাইলে আমাদের ইমেইল করুন।',
+              'অ্যাকাউন্ট রেখে শুধু অগ্রগতি মুছতে একই পাতায় "আমার অগ্রগতি মুছুন" বেছে নিন। কখনো সাইন ইন না করলেও এটি কাজ করে। অ্যাপটি আনইনস্টল করার আগে এটি করুন: নাম বা ইমেইল না থাকায় পরে কোন প্রোফাইলটি আপনার ছিল, তা আমরা সাধারণত বুঝতে পারি না।',
+              'গুগলে আগে পাঠানো ব্যবহার ও ক্র্যাশ রিপোর্ট অ্যাকাউন্টের সাথে মোছে না। নির্দিষ্ট সময় পর গুগল সেগুলো মুছে ফেলে।',
             ],
+            email: { label: 'অ্যাকাউন্ট মুছতে আমাদের লিখুন', subject: 'Delete my hifzQalb account' },
           },
           {
-            heading: 'তথ্য সংরক্ষণ ও নিরাপত্তা',
+            heading: 'আপনার তথ্য কোথায় থাকে',
             paragraphs: [
-              'গুগল সাইন-ইন ব্যবহারকারীদের অ্যাকাউন্ট তথ্য (নাম ও ইমেইল) গুগল পরিচালিত একটি সেবা, ফায়ারবেস অথেন্টিকেশন ব্যবহার করে, শিল্প-মানের সুরক্ষা ব্যবস্থাসহ নিরাপদে সংরক্ষিত হয়।',
-              'আমরা আপনার তথ্যকে অননুমোদিত প্রবেশাধিকার, পরিবর্তন বা প্রকাশ থেকে রক্ষা করতে যুক্তিসঙ্গত প্রযুক্তিগত ও সাংগঠনিক ব্যবস্থা গ্রহণ করি।',
+              'আপনার প্রোফাইল থাকে আমাদের নিজস্ব সার্ভারে, যা একটি হোস্টিং প্রতিষ্ঠানে চলে। সাইন ইন, ব্যবহার রিপোর্ট ও ক্র্যাশ রিপোর্ট সামলায় গুগল ফায়ারবেস। তিলাওয়াত সরাসরি নামানো হয় যেসব সেবা সেগুলো রাখে তাদের কাছ থেকে, যেমন Quran.com। যেকোনো ওয়েবসাইটের মতো এসব সেবা আপনার আইপি ঠিকানা পায়।',
+              'অ্যাপটি এনক্রিপ্ট করা সংযোগে আমাদের সার্ভারের সাথে যোগাযোগ করে। আপনার তথ্যকে অননুমোদিত প্রবেশাধিকার, পরিবর্তন বা প্রকাশ থেকে রক্ষা করতে আমরা যুক্তিসঙ্গত প্রযুক্তিগত ও সাংগঠনিক ব্যবস্থা নিই।',
             ],
           },
           {
             heading: 'শিশুদের গোপনীয়তা',
             paragraphs: [
-              'কুরআন মুখস্থের সঙ্গী হিসেবে হিফজকলব সকল বয়সের জন্য, শিশুদের সহ, উপযোগী। এই নীতিতে বর্ণিত তথ্যের চেয়ে বেশি কোনো তথ্য আমরা জেনেশুনে শিশুদের কাছ থেকে সংগ্রহ করি না, এবং গুগল সাইন-ইন ঐচ্ছিক এবং পিতামাতা বা অভিভাবকের সচেতনতার সাথে ব্যবহারের উদ্দেশ্যে তৈরি।',
+              'hifzQalb শিশুসহ সব বয়সের জন্য উপযোগী। শিশুদের কাছ থেকে আমরা এই নীতিতে বলা তথ্যই সংগ্রহ করি, এর বেশি কিছু নয়। গুগল দিয়ে সাইন ইন করা ঐচ্ছিক, এবং তা পিতামাতা বা অভিভাবকের সাথে করা উচিত। সাইন ইন না করলে র‍্যাংকিংয়ে শুধু আমাদের বানানো নামগুলোর একটি ব্যবহার করা যায়।',
             ],
           },
           {
             heading: 'এই নীতিতে পরিবর্তন',
             paragraphs: [
-              'অ্যাপ বা প্রযোজ্য আইনের পরিবর্তন প্রতিফলিত করতে আমরা সময়ে সময়ে এই গোপনীয়তা নীতি হালনাগাদ করতে পারি। উল্লেখযোগ্য পরিবর্তনগুলো উপরের "সর্বশেষ হালনাগাদ" তারিখ পরিবর্তনের মাধ্যমে প্রতিফলিত হবে।',
+              'অ্যাপ বা আইন বদলালে আমরা এই নীতি হালনাগাদ করতে পারি। তখন উপরের "সর্বশেষ হালনাগাদ" তারিখটি বদলে দিই।',
             ],
           },
           {
             heading: 'যোগাযোগ করুন',
             paragraphs: [
-              'এই গোপনীয়তা নীতি বা আপনার তথ্য কীভাবে পরিচালিত হয় সে সম্পর্কে কোনো প্রশ্ন থাকলে, hidayasoft@gmail.com-এ আমাদের সাথে যোগাযোগ করুন।',
+              'এই নীতি বা আপনার তথ্য নিয়ে কোনো প্রশ্ন থাকলে hidayasoft@gmail.com-এ আমাদের লিখুন।',
             ],
           },
         ],
